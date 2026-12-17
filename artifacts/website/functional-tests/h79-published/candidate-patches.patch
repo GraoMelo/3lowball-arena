@@ -1,0 +1,18 @@
+# 3lowball candidate patch suggestions — STATIC ONLY
+# NOT applied automatically; require Core dynamic validation; no performance gain is established.
+
+--- a/mod.py
++++ b/mod.py
+@@ line 4 (UTF002) @@
+- b = s.encode('utf-8')
++ b = s.encode()
+@@ line 1 (ITER001) @@
+- s = any([x for x in items])
++ s = any((x for x in items))
+@@ line 3 (COL002) @@
+- m = list(d.keys())
++ m = list(list(d))
+@@ line 2 (COL001) @@
+- k = 'a' in d.keys()
++ k = 'a' in d
+

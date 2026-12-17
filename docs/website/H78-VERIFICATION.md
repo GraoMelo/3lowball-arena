@@ -76,7 +76,12 @@ checklist, candidate diff, Fuse Preview, saved reports, mobile).
 | Textualize/rich | PARTIAL (GitHub cap 240 files / 6 MiB; 553 discovered) | 553 / 240 / 313 / 0 | 5.8–43.1 s | `!` all (no blockers) | LAZY001×16, GEN001×2, UTF001×2, ITER002, UTF002 |
 | Controlled lazy fixture | COMPLETE | 1 / 1 / 0 / 0 | ms | 3.11–3.14 OUT (syntax 3.15); 3.15 CHECK + HEADS UP | syntax PEP 810 |
 
-Production re-run summary is appended to `docs/website/PRODUCT-UX-RECOVERY.md`.
+Production qualification (2026-12-17): H79 **114/114 PASS** against
+`https://graomelo.github.io/3lowball-arena/`; public repositories on production:
+pytoport COMPLETE (1.84 s), click COMPLETE (22.21 s, 107/179 analyzed), rich PARTIAL (43.45 s,
+240/553 analyzed due to GitHub cap, 0 failed), lazy fixture 3.11–3.14 OUT / 3.15 HEADS UP.
+Evidence: `artifacts/website/functional-tests/h79-published/` and
+`artifacts/website/functional-tests/h79-public-repos-production/public-repos-summary.json`.
 
 ## Honest limitations
 

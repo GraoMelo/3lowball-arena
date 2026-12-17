@@ -1,0 +1,33 @@
+{
+  "url": "https://graomelo.github.io/3lowball-arena/",
+  "captured_at": "2026-12-17",
+  "method": "Lighthouse CLI via npx, local host lab; measured values, host-dependent",
+  "mobile": {
+    "categories": {
+      "performance": 80,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "lcp": "1.2\u00a0s",
+    "tbt": "860\u00a0ms",
+    "cls": "0",
+    "total_bytes": "Total size was 160\u00a0KiB",
+    "lighthouse": "13.9.0"
+  },
+  "desktop": {
+    "categories": {
+      "performance": 71,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "lcp": "0.4\u00a0s",
+    "tbt": "910\u00a0ms",
+    "cls": "0",
+    "total_bytes": "Total size was 160\u00a0KiB",
+    "lighthouse": "13.9.0"
+  }
+}

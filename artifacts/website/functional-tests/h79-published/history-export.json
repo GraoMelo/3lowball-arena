@@ -1,0 +1,985 @@
+{
+  "format": "3lowball-arena-history/2",
+  "exported_at": "2026-12-17T16:44:53.241Z",
+  "counts": {
+    "3lowball-arena-history-report/2": 1
+  },
+  "reports": [
+    {
+      "format": "3lowball-arena-history-report/2",
+      "id": "a3e5da68-aa1c-4ced-a71c-c9026c4b00d7",
+      "timestamp": "2026-12-17T16:44:50.650Z",
+      "alias": "mod.py",
+      "source": "files",
+      "state": "COMPLETE",
+      "revision": null,
+      "provenance": {
+        "source": "files",
+        "revision": null,
+        "parser": "@lezer/python@1.1.22",
+        "preprocessors": "PEP 810 lazy import / PEP 750 t-strings (same-length, validated against CPython 3.15.0 locally)",
+        "registry_version": "2026-12-17.drillbit.1",
+        "versions_source": "https://devguide.python.org/versions/",
+        "versions_fetched_at": "2026-12-17"
+      },
+      "summary": {
+        "discovered": 1,
+        "analyzed": 1,
+        "ignored": 0,
+        "metadataOnly": 0,
+        "failed": 0,
+        "pending": 0,
+        "lines": 4,
+        "totalProjectBytes": 93,
+        "analyzedSourceBytes": 93,
+        "durationMs": 86,
+        "rulesTriggered": 4,
+        "candidateCount": 4,
+        "reviewCount": 0,
+        "blockerCount": 0,
+        "requiresReviewCount": 0,
+        "opportunitiesCount": 4,
+        "limitsHit": false,
+        "ignoredByReason": {}
+      },
+      "dispositions": {
+        "total": 1,
+        "analyzed": 1,
+        "ignored": 0,
+        "metadataOnly": 0,
+        "failed": 0,
+        "pending": 0,
+        "ignoredByReason": {},
+        "failedFiles": []
+      },
+      "inventory": [
+        {
+          "path": "mod.py",
+          "disposition": "analyzed",
+          "reasonCode": null,
+          "reason": null,
+          "size": 93,
+          "category": "python"
+        }
+      ],
+      "inventory_truncated": false,
+      "files": [
+        {
+          "path": "mod.py",
+          "category": "python",
+          "ok": true,
+          "metadataOnly": false,
+          "status": "analyzed",
+          "bytes": 93,
+          "lines": 4,
+          "analyzeKind": "python",
+          "failureReason": null,
+          "findings": [
+            {
+              "key": "mod.py#UTF002#4#5#0",
+              "id": "UTF002",
+              "rule": "UTF002",
+              "path": "mod.py",
+              "title": "Remove redundant UTF-8 encode/decode argument",
+              "family": "UTF-8",
+              "spec": "Python docs: str.encode()/bytes.decode() default to 'utf-8'",
+              "spec_url": "https://docs.python.org/3/library/stdtypes.html#str.encode",
+              "kind": "candidate",
+              "risk": "LOW",
+              "group": "maintainability",
+              "impact_area": "Maintainability",
+              "detection": "ast",
+              "min_required_python": null,
+              "transform_min_python": null,
+              "validation": [
+                "tests"
+              ],
+              "limitations": "Only literal 'utf-8'/'utf8' first argument on .encode()/.decode() calls is detected.",
+              "line": 4,
+              "column": 5,
+              "symbol": "encode('utf-8')",
+              "suggested": "Drop the redundant 'utf-8' argument — it equals the default.",
+              "detail": "'utf-8' equals the default; removing the argument keeps behavior.",
+              "has_candidate_diff": true,
+              "transform_available": true,
+              "removed_in": null,
+              "module": null
+            },
+            {
+              "key": "mod.py#ITER001#1#5#1",
+              "id": "ITER001",
+              "rule": "ITER001",
+              "path": "mod.py",
+              "title": "Use generator expression with any()/all()",
+              "family": "Iterator/Generator",
+              "spec": "Python docs: any()/all() short-circuit on iterables",
+              "spec_url": "https://docs.python.org/3/library/functions.html#any",
+              "kind": "candidate",
+              "risk": "LOW",
+              "group": "cpu",
+              "impact_area": "CPU efficiency",
+              "detection": "ast",
+              "min_required_python": null,
+              "transform_min_python": null,
+              "validation": [
+                "tests"
+              ],
+              "limitations": "Only inline list comprehensions directly passed to any()/all() are converted.",
+              "line": 1,
+              "column": 5,
+              "symbol": "any(list comprehension)",
+              "suggested": "Drop the list comprehension brackets so any()/all() can short-circuit.",
+              "detail": "Converting the list comprehension lets any() short-circuit without building a list.",
+              "has_candidate_diff": true,
+              "transform_available": true,
+              "removed_in": null,
+              "module": null
+            },
+            {
+              "key": "mod.py#COL002#3#10#2",
+              "id": "COL002",
+              "rule": "COL002",
+              "path": "mod.py",
+              "title": "Remove redundant list(d.keys()) copy",
+              "family": "Collection",
+              "spec": "Python docs: list() accepts any iterable",
+              "spec_url": "https://docs.python.org/3/library/stdtypes.html#list",
+              "kind": "candidate",
+              "risk": "LOW",
+              "group": "memory",
+              "impact_area": "Memory efficiency",
+              "detection": "ast",
+              "min_required_python": null,
+              "transform_min_python": null,
+              "validation": [
+                "tests"
+              ],
+              "limitations": "Only direct list(d.keys()) calls with literal .keys() are detected.",
+              "line": 3,
+              "column": 10,
+              "symbol": "list(d.keys())",
+              "suggested": "Use list(d) instead of list(d.keys()).",
+              "detail": "list(d) iterates keys directly without creating the intermediate keys view call.",
+              "has_candidate_diff": true,
+              "transform_available": true,
+              "removed_in": null,
+              "module": null
+            },
+            {
+              "key": "mod.py#COL001#2#12#3",
+              "id": "COL001",
+              "rule": "COL001",
+              "path": "mod.py",
+              "title": "Membership directly on dict instead of dict.keys()",
+              "family": "Collection",
+              "spec": "Python docs: dict.keys() views and membership",
+              "spec_url": "https://docs.python.org/3/library/stdtypes.html#dict.keys",
+              "kind": "candidate",
+              "risk": "LOW",
+              "group": "cpu",
+              "impact_area": "CPU efficiency",
+              "detection": "ast",
+              "min_required_python": null,
+              "transform_min_python": null,
+              "validation": [
+                "tests"
+              ],
+              "limitations": "Assumes a built-in dict-like mapping; custom classes overriding keys() need review.",
+              "line": 2,
+              "column": 12,
+              "symbol": "in d.keys()",
+              "suggested": "Use 'key in d' rather than 'key in d.keys()'.",
+              "detail": "Dictionary membership works directly on the dict object.",
+              "has_candidate_diff": true,
+              "transform_available": true,
+              "removed_in": null,
+              "module": null
+            }
+          ],
+          "imports": [],
+          "features": [],
+          "dependencies": [],
+          "requiresPython": null,
+          "lazyAnalysis": {
+            "entries": [],
+            "dynamicImports": [],
+            "lazyModules": []
+          },
+          "differential": {
+            "status": "candidate_generated",
+            "file": "mod.py",
+            "label": "STATIC DIFFERENTIAL ANALYSIS — compares original and candidate text without executing code; NOT functional regression testing",
+            "originalHash": "cc7c543e3a14399ede3b069b7e97f91e73a67f1563901fd8fe59e0107e744df8",
+            "candidateHash": "2be15de9b5b452fd2646fdcacb99c92bbf7e10ef66d7a5755e1578700f920ad7",
+            "conflicts": [],
+            "note": "",
+            "errors": [],
+            "syntax": {
+              "original": {
+                "ok": true,
+                "required": "3.0",
+                "features": []
+              },
+              "candidate": {
+                "ok": true,
+                "required": "3.0",
+                "features": []
+              }
+            },
+            "summary": {
+              "original": {
+                "nodeCount": 59,
+                "functions": [],
+                "classes": [],
+                "imports": 0
+              },
+              "candidate": {
+                "nodeCount": 49,
+                "functions": [],
+                "classes": [],
+                "imports": 0
+              }
+            },
+            "compatibilityBefore": {
+              "3.11": {
+                "status": "COMPATIBLE_STATIC",
+                "reasons": []
+              },
+              "3.12": {
+                "status": "COMPATIBLE_STATIC",
+                "reasons": []
+              },
+              "3.13": {
+                "status": "COMPATIBLE_STATIC",
+                "reasons": []
+              },
+              "3.14": {
+                "status": "COMPATIBLE_STATIC",
+                "reasons": []
+              },
+              "3.15": {
+                "status": "COMPATIBLE_STATIC",
+                "reasons": []
+              }
+            },
+            "compatibilityAfter": {
+              "3.11": {
+                "status": "COMPATIBLE_STATIC",
+                "reasons": []
+              },
+              "3.12": {
+                "status": "COMPATIBLE_STATIC",
+                "reasons": []
+              },
+              "3.13": {
+                "status": "COMPATIBLE_STATIC",
+                "reasons": []
+              },
+              "3.14": {
+                "status": "COMPATIBLE_STATIC",
+                "reasons": []
+              },
+              "3.15": {
+                "status": "COMPATIBLE_STATIC",
+                "reasons": []
+              }
+            },
+            "compatibilityChanges": [],
+            "findingsBefore": {
+              "UTF002": 1,
+              "ITER001": 1,
+              "COL002": 1,
+              "COL001": 1
+            },
+            "findingsAfter": {},
+            "changes": [
+              {
+                "area": "public_signatures",
+                "detail": "no public function/class/type signature changes detected"
+              },
+              {
+                "area": "ast_structure",
+                "detail": "nodes 59 → 49; functions 0 → 0; classes 0 → 0; type aliases 0 → 0"
+              },
+              {
+                "area": "rules",
+                "detail": "before: {\"UTF002\":1,\"ITER001\":1,\"COL002\":1,\"COL001\":1}; after: {}"
+              }
+            ],
+            "provenance": {
+              "file": "mod.py",
+              "appliedRules": [
+                "UTF002",
+                "ITER001",
+                "COL002",
+                "COL001"
+              ],
+              "editCount": 5
+            }
+          }
+        }
+      ],
+      "findings": [
+        {
+          "key": "mod.py#UTF002#4#5#0",
+          "id": "UTF002",
+          "rule": "UTF002",
+          "path": "mod.py",
+          "title": "Remove redundant UTF-8 encode/decode argument",
+          "family": "UTF-8",
+          "spec": "Python docs: str.encode()/bytes.decode() default to 'utf-8'",
+          "spec_url": "https://docs.python.org/3/library/stdtypes.html#str.encode",
+          "kind": "candidate",
+          "risk": "LOW",
+          "group": "maintainability",
+          "impact_area": "Maintainability",
+          "detection": "ast",
+          "min_required_python": null,
+          "transform_min_python": null,
+          "validation": [
+            "tests"
+          ],
+          "limitations": "Only literal 'utf-8'/'utf8' first argument on .encode()/.decode() calls is detected.",
+          "line": 4,
+          "column": 5,
+          "symbol": "encode('utf-8')",
+          "suggested": "Drop the redundant 'utf-8' argument — it equals the default.",
+          "detail": "'utf-8' equals the default; removing the argument keeps behavior.",
+          "has_candidate_diff": true,
+          "transform_available": true,
+          "removed_in": null,
+          "module": null
+        },
+        {
+          "key": "mod.py#ITER001#1#5#1",
+          "id": "ITER001",
+          "rule": "ITER001",
+          "path": "mod.py",
+          "title": "Use generator expression with any()/all()",
+          "family": "Iterator/Generator",
+          "spec": "Python docs: any()/all() short-circuit on iterables",
+          "spec_url": "https://docs.python.org/3/library/functions.html#any",
+          "kind": "candidate",
+          "risk": "LOW",
+          "group": "cpu",
+          "impact_area": "CPU efficiency",
+          "detection": "ast",
+          "min_required_python": null,
+          "transform_min_python": null,
+          "validation": [
+            "tests"
+          ],
+          "limitations": "Only inline list comprehensions directly passed to any()/all() are converted.",
+          "line": 1,
+          "column": 5,
+          "symbol": "any(list comprehension)",
+          "suggested": "Drop the list comprehension brackets so any()/all() can short-circuit.",
+          "detail": "Converting the list comprehension lets any() short-circuit without building a list.",
+          "has_candidate_diff": true,
+          "transform_available": true,
+          "removed_in": null,
+          "module": null
+        },
+        {
+          "key": "mod.py#COL002#3#10#2",
+          "id": "COL002",
+          "rule": "COL002",
+          "path": "mod.py",
+          "title": "Remove redundant list(d.keys()) copy",
+          "family": "Collection",
+          "spec": "Python docs: list() accepts any iterable",
+          "spec_url": "https://docs.python.org/3/library/stdtypes.html#list",
+          "kind": "candidate",
+          "risk": "LOW",
+          "group": "memory",
+          "impact_area": "Memory efficiency",
+          "detection": "ast",
+          "min_required_python": null,
+          "transform_min_python": null,
+          "validation": [
+            "tests"
+          ],
+          "limitations": "Only direct list(d.keys()) calls with literal .keys() are detected.",
+          "line": 3,
+          "column": 10,
+          "symbol": "list(d.keys())",
+          "suggested": "Use list(d) instead of list(d.keys()).",
+          "detail": "list(d) iterates keys directly without creating the intermediate keys view call.",
+          "has_candidate_diff": true,
+          "transform_available": true,
+          "removed_in": null,
+          "module": null
+        },
+        {
+          "key": "mod.py#COL001#2#12#3",
+          "id": "COL001",
+          "rule": "COL001",
+          "path": "mod.py",
+          "title": "Membership directly on dict instead of dict.keys()",
+          "family": "Collection",
+          "spec": "Python docs: dict.keys() views and membership",
+          "spec_url": "https://docs.python.org/3/library/stdtypes.html#dict.keys",
+          "kind": "candidate",
+          "risk": "LOW",
+          "group": "cpu",
+          "impact_area": "CPU efficiency",
+          "detection": "ast",
+          "min_required_python": null,
+          "transform_min_python": null,
+          "validation": [
+            "tests"
+          ],
+          "limitations": "Assumes a built-in dict-like mapping; custom classes overriding keys() need review.",
+          "line": 2,
+          "column": 12,
+          "symbol": "in d.keys()",
+          "suggested": "Use 'key in d' rather than 'key in d.keys()'.",
+          "detail": "Dictionary membership works directly on the dict object.",
+          "has_candidate_diff": true,
+          "transform_available": true,
+          "removed_in": null,
+          "module": null
+        }
+      ],
+      "dsm": {
+        "nodes": [
+          "mod"
+        ],
+        "edges": [],
+        "cyclicModules": [],
+        "topologicalOrder": [
+          "mod"
+        ],
+        "reachability": [
+          {
+            "module": "mod",
+            "reaches": 0
+          }
+        ]
+      },
+      "rules": [
+        {
+          "rule": "COL001",
+          "id": "COL001",
+          "title": "Membership directly on dict instead of dict.keys()",
+          "family": "Collection",
+          "kind": "candidate",
+          "risk": "LOW",
+          "group": "cpu",
+          "impact_area": "CPU efficiency",
+          "spec_url": "https://docs.python.org/3/library/stdtypes.html#dict.keys",
+          "detection": "ast",
+          "count": 1
+        },
+        {
+          "rule": "COL002",
+          "id": "COL002",
+          "title": "Remove redundant list(d.keys()) copy",
+          "family": "Collection",
+          "kind": "candidate",
+          "risk": "LOW",
+          "group": "memory",
+          "impact_area": "Memory efficiency",
+          "spec_url": "https://docs.python.org/3/library/stdtypes.html#list",
+          "detection": "ast",
+          "count": 1
+        },
+        {
+          "rule": "ITER001",
+          "id": "ITER001",
+          "title": "Use generator expression with any()/all()",
+          "family": "Iterator/Generator",
+          "kind": "candidate",
+          "risk": "LOW",
+          "group": "cpu",
+          "impact_area": "CPU efficiency",
+          "spec_url": "https://docs.python.org/3/library/functions.html#any",
+          "detection": "ast",
+          "count": 1
+        },
+        {
+          "rule": "UTF002",
+          "id": "UTF002",
+          "title": "Remove redundant UTF-8 encode/decode argument",
+          "family": "UTF-8",
+          "kind": "candidate",
+          "risk": "LOW",
+          "group": "maintainability",
+          "impact_area": "Maintainability",
+          "spec_url": "https://docs.python.org/3/library/stdtypes.html#str.encode",
+          "detection": "ast",
+          "count": 1
+        }
+      ],
+      "dependencies": [],
+      "importsSummary": [],
+      "compatibility": {
+        "schema_version": "1.0",
+        "policy_source": "https://devguide.python.org/versions/",
+        "policy_fetched_at": "2026-12-17",
+        "target": "3.15",
+        "stable_matrix": [
+          "3.11",
+          "3.12",
+          "3.13",
+          "3.14",
+          "3.15"
+        ],
+        "rows": [
+          {
+            "version": "3.11",
+            "target": false,
+            "experimental": false,
+            "lifecycle": {
+              "status": "security",
+              "status_label": "Security-only",
+              "first_release": "2022-10-24",
+              "eol": "2027-10",
+              "pep": "PEP 664",
+              "note": "Security fixes only."
+            },
+            "status": "!",
+            "action": "!",
+            "headsUp": false,
+            "blockers": [],
+            "declaredExcluded": [],
+            "declaredSatisfied": [],
+            "reviewItems": [],
+            "opportunities": [
+              {
+                "rule": "UTF002",
+                "path": "mod.py",
+                "line": 4,
+                "title": "Remove redundant UTF-8 encode/decode argument",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "Maintainability"
+              },
+              {
+                "rule": "ITER001",
+                "path": "mod.py",
+                "line": 1,
+                "title": "Use generator expression with any()/all()",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "CPU efficiency"
+              },
+              {
+                "rule": "COL002",
+                "path": "mod.py",
+                "line": 3,
+                "title": "Remove redundant list(d.keys()) copy",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "Memory efficiency"
+              },
+              {
+                "rule": "COL001",
+                "path": "mod.py",
+                "line": 2,
+                "title": "Membership directly on dict instead of dict.keys()",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "CPU efficiency"
+              }
+            ],
+            "uncertainty": [],
+            "dynamicImports": [],
+            "scope": {
+              "filesAnalyzed": 1,
+              "filesDiscovered": 1,
+              "coverageComplete": true,
+              "dispositions": {
+                "total": 1,
+                "analyzed": 1,
+                "ignored": 0,
+                "metadataOnly": 0,
+                "failed": 0,
+                "pending": 0,
+                "ignoredByReason": {},
+                "failedFiles": [],
+                "limitsHit": false
+              }
+            },
+            "targetFeatures": [],
+            "limitations": [
+              "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+              "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+            ]
+          },
+          {
+            "version": "3.12",
+            "target": false,
+            "experimental": false,
+            "lifecycle": {
+              "status": "security",
+              "status_label": "Security-only",
+              "first_release": "2023-10-02",
+              "eol": "2028-10",
+              "pep": "PEP 693",
+              "note": "Security fixes only."
+            },
+            "status": "!",
+            "action": "!",
+            "headsUp": false,
+            "blockers": [],
+            "declaredExcluded": [],
+            "declaredSatisfied": [],
+            "reviewItems": [],
+            "opportunities": [
+              {
+                "rule": "UTF002",
+                "path": "mod.py",
+                "line": 4,
+                "title": "Remove redundant UTF-8 encode/decode argument",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "Maintainability"
+              },
+              {
+                "rule": "ITER001",
+                "path": "mod.py",
+                "line": 1,
+                "title": "Use generator expression with any()/all()",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "CPU efficiency"
+              },
+              {
+                "rule": "COL002",
+                "path": "mod.py",
+                "line": 3,
+                "title": "Remove redundant list(d.keys()) copy",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "Memory efficiency"
+              },
+              {
+                "rule": "COL001",
+                "path": "mod.py",
+                "line": 2,
+                "title": "Membership directly on dict instead of dict.keys()",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "CPU efficiency"
+              }
+            ],
+            "uncertainty": [],
+            "dynamicImports": [],
+            "scope": {
+              "filesAnalyzed": 1,
+              "filesDiscovered": 1,
+              "coverageComplete": true,
+              "dispositions": {
+                "total": 1,
+                "analyzed": 1,
+                "ignored": 0,
+                "metadataOnly": 0,
+                "failed": 0,
+                "pending": 0,
+                "ignoredByReason": {},
+                "failedFiles": [],
+                "limitsHit": false
+              }
+            },
+            "targetFeatures": [],
+            "limitations": [
+              "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+              "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+            ]
+          },
+          {
+            "version": "3.13",
+            "target": false,
+            "experimental": false,
+            "lifecycle": {
+              "status": "security",
+              "status_label": "Security-only",
+              "first_release": "2024-10-07",
+              "eol": "2029-10",
+              "pep": "PEP 719",
+              "note": "Security fixes only."
+            },
+            "status": "!",
+            "action": "!",
+            "headsUp": false,
+            "blockers": [],
+            "declaredExcluded": [],
+            "declaredSatisfied": [],
+            "reviewItems": [],
+            "opportunities": [
+              {
+                "rule": "UTF002",
+                "path": "mod.py",
+                "line": 4,
+                "title": "Remove redundant UTF-8 encode/decode argument",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "Maintainability"
+              },
+              {
+                "rule": "ITER001",
+                "path": "mod.py",
+                "line": 1,
+                "title": "Use generator expression with any()/all()",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "CPU efficiency"
+              },
+              {
+                "rule": "COL002",
+                "path": "mod.py",
+                "line": 3,
+                "title": "Remove redundant list(d.keys()) copy",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "Memory efficiency"
+              },
+              {
+                "rule": "COL001",
+                "path": "mod.py",
+                "line": 2,
+                "title": "Membership directly on dict instead of dict.keys()",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "CPU efficiency"
+              }
+            ],
+            "uncertainty": [],
+            "dynamicImports": [],
+            "scope": {
+              "filesAnalyzed": 1,
+              "filesDiscovered": 1,
+              "coverageComplete": true,
+              "dispositions": {
+                "total": 1,
+                "analyzed": 1,
+                "ignored": 0,
+                "metadataOnly": 0,
+                "failed": 0,
+                "pending": 0,
+                "ignoredByReason": {},
+                "failedFiles": [],
+                "limitsHit": false
+              }
+            },
+            "targetFeatures": [],
+            "limitations": [
+              "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+              "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+            ]
+          },
+          {
+            "version": "3.14",
+            "target": false,
+            "experimental": false,
+            "lifecycle": {
+              "status": "bugfix",
+              "status_label": "Stable (bugfix)",
+              "first_release": "2025-10-07",
+              "eol": "2030-10",
+              "pep": "PEP 745",
+              "note": "Stable release; bug and security fixes."
+            },
+            "status": "!",
+            "action": "!",
+            "headsUp": false,
+            "blockers": [],
+            "declaredExcluded": [],
+            "declaredSatisfied": [],
+            "reviewItems": [],
+            "opportunities": [
+              {
+                "rule": "UTF002",
+                "path": "mod.py",
+                "line": 4,
+                "title": "Remove redundant UTF-8 encode/decode argument",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "Maintainability"
+              },
+              {
+                "rule": "ITER001",
+                "path": "mod.py",
+                "line": 1,
+                "title": "Use generator expression with any()/all()",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "CPU efficiency"
+              },
+              {
+                "rule": "COL002",
+                "path": "mod.py",
+                "line": 3,
+                "title": "Remove redundant list(d.keys()) copy",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "Memory efficiency"
+              },
+              {
+                "rule": "COL001",
+                "path": "mod.py",
+                "line": 2,
+                "title": "Membership directly on dict instead of dict.keys()",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "CPU efficiency"
+              }
+            ],
+            "uncertainty": [],
+            "dynamicImports": [],
+            "scope": {
+              "filesAnalyzed": 1,
+              "filesDiscovered": 1,
+              "coverageComplete": true,
+              "dispositions": {
+                "total": 1,
+                "analyzed": 1,
+                "ignored": 0,
+                "metadataOnly": 0,
+                "failed": 0,
+                "pending": 0,
+                "ignoredByReason": {},
+                "failedFiles": [],
+                "limitsHit": false
+              }
+            },
+            "targetFeatures": [],
+            "limitations": [
+              "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+              "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+            ]
+          },
+          {
+            "version": "3.15",
+            "target": true,
+            "experimental": false,
+            "lifecycle": {
+              "status": "bugfix",
+              "status_label": "Stable (bugfix) · TARGET",
+              "first_release": "2026-10-09",
+              "eol": "2031-10",
+              "pep": "PEP 790",
+              "note": "Current stable release and 3lowball target."
+            },
+            "status": "!",
+            "action": "!",
+            "headsUp": false,
+            "blockers": [],
+            "declaredExcluded": [],
+            "declaredSatisfied": [],
+            "reviewItems": [],
+            "opportunities": [
+              {
+                "rule": "UTF002",
+                "path": "mod.py",
+                "line": 4,
+                "title": "Remove redundant UTF-8 encode/decode argument",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "Maintainability"
+              },
+              {
+                "rule": "ITER001",
+                "path": "mod.py",
+                "line": 1,
+                "title": "Use generator expression with any()/all()",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "CPU efficiency"
+              },
+              {
+                "rule": "COL002",
+                "path": "mod.py",
+                "line": 3,
+                "title": "Remove redundant list(d.keys()) copy",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "Memory efficiency"
+              },
+              {
+                "rule": "COL001",
+                "path": "mod.py",
+                "line": 2,
+                "title": "Membership directly on dict instead of dict.keys()",
+                "kind": "candidate",
+                "risk": "LOW",
+                "impact_area": "CPU efficiency"
+              }
+            ],
+            "uncertainty": [],
+            "dynamicImports": [],
+            "scope": {
+              "filesAnalyzed": 1,
+              "filesDiscovered": 1,
+              "coverageComplete": true,
+              "dispositions": {
+                "total": 1,
+                "analyzed": 1,
+                "ignored": 0,
+                "metadataOnly": 0,
+                "failed": 0,
+                "pending": 0,
+                "ignoredByReason": {},
+                "failedFiles": [],
+                "limitsHit": false
+              }
+            },
+            "targetFeatures": [
+              {
+                "id": "pep810",
+                "label": "PEP 810 — explicit lazy imports (`lazy import`) and `__lazy_modules__` compatibility mechanism",
+                "spec_url": "https://peps.python.org/pep-0810/"
+              },
+              {
+                "id": "pep686",
+                "label": "PEP 686 — UTF-8 mode enabled by default",
+                "spec_url": "https://peps.python.org/pep-0686/"
+              }
+            ],
+            "limitations": [
+              "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+              "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+            ],
+            "nextSteps": [
+              "Review 4 modernization checklist item(s) applicable to this evaluation.",
+              "Target-specific capabilities available: PEP810, PEP686.",
+              "Validate runtime compatibility and performance with the full Fuse (Core) before claiming runtime compatibility or RAISE."
+            ],
+            "evidenceLimitations": [
+              "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+              "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+            ]
+          }
+        ],
+        "declared": [],
+        "coverageComplete": true,
+        "analyzedFiles": 1
+      },
+      "lazySummary": {
+        "entries": [],
+        "dynamicImports": [],
+        "lazyModules": [],
+        "candidateCount": 0,
+        "proposedCount": 0,
+        "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default"
+      },
+      "differential": null,
+      "candidates": {
+        "count": 4,
+        "files": [
+          "mod.py"
+        ]
+      },
+      "blocked": 0,
+      "warnings": [],
+      "registry_version": "2026-12-17.drillbit.1",
+      "selected": [
+        "mod.py#ITER001#1#5#1"
+      ],
+      "evidence_class": "LOCAL_STATIC_PRE_SCREEN",
+      "sanitized": true,
+      "note": "Sanitized summary: source code, excerpts, candidate diff text and raw import statements are not stored in history."
+    }
+  ]
+}

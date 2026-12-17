@@ -1,0 +1,377 @@
+{
+  "base": "https://graomelo.github.io/3lowball-arena/",
+  "ranAt": "2026-12-17T16:45:11.301Z",
+  "parser": "@lezer/python@1.1.22",
+  "registry_version": "2026-12-17.drillbit.1",
+  "repos": [
+    {
+      "repo": "https://github.com/freebsd/pytoport",
+      "state": "COMPLETE",
+      "durationMs": 1844,
+      "commit": "0d4e91fd6ccc345152fcf7c817e4c8f1c22dd952",
+      "branch": "master",
+      "dispositions": {
+        "total": 8,
+        "analyzed": 4,
+        "ignored": 4,
+        "metadataOnly": 0,
+        "failed": 0,
+        "pending": 0,
+        "ignoredByReason": {
+          "irrelevant_asset": 2,
+          "unsupported_format": 2
+        }
+      },
+      "analyzedSourceBytes": 12312,
+      "totalProjectBytes": 15914,
+      "limitsHit": false,
+      "warnings": [
+        "4 credential/private/generated/irrelevant file(s) ignored by default and never read."
+      ],
+      "parser": "@lezer/python@1.1.22",
+      "registry_version": "2026-12-17.drillbit.1",
+      "verdicts": {
+        "3.11": {
+          "status": "!",
+          "action": "!",
+          "blockers": 0,
+          "opportunities": 6,
+          "reviewItems": 5
+        },
+        "3.12": {
+          "status": "!",
+          "action": "!",
+          "blockers": 0,
+          "opportunities": 6,
+          "reviewItems": 5
+        },
+        "3.13": {
+          "status": "!",
+          "action": "!",
+          "blockers": 0,
+          "opportunities": 6,
+          "reviewItems": 5
+        },
+        "3.14": {
+          "status": "!",
+          "action": "!",
+          "blockers": 0,
+          "opportunities": 6,
+          "reviewItems": 5
+        },
+        "3.15": {
+          "status": "!",
+          "action": "!",
+          "blockers": 0,
+          "opportunities": 6,
+          "reviewItems": 5
+        }
+      },
+      "rules": [
+        {
+          "id": "UTF001",
+          "count": 4,
+          "kind": "candidate",
+          "risk": "LOW"
+        },
+        {
+          "id": "GEN001",
+          "count": 3,
+          "kind": "review",
+          "risk": "MEDIUM"
+        },
+        {
+          "id": "LAZY001",
+          "count": 2,
+          "kind": "review",
+          "risk": "MEDIUM"
+        },
+        {
+          "id": "BUI001",
+          "count": 1,
+          "kind": "candidate",
+          "risk": "LOW"
+        },
+        {
+          "id": "UTF002",
+          "count": 1,
+          "kind": "candidate",
+          "risk": "LOW"
+        }
+      ],
+      "findingsSample": [],
+      "candidates": 8,
+      "lazyEntries": 22,
+      "differentialCount": 2,
+      "requestsHosts": [
+        "graomelo.github.io",
+        "api.github.com",
+        "raw.githubusercontent.com"
+      ],
+      "errors": []
+    },
+    {
+      "repo": "https://github.com/pallets/click",
+      "state": "COMPLETE",
+      "durationMs": 22206,
+      "commit": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+      "branch": "main",
+      "dispositions": {
+        "total": 179,
+        "analyzed": 107,
+        "ignored": 72,
+        "metadataOnly": 0,
+        "failed": 0,
+        "pending": 0,
+        "ignoredByReason": {
+          "unsupported_format": 16,
+          "irrelevant_asset": 56
+        }
+      },
+      "analyzedSourceBytes": 1232585,
+      "totalProjectBytes": 1663555,
+      "limitsHit": false,
+      "warnings": [
+        "72 credential/private/generated/irrelevant file(s) ignored by default and never read."
+      ],
+      "parser": "@lezer/python@1.1.22",
+      "registry_version": "2026-12-17.drillbit.1",
+      "verdicts": {
+        "3.11": {
+          "status": "!",
+          "action": "!",
+          "blockers": 0,
+          "opportunities": 24,
+          "reviewItems": 40
+        },
+        "3.12": {
+          "status": "!",
+          "action": "!",
+          "blockers": 0,
+          "opportunities": 24,
+          "reviewItems": 40
+        },
+        "3.13": {
+          "status": "!",
+          "action": "!",
+          "blockers": 0,
+          "opportunities": 24,
+          "reviewItems": 40
+        },
+        "3.14": {
+          "status": "!",
+          "action": "!",
+          "blockers": 0,
+          "opportunities": 24,
+          "reviewItems": 40
+        },
+        "3.15": {
+          "status": "!",
+          "action": "!",
+          "blockers": 0,
+          "opportunities": 24,
+          "reviewItems": 40
+        }
+      },
+      "rules": [
+        {
+          "id": "LAZY001",
+          "count": 27,
+          "kind": "review",
+          "risk": "MEDIUM"
+        },
+        {
+          "id": "UTF001",
+          "count": 15,
+          "kind": "candidate",
+          "risk": "LOW"
+        },
+        {
+          "id": "GEN001",
+          "count": 13,
+          "kind": "review",
+          "risk": "MEDIUM"
+        },
+        {
+          "id": "UTF002",
+          "count": 8,
+          "kind": "candidate",
+          "risk": "LOW"
+        },
+        {
+          "id": "STR001",
+          "count": 1,
+          "kind": "candidate",
+          "risk": "LOW"
+        }
+      ],
+      "findingsSample": [],
+      "candidates": 51,
+      "lazyEntries": 683,
+      "differentialCount": 20,
+      "requestsHosts": [
+        "graomelo.github.io",
+        "api.github.com",
+        "raw.githubusercontent.com"
+      ],
+      "errors": []
+    },
+    {
+      "repo": "https://github.com/Textualize/rich",
+      "state": "PARTIAL",
+      "durationMs": 43451,
+      "commit": "7d1483398facc2a90e7dd247cf5a355980fb2d97",
+      "branch": "main",
+      "dispositions": {
+        "total": 553,
+        "analyzed": 240,
+        "ignored": 313,
+        "metadataOnly": 0,
+        "failed": 0,
+        "pending": 0,
+        "ignoredByReason": {
+          "size_limit": 162,
+          "unsupported_format": 9,
+          "irrelevant_asset": 142
+        }
+      },
+      "analyzedSourceBytes": 1615501,
+      "totalProjectBytes": 19945787,
+      "limitsHit": true,
+      "warnings": [
+        "Repository import was bounded by size/file limits — coverage is partial.",
+        "151 credential/private/generated/irrelevant file(s) ignored by default and never read."
+      ],
+      "parser": "@lezer/python@1.1.22",
+      "registry_version": "2026-12-17.drillbit.1",
+      "verdicts": {
+        "3.11": {
+          "status": "!",
+          "action": "!",
+          "blockers": 0,
+          "opportunities": 3,
+          "reviewItems": 19
+        },
+        "3.12": {
+          "status": "!",
+          "action": "!",
+          "blockers": 0,
+          "opportunities": 3,
+          "reviewItems": 19
+        },
+        "3.13": {
+          "status": "!",
+          "action": "!",
+          "blockers": 0,
+          "opportunities": 3,
+          "reviewItems": 19
+        },
+        "3.14": {
+          "status": "!",
+          "action": "!",
+          "blockers": 0,
+          "opportunities": 3,
+          "reviewItems": 19
+        },
+        "3.15": {
+          "status": "!",
+          "action": "!",
+          "blockers": 0,
+          "opportunities": 3,
+          "reviewItems": 19
+        }
+      },
+      "rules": [
+        {
+          "id": "LAZY001",
+          "count": 16,
+          "kind": "review",
+          "risk": "MEDIUM"
+        },
+        {
+          "id": "GEN001",
+          "count": 2,
+          "kind": "review",
+          "risk": "MEDIUM"
+        },
+        {
+          "id": "UTF001",
+          "count": 2,
+          "kind": "candidate",
+          "risk": "LOW"
+        },
+        {
+          "id": "ITER002",
+          "count": 1,
+          "kind": "review",
+          "risk": "LOW"
+        },
+        {
+          "id": "UTF002",
+          "count": 1,
+          "kind": "candidate",
+          "risk": "LOW"
+        }
+      ],
+      "findingsSample": [],
+      "candidates": 19,
+      "lazyEntries": 270,
+      "differentialCount": 11,
+      "requestsHosts": [
+        "graomelo.github.io",
+        "api.github.com",
+        "raw.githubusercontent.com"
+      ],
+      "errors": []
+    }
+  ],
+  "lazy_fixture": {
+    "source": "lazy import json\\ndef serialize(data):\\n    return json.dumps(data)",
+    "state": "COMPLETE",
+    "durationMs": 112,
+    "syntax_features": [
+      {
+        "id": "pep810-lazy-import",
+        "minVersion": "3.15",
+        "line": 1
+      }
+    ],
+    "verdicts": {
+      "3.11": {
+        "status": "OUT",
+        "action": "OUT",
+        "blockers": [
+          "PEP 810 explicit lazy import (`lazy import`/`lazy from`) requires Python 3.15"
+        ]
+      },
+      "3.12": {
+        "status": "OUT",
+        "action": "OUT",
+        "blockers": [
+          "PEP 810 explicit lazy import (`lazy import`/`lazy from`) requires Python 3.15"
+        ]
+      },
+      "3.13": {
+        "status": "OUT",
+        "action": "OUT",
+        "blockers": [
+          "PEP 810 explicit lazy import (`lazy import`/`lazy from`) requires Python 3.15"
+        ]
+      },
+      "3.14": {
+        "status": "OUT",
+        "action": "OUT",
+        "blockers": [
+          "PEP 810 explicit lazy import (`lazy import`/`lazy from`) requires Python 3.15"
+        ]
+      },
+      "3.15": {
+        "status": "CHECK",
+        "action": "HEADS UP",
+        "blockers": []
+      }
+    },
+    "note": "Static syntax check only; not functional/runtime proof. Parser base grammar 1.1.22 with PEP 810 preprocessor validated against local CPython 3.15.0 oracle.",
+    "errors": []
+  }
+}

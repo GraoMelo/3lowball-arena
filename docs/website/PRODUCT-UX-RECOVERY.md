@@ -272,11 +272,47 @@ non-execution boundaries untouched; US$ 0/month; product makes zero Worker reque
   match-case pattern fallback recovery; definition names excluded from legacy-name rules;
   role-based lazy-import classification.
 
-### Production qualification (H79)
+### Production qualification (H79) — published 2026-12-17
 
-See `artifacts/website/functional-tests/h79-published/` and
-`artifacts/website/functional-tests/h79-public-repos-production/summary.json` added after
-deployment; Lighthouse reports in `artifacts/website/lighthouse/h79-published/` (gitignored).
+Commit `8c2d119` pushed to `main`; GitHub Pages served the new build
+(`3lowball Arena — Drill Bit: Submit. Analyze. Modernize.`).
+
+- **Playwright H79 production**: **114/114 PASS** against
+  `https://graomelo.github.io/3lowball-arena/` (0 console errors). Evidence:
+  `artifacts/website/functional-tests/h79-published/h79-results.json`; screenshots (gitignored):
+  `artifacts/website/screenshots/h79-published/` (submission, progress indicator, coverage summary,
+  interpreter details, checklist, candidate diff, Fuse Preview, saved reports, mobile).
+  Includes real GitHub import `pypa/sampleproject` (commit `621e4974ca…`), ZIP import, worker-fallback,
+  Cloudflare-unreachable/local-only checks, history v2 after browser refresh, mobile 390 and
+  keyboard-only submission.
+- **Responsive production check**: 20 checks across widths 360/768/1024/1440 × home/fuse/results/
+  history → **0 horizontal-overflow failures** (`artifacts/website/functional-tests/h79-published/
+  responsive-h79.json`).
+- **Public repositories on production** (`artifacts/website/functional-tests/h79-public-repos-production/
+  public-repos-summary.json`, public GitHub import only, unauthenticated API):
+
+| Repo | State | Total / analyzed / ignored / failed | Duration (measured) | Verdicts 3.11–3.15 | Rules |
+|---|---|---|---|---|---|
+| freebsd/pytoport | COMPLETE | 8 / 4 / 4 / 0 | 1.84 s | `!` all (no blockers) | UTF001×4, GEN001×3, LAZY001×2, BUI001, UTF002 |
+| pallets/click | COMPLETE | 179 / 107 / 72 / 0 | 22.21 s | `!` all (no blockers) | LAZY001×27, UTF001×15, GEN001×13, UTF002×8, STR001 |
+| Textualize/rich | PARTIAL (GitHub cap 240 files / 6 MiB; 553 discovered) | 553 / 240 / 313 / 0 | 43.45 s | `!` all (no blockers) | LAZY001×16, GEN001×2, UTF001×2, ITER002, UTF002 |
+| Controlled lazy fixture `lazy import json…` | COMPLETE | 1 / 1 / 0 / 0 | ms | 3.11–3.14 OUT (syntax PEP 810 requires 3.15); 3.15 CHECK + HEADS UP | syntax pep810-lazy-import |
+
+  Note: this is static syntax/API analysis only — 3.15 passing the static syntax check is not
+  functional proof. Rich is PARTIAL because the public GitHub import is bounded at 240 files/6 MiB
+  (coverage is reported with denominator 553).
+- **Lighthouse production** (Lighthouse 13.9.0 CLI, local host lab — measured, host-dependent;
+  reports gitignored under `artifacts/website/lighthouse/h79-published/`, summary at
+  `artifacts/website/functional-tests/h79-published/lighthouse-summary.json`):
+  mobile Performance **80**, Accessibility **100**, Best Practices **100**, SEO **100**, LCP 1.2 s,
+  TBT 860 ms, CLS 0, total size 160 KiB; desktop Performance **71**, Accessibility/Best Practices/
+  SEO **100**, LCP 0.4 s, TBT 910 ms, CLS 0. Performance remains host-lab limited (TBT dominated by
+  JS parse/exec); reported as measured, not hidden.
+- **Worker unchanged**: `GET https://3lowball-arena-api.everton-win32.workers.dev/health` → 200
+  `{status:ok, version:1.0.0, environment:production}`; `/capabilities` → 200
+  (`budget_status: local_only`, `python_execution:false`, `report_submission:false`,
+  `public_reports:false`, `github_public_reads:false`). No Worker/D1/KV/R2/Queues/billing changes;
+  product makes zero Worker requests (verified in H79 local and production).
 
 ### Remaining limitations (honest)
 

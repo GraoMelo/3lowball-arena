@@ -1,0 +1,479 @@
+{
+  "format": "3lowball-arena-report/2",
+  "generator": "3lowball Arena — Drill Bit (browser local static pre-screen)",
+  "disclaimer": "Static analysis only. Not OEP evidence; no competitive Lowball Score; no confirmed performance gains. Runtime validation pending Fuse.",
+  "report": {
+    "format": "3lowball-arena-report/2",
+    "id": "d7702227-1832-4036-a027-60e9f01b80fc",
+    "timestamp": "2026-12-17T16:44:41.463Z",
+    "alias": "folder:oversized_mix",
+    "source": "folder",
+    "state": "PARTIAL",
+    "revision": null,
+    "provenance": {
+      "source": "folder",
+      "revision": null,
+      "parser": "@lezer/python@1.1.22",
+      "preprocessors": "PEP 810 lazy import / PEP 750 t-strings (same-length, validated against CPython 3.15.0 locally)",
+      "registry_version": "2026-12-17.drillbit.1",
+      "versions_source": "https://devguide.python.org/versions/",
+      "versions_fetched_at": "2026-12-17"
+    },
+    "summary": {
+      "discovered": 2,
+      "analyzed": 1,
+      "ignored": 1,
+      "metadataOnly": 0,
+      "failed": 0,
+      "pending": 0,
+      "lines": 1,
+      "totalProjectBytes": 420019,
+      "analyzedSourceBytes": 11,
+      "durationMs": 212,
+      "rulesTriggered": 0,
+      "candidateCount": 0,
+      "reviewCount": 0,
+      "blockerCount": 0,
+      "requiresReviewCount": 0,
+      "opportunitiesCount": 0,
+      "limitsHit": true,
+      "ignoredByReason": {
+        "size_limit": {
+          "label": "Size limit",
+          "count": 1,
+          "bytes": 420008
+        }
+      }
+    },
+    "dispositions": {
+      "total": 2,
+      "analyzed": 1,
+      "ignored": 1,
+      "metadataOnly": 0,
+      "failed": 0,
+      "pending": 0,
+      "ignoredByReason": {
+        "size_limit": {
+          "label": "Size limit",
+          "count": 1,
+          "bytes": 420008
+        }
+      },
+      "failedFiles": []
+    },
+    "inventory": [
+      {
+        "path": "oversized_mix/huge.py",
+        "disposition": "ignored",
+        "reasonCode": "size_limit",
+        "reason": "exceeds per-file limit (256.0 KiB)",
+        "size": 420008,
+        "category": "ignored"
+      },
+      {
+        "path": "oversized_mix/ok.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 11,
+        "category": "python",
+        "failureReason": null
+      }
+    ],
+    "files": [
+      {
+        "path": "oversized_mix/ok.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 11,
+        "sourceBytes": 11,
+        "lines": 1,
+        "metrics": {
+          "bytes": 11,
+          "lines": 1,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 9
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      }
+    ],
+    "findings": [],
+    "rules": [],
+    "candidates": [],
+    "blocked": [],
+    "dependencies": [],
+    "importsSummary": [],
+    "dsm": {
+      "nodes": [
+        "ok"
+      ],
+      "matrix": [
+        [
+          0
+        ]
+      ],
+      "edges": [],
+      "outDegree": [
+        0
+      ],
+      "inDegree": [
+        0
+      ],
+      "topologicalOrder": [
+        "ok"
+      ],
+      "cyclicModules": [],
+      "reachability": [
+        {
+          "module": "ok",
+          "reaches": 0
+        }
+      ]
+    },
+    "compatibility": {
+      "schema_version": "1.0",
+      "policy_source": "https://devguide.python.org/versions/",
+      "policy_fetched_at": "2026-12-17",
+      "target": "3.15",
+      "stable_matrix": [
+        "3.11",
+        "3.12",
+        "3.13",
+        "3.14",
+        "3.15"
+      ],
+      "rows": [
+        {
+          "version": "3.11",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "security",
+            "status_label": "Security-only",
+            "first_release": "2022-10-24",
+            "eol": "2027-10",
+            "pep": "PEP 664",
+            "note": "Security fixes only."
+          },
+          "status": "!",
+          "action": "!",
+          "headsUp": false,
+          "blockers": [],
+          "declaredExcluded": [],
+          "declaredSatisfied": [],
+          "reviewItems": [],
+          "opportunities": [],
+          "uncertainty": [
+            "import limits were applied (partial coverage)"
+          ],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 1,
+            "filesDiscovered": 2,
+            "coverageComplete": false,
+            "dispositions": {
+              "total": 2,
+              "analyzed": 1,
+              "ignored": 1,
+              "metadataOnly": 0,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "size_limit": {
+                  "label": "Size limit",
+                  "count": 1,
+                  "bytes": 420008
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": true
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.12",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "security",
+            "status_label": "Security-only",
+            "first_release": "2023-10-02",
+            "eol": "2028-10",
+            "pep": "PEP 693",
+            "note": "Security fixes only."
+          },
+          "status": "!",
+          "action": "!",
+          "headsUp": false,
+          "blockers": [],
+          "declaredExcluded": [],
+          "declaredSatisfied": [],
+          "reviewItems": [],
+          "opportunities": [],
+          "uncertainty": [
+            "import limits were applied (partial coverage)"
+          ],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 1,
+            "filesDiscovered": 2,
+            "coverageComplete": false,
+            "dispositions": {
+              "total": 2,
+              "analyzed": 1,
+              "ignored": 1,
+              "metadataOnly": 0,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "size_limit": {
+                  "label": "Size limit",
+                  "count": 1,
+                  "bytes": 420008
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": true
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.13",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "security",
+            "status_label": "Security-only",
+            "first_release": "2024-10-07",
+            "eol": "2029-10",
+            "pep": "PEP 719",
+            "note": "Security fixes only."
+          },
+          "status": "!",
+          "action": "!",
+          "headsUp": false,
+          "blockers": [],
+          "declaredExcluded": [],
+          "declaredSatisfied": [],
+          "reviewItems": [],
+          "opportunities": [],
+          "uncertainty": [
+            "import limits were applied (partial coverage)"
+          ],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 1,
+            "filesDiscovered": 2,
+            "coverageComplete": false,
+            "dispositions": {
+              "total": 2,
+              "analyzed": 1,
+              "ignored": 1,
+              "metadataOnly": 0,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "size_limit": {
+                  "label": "Size limit",
+                  "count": 1,
+                  "bytes": 420008
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": true
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.14",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "bugfix",
+            "status_label": "Stable (bugfix)",
+            "first_release": "2025-10-07",
+            "eol": "2030-10",
+            "pep": "PEP 745",
+            "note": "Stable release; bug and security fixes."
+          },
+          "status": "!",
+          "action": "!",
+          "headsUp": false,
+          "blockers": [],
+          "declaredExcluded": [],
+          "declaredSatisfied": [],
+          "reviewItems": [],
+          "opportunities": [],
+          "uncertainty": [
+            "import limits were applied (partial coverage)"
+          ],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 1,
+            "filesDiscovered": 2,
+            "coverageComplete": false,
+            "dispositions": {
+              "total": 2,
+              "analyzed": 1,
+              "ignored": 1,
+              "metadataOnly": 0,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "size_limit": {
+                  "label": "Size limit",
+                  "count": 1,
+                  "bytes": 420008
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": true
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.15",
+          "target": true,
+          "experimental": false,
+          "lifecycle": {
+            "status": "bugfix",
+            "status_label": "Stable (bugfix) · TARGET",
+            "first_release": "2026-10-09",
+            "eol": "2031-10",
+            "pep": "PEP 790",
+            "note": "Current stable release and 3lowball target."
+          },
+          "status": "!",
+          "action": "!",
+          "headsUp": false,
+          "blockers": [],
+          "declaredExcluded": [],
+          "declaredSatisfied": [],
+          "reviewItems": [],
+          "opportunities": [],
+          "uncertainty": [
+            "import limits were applied (partial coverage)"
+          ],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 1,
+            "filesDiscovered": 2,
+            "coverageComplete": false,
+            "dispositions": {
+              "total": 2,
+              "analyzed": 1,
+              "ignored": 1,
+              "metadataOnly": 0,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "size_limit": {
+                  "label": "Size limit",
+                  "count": 1,
+                  "bytes": 420008
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": true
+            }
+          },
+          "targetFeatures": [
+            {
+              "id": "pep810",
+              "label": "PEP 810 — explicit lazy imports (`lazy import`) and `__lazy_modules__` compatibility mechanism",
+              "spec_url": "https://peps.python.org/pep-0810/"
+            },
+            {
+              "id": "pep686",
+              "label": "PEP 686 — UTF-8 mode enabled by default",
+              "spec_url": "https://peps.python.org/pep-0686/"
+            }
+          ],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ],
+          "nextSteps": [
+            "Target-specific capabilities available: PEP810, PEP686.",
+            "Validate runtime compatibility and performance with the full Fuse (Core) before claiming runtime compatibility or RAISE."
+          ],
+          "evidenceLimitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        }
+      ],
+      "declared": [],
+      "coverageComplete": false,
+      "analyzedFiles": 1
+    },
+    "lazySummary": {
+      "entries": [],
+      "dynamicImports": [],
+      "lazyModules": [],
+      "candidateCount": 0,
+      "proposedCount": 0,
+      "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default"
+    },
+    "differentials": [],
+    "warnings": [],
+    "evidence_class": "LOCAL_STATIC_PRE_SCREEN",
+    "score": null,
+    "selected": []
+  }
+}

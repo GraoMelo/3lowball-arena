@@ -1,0 +1,1643 @@
+{
+  "format": "3lowball-arena-report/2",
+  "generator": "3lowball Arena — Drill Bit (browser local static pre-screen)",
+  "disclaimer": "Static analysis only. Not OEP evidence; no competitive Lowball Score; no confirmed performance gains. Runtime validation pending Fuse.",
+  "report": {
+    "format": "3lowball-arena-report/2",
+    "id": "529a271e-9350-4092-b386-a3e046883edb",
+    "timestamp": "2026-12-17T16:45:00.060Z",
+    "alias": "github:pypa/sampleproject@621e4974ca",
+    "source": "github",
+    "state": "COMPLETE",
+    "revision": {
+      "url": "https://github.com/pypa/sampleproject",
+      "owner": "pypa",
+      "repo": "sampleproject",
+      "branch": "main",
+      "commit": "621e4974ca25ce531773def586ba3ed8e736b3fc",
+      "defaultBranch": "main",
+      "kind": "github-public"
+    },
+    "provenance": {
+      "source": "github",
+      "revision": {
+        "url": "https://github.com/pypa/sampleproject",
+        "owner": "pypa",
+        "repo": "sampleproject",
+        "branch": "main",
+        "commit": "621e4974ca25ce531773def586ba3ed8e736b3fc",
+        "defaultBranch": "main",
+        "kind": "github-public"
+      },
+      "parser": "@lezer/python@1.1.22",
+      "preprocessors": "PEP 810 lazy import / PEP 750 t-strings (same-length, validated against CPython 3.15.0 locally)",
+      "registry_version": "2026-12-17.drillbit.1",
+      "versions_source": "https://devguide.python.org/versions/",
+      "versions_fetched_at": "2026-12-17"
+    },
+    "summary": {
+      "discovered": 12,
+      "analyzed": 6,
+      "ignored": 6,
+      "metadataOnly": 0,
+      "failed": 0,
+      "pending": 0,
+      "lines": 239,
+      "totalProjectBytes": 13390,
+      "analyzedSourceBytes": 8817,
+      "durationMs": 272,
+      "rulesTriggered": 1,
+      "candidateCount": 0,
+      "reviewCount": 1,
+      "blockerCount": 0,
+      "requiresReviewCount": 1,
+      "opportunitiesCount": 1,
+      "limitsHit": false,
+      "ignoredByReason": {
+        "irrelevant_asset": {
+          "label": "Irrelevant project asset",
+          "count": 4,
+          "bytes": 4426
+        },
+        "unsupported_format": {
+          "label": "Unsupported format",
+          "count": 2,
+          "bytes": 147
+        }
+      }
+    },
+    "dispositions": {
+      "total": 12,
+      "analyzed": 6,
+      "ignored": 6,
+      "metadataOnly": 0,
+      "failed": 0,
+      "pending": 0,
+      "ignoredByReason": {
+        "irrelevant_asset": {
+          "label": "Irrelevant project asset",
+          "count": 4,
+          "bytes": 4426
+        },
+        "unsupported_format": {
+          "label": "Unsupported format",
+          "count": 2,
+          "bytes": 147
+        }
+      },
+      "failedFiles": []
+    },
+    "inventory": [
+      {
+        "path": ".github/workflows/release.yml",
+        "disposition": "ignored",
+        "reasonCode": "irrelevant_asset",
+        "reason": "VCS/IDE/dependency-install directory excluded by default",
+        "size": 780,
+        "category": "ignored"
+      },
+      {
+        "path": ".github/workflows/test.yml",
+        "disposition": "ignored",
+        "reasonCode": "irrelevant_asset",
+        "reason": "VCS/IDE/dependency-install directory excluded by default",
+        "size": 761,
+        "category": "ignored"
+      },
+      {
+        "path": ".gitignore",
+        "disposition": "ignored",
+        "reasonCode": "unsupported_format",
+        "reason": "unsupported file format",
+        "size": 138,
+        "category": "ignored"
+      },
+      {
+        "path": "LICENSE.txt",
+        "disposition": "ignored",
+        "reasonCode": "irrelevant_asset",
+        "reason": "documentation/media/text asset excluded as irrelevant",
+        "size": 1081,
+        "category": "ignored"
+      },
+      {
+        "path": "README.md",
+        "disposition": "ignored",
+        "reasonCode": "irrelevant_asset",
+        "reason": "documentation/media/text asset excluded as irrelevant",
+        "size": 1804,
+        "category": "ignored"
+      },
+      {
+        "path": "src/sample/package_data.dat",
+        "disposition": "ignored",
+        "reasonCode": "unsupported_format",
+        "reason": "unsupported file format",
+        "size": 9,
+        "category": "ignored"
+      },
+      {
+        "path": "noxfile.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 1463,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "pyproject.toml",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 6684,
+        "category": "packaging",
+        "failureReason": null
+      },
+      {
+        "path": "src/sample/__init__.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 111,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "src/sample/simple.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 43,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "tests/__init__.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 99,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "tests/test_simple.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 417,
+        "category": "python",
+        "failureReason": null
+      }
+    ],
+    "files": [
+      {
+        "path": "noxfile.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 1463,
+        "sourceBytes": 1463,
+        "lines": 53,
+        "metrics": {
+          "bytes": 1463,
+          "lines": 53,
+          "blank": 14,
+          "commentLike": 14,
+          "leadingTab": 0,
+          "maxLineLength": 74
+        },
+        "findings": [
+          {
+            "id": "LAZY001",
+            "rule": "LAZY001",
+            "title": "Lazy import candidate (explicit semantic review)",
+            "family": "Lazy imports",
+            "spec": "PEP 810 — Explicit lazy imports (Python 3.15) and __lazy_modules__ compatibility mechanism",
+            "spec_url": "https://peps.python.org/pep-0810/",
+            "kind": "review",
+            "risk": "MEDIUM",
+            "group": "startup",
+            "impact_area": "Startup latency",
+            "detection": "ast",
+            "min_required_python": "3.15",
+            "transform_min_python": "3.15",
+            "validation": [
+              "tests",
+              "semantic_review"
+            ],
+            "limitations": "Static usage heuristic. Importing a single symbol still executes the module when first used; side effects, registration, monkey patching and error timing must be reviewed. Never auto-applied.",
+            "line": 13,
+            "column": 1,
+            "from": 400,
+            "to": 409,
+            "symbol": "os",
+            "current": "import os",
+            "suggested": "Review deferring this import: (1) Python 3.15 explicit 'lazy import' (2) compatibility-preserving __lazy_modules__ list (ignored by older interpreters) (3) function-level deferred import.",
+            "detail": "Only referenced inside a single function/class scope: deferred loading candidate. Importing a symbol still executes the module when first used; review side effects.",
+            "symbol_info": null,
+            "edits": [
+              {
+                "start": 400,
+                "end": 406,
+                "replacement": "lazy import"
+              }
+            ],
+            "lazy_options": [
+              {
+                "strategy": "explicit_lazy",
+                "title": "Python 3.15 explicit lazy import",
+                "min_python": "3.15",
+                "syntax": "lazy import os",
+                "note": "Requires Python 3.15+ (syntax blocker on older interpreters). Validated against CPython 3.15.0 in tests."
+              },
+              {
+                "strategy": "lazy_modules_compat",
+                "title": "Compatibility-preserving __lazy_modules__ list",
+                "min_python": "3.15",
+                "syntax": "__lazy_modules__ = [\"os\"]",
+                "note": "Older interpreters ignore __lazy_modules__ (plain module variable) and import eagerly; Python 3.15 makes the listed module-scope imports lazy. No import syntax change."
+              },
+              {
+                "strategy": "function_level_deferred",
+                "title": "Function-level deferred import",
+                "min_python": "3.11",
+                "syntax": "def f():\n    import os",
+                "note": "Move the import into the function(s) that use it — works on every matrix version; review repeated import lookup and error timing."
+              }
+            ],
+            "lazy_usage": "function_only",
+            "lazy_transform_note": "candidate diff shown is the Python 3.15 explicit lazy form; review semantics before applying.",
+            "path": "noxfile.py",
+            "key": "noxfile.py#LAZY001#13#1#0",
+            "change_before": "import os",
+            "change_after": "lazy import os",
+            "change_line": 13
+          }
+        ],
+        "imports": [
+          {
+            "module": "os",
+            "level": 0,
+            "line": 13
+          },
+          {
+            "module": "nox",
+            "level": 0,
+            "line": 15
+          }
+        ],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [
+            {
+              "module": "os",
+              "line": 13,
+              "column": 1,
+              "from": 400,
+              "to": 409,
+              "statement": "import os",
+              "kind": "eager",
+              "usage": "function_only",
+              "status": "candidate",
+              "note": "Only referenced inside a single function/class scope: deferred loading candidate. Importing a symbol still executes the module when first used; review side effects.",
+              "proposed": true
+            },
+            {
+              "module": "nox",
+              "line": 15,
+              "column": 1,
+              "from": 411,
+              "to": 421,
+              "statement": "import nox",
+              "kind": "eager",
+              "usage": "initialization",
+              "status": "no_action",
+              "note": "Used at module top level (initialization): lazy loading could change startup semantics; no action suggested."
+            }
+          ],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 1,
+          "proposedCount": 1,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": {
+          "status": "candidate_generated",
+          "file": "noxfile.py",
+          "label": "STATIC DIFFERENTIAL ANALYSIS — compares original and candidate text without executing code; NOT functional regression testing",
+          "originalHash": "8802c3389a6387d3dd3046836de60da613fdf8821c455475c01e7cfe98126423",
+          "candidateHash": "fa3f5da5c31d5a2f385537d08a8b7118ac9ee23da18b07acbeb5c7779ddbf142",
+          "syntax": {
+            "original": {
+              "ok": true,
+              "required": "3.0",
+              "features": []
+            },
+            "candidate": {
+              "ok": true,
+              "required": "3.15",
+              "features": [
+                "pep810-lazy-import"
+              ]
+            }
+          },
+          "summary": {
+            "original": {
+              "nodeCount": 275,
+              "functions": [
+                "lint",
+                "build_and_check_dists",
+                "tests"
+              ],
+              "classes": [],
+              "typeAliases": [],
+              "imports": 2
+            },
+            "candidate": {
+              "nodeCount": 275,
+              "functions": [
+                "lint",
+                "build_and_check_dists",
+                "tests"
+              ],
+              "classes": [],
+              "typeAliases": [],
+              "imports": 2
+            }
+          },
+          "compatibilityBefore": {
+            "3.11": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.12": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.13": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.14": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.15": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            }
+          },
+          "compatibilityAfter": {
+            "3.11": {
+              "status": "OUT",
+              "reasons": [
+                "syntax pep810-lazy-import requires Python 3.15"
+              ]
+            },
+            "3.12": {
+              "status": "OUT",
+              "reasons": [
+                "syntax pep810-lazy-import requires Python 3.15"
+              ]
+            },
+            "3.13": {
+              "status": "OUT",
+              "reasons": [
+                "syntax pep810-lazy-import requires Python 3.15"
+              ]
+            },
+            "3.14": {
+              "status": "OUT",
+              "reasons": [
+                "syntax pep810-lazy-import requires Python 3.15"
+              ]
+            },
+            "3.15": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            }
+          },
+          "compatibilityChanges": [
+            {
+              "version": "3.11",
+              "before": "COMPATIBLE_STATIC",
+              "after": "OUT",
+              "reasons": [
+                "syntax pep810-lazy-import requires Python 3.15"
+              ]
+            },
+            {
+              "version": "3.12",
+              "before": "COMPATIBLE_STATIC",
+              "after": "OUT",
+              "reasons": [
+                "syntax pep810-lazy-import requires Python 3.15"
+              ]
+            },
+            {
+              "version": "3.13",
+              "before": "COMPATIBLE_STATIC",
+              "after": "OUT",
+              "reasons": [
+                "syntax pep810-lazy-import requires Python 3.15"
+              ]
+            },
+            {
+              "version": "3.14",
+              "before": "COMPATIBLE_STATIC",
+              "after": "OUT",
+              "reasons": [
+                "syntax pep810-lazy-import requires Python 3.15"
+              ]
+            }
+          ],
+          "findingsBefore": {
+            "LAZY001": 1
+          },
+          "findingsAfter": {},
+          "changes": [
+            {
+              "area": "imports",
+              "detail": "+1/-1 import statements changed (e.g. lazy import os)"
+            },
+            {
+              "area": "public_signatures",
+              "detail": "no public function/class/type signature changes detected"
+            },
+            {
+              "area": "ast_structure",
+              "detail": "nodes 275 → 275; functions 3 → 3; classes 0 → 0; type aliases 0 → 0"
+            },
+            {
+              "area": "syntax_features",
+              "detail": "added: pep810-lazy-import; removed: none; required syntax: 3.0 → 3.15"
+            },
+            {
+              "area": "rules",
+              "detail": "before: {\"LAZY001\":1}; after: {}"
+            }
+          ],
+          "conflicts": [],
+          "provenance": {
+            "file": "noxfile.py",
+            "appliedRules": [
+              "LAZY001"
+            ],
+            "editCount": 1
+          }
+        },
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "pyproject.toml",
+        "category": "packaging",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "manifest",
+        "failureReason": null,
+        "bytes": 6684,
+        "sourceBytes": 6684,
+        "lines": 162,
+        "metrics": {
+          "bytes": 6684,
+          "lines": 162,
+          "blank": 23,
+          "commentLike": 97,
+          "leadingTab": 0,
+          "maxLineLength": 95
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": []
+        },
+        "differential": null,
+        "dependencies": [
+          {
+            "name": "peppercorn",
+            "spec": "peppercorn",
+            "source": "pyproject.toml dependencies"
+          }
+        ],
+        "requiresPython": ">=3.9",
+        "extra": {
+          "project": "sampleproject"
+        }
+      },
+      {
+        "path": "src/sample/__init__.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 111,
+        "sourceBytes": 111,
+        "lines": 3,
+        "metrics": {
+          "bytes": 111,
+          "lines": 3,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 49
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "src/sample/simple.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 43,
+        "sourceBytes": 43,
+        "lines": 2,
+        "metrics": {
+          "bytes": 43,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 21
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "tests/__init__.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 99,
+        "sourceBytes": 99,
+        "lines": 2,
+        "metrics": {
+          "bytes": 99,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 2,
+          "leadingTab": 0,
+          "maxLineLength": 76
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "tests/test_simple.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 417,
+        "sourceBytes": 417,
+        "lines": 17,
+        "metrics": {
+          "bytes": 417,
+          "lines": 17,
+          "blank": 7,
+          "commentLike": 3,
+          "leadingTab": 0,
+          "maxLineLength": 76
+        },
+        "findings": [],
+        "imports": [
+          {
+            "module": "unittest",
+            "level": 0,
+            "line": 5
+          },
+          {
+            "module": "sample",
+            "level": 0,
+            "line": 7
+          }
+        ],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [
+            {
+              "module": "unittest",
+              "line": 5,
+              "column": 1,
+              "from": 209,
+              "to": 224,
+              "statement": "import unittest",
+              "kind": "eager",
+              "usage": "initialization",
+              "status": "no_action",
+              "note": "Used at module top level (initialization): lazy loading could change startup semantics; no action suggested."
+            },
+            {
+              "module": "sample.simple",
+              "line": 7,
+              "column": 1,
+              "from": 226,
+              "to": 259,
+              "statement": "from sample.simple import add_one",
+              "kind": "eager",
+              "usage": "function_only",
+              "status": "candidate",
+              "note": "Only referenced inside a single function/class scope: deferred loading candidate. Importing a symbol still executes the module when first used; review side effects. Test/example/docs/benchmark path: classified only; no lazy-import checklist diff proposed by default.",
+              "proposed": false
+            }
+          ],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 1,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      }
+    ],
+    "findings": [
+      {
+        "id": "LAZY001",
+        "rule": "LAZY001",
+        "title": "Lazy import candidate (explicit semantic review)",
+        "family": "Lazy imports",
+        "spec": "PEP 810 — Explicit lazy imports (Python 3.15) and __lazy_modules__ compatibility mechanism",
+        "spec_url": "https://peps.python.org/pep-0810/",
+        "kind": "review",
+        "risk": "MEDIUM",
+        "group": "startup",
+        "impact_area": "Startup latency",
+        "detection": "ast",
+        "min_required_python": "3.15",
+        "transform_min_python": "3.15",
+        "validation": [
+          "tests",
+          "semantic_review"
+        ],
+        "limitations": "Static usage heuristic. Importing a single symbol still executes the module when first used; side effects, registration, monkey patching and error timing must be reviewed. Never auto-applied.",
+        "line": 13,
+        "column": 1,
+        "from": 400,
+        "to": 409,
+        "symbol": "os",
+        "current": "import os",
+        "suggested": "Review deferring this import: (1) Python 3.15 explicit 'lazy import' (2) compatibility-preserving __lazy_modules__ list (ignored by older interpreters) (3) function-level deferred import.",
+        "detail": "Only referenced inside a single function/class scope: deferred loading candidate. Importing a symbol still executes the module when first used; review side effects.",
+        "symbol_info": null,
+        "edits": [
+          {
+            "start": 400,
+            "end": 406,
+            "replacement": "lazy import"
+          }
+        ],
+        "lazy_options": [
+          {
+            "strategy": "explicit_lazy",
+            "title": "Python 3.15 explicit lazy import",
+            "min_python": "3.15",
+            "syntax": "lazy import os",
+            "note": "Requires Python 3.15+ (syntax blocker on older interpreters). Validated against CPython 3.15.0 in tests."
+          },
+          {
+            "strategy": "lazy_modules_compat",
+            "title": "Compatibility-preserving __lazy_modules__ list",
+            "min_python": "3.15",
+            "syntax": "__lazy_modules__ = [\"os\"]",
+            "note": "Older interpreters ignore __lazy_modules__ (plain module variable) and import eagerly; Python 3.15 makes the listed module-scope imports lazy. No import syntax change."
+          },
+          {
+            "strategy": "function_level_deferred",
+            "title": "Function-level deferred import",
+            "min_python": "3.11",
+            "syntax": "def f():\n    import os",
+            "note": "Move the import into the function(s) that use it — works on every matrix version; review repeated import lookup and error timing."
+          }
+        ],
+        "lazy_usage": "function_only",
+        "lazy_transform_note": "candidate diff shown is the Python 3.15 explicit lazy form; review semantics before applying.",
+        "path": "noxfile.py",
+        "key": "noxfile.py#LAZY001#13#1#0",
+        "change_before": "import os",
+        "change_after": "lazy import os",
+        "change_line": 13
+      }
+    ],
+    "rules": [
+      {
+        "rule": "LAZY001",
+        "id": "LAZY001",
+        "title": "Lazy import candidate (explicit semantic review)",
+        "family": "Lazy imports",
+        "kind": "review",
+        "risk": "MEDIUM",
+        "group": "startup",
+        "impact_area": "Startup latency",
+        "spec_url": "https://peps.python.org/pep-0810/",
+        "detection": "ast",
+        "count": 1
+      }
+    ],
+    "candidates": [
+      {
+        "path": "noxfile.py",
+        "line": 13,
+        "rule": "LAZY001",
+        "before": "import os",
+        "after": "lazy import os",
+        "findingKey": "noxfile.py#LAZY001#13#1#0"
+      }
+    ],
+    "blocked": [],
+    "dependencies": [
+      {
+        "name": "peppercorn",
+        "spec": "peppercorn",
+        "source": "pyproject.toml dependencies",
+        "path": "pyproject.toml"
+      }
+    ],
+    "importsSummary": [
+      {
+        "module": "nox",
+        "count": 1
+      },
+      {
+        "module": "os",
+        "count": 1
+      },
+      {
+        "module": "sample",
+        "count": 1
+      },
+      {
+        "module": "unittest",
+        "count": 1
+      }
+    ],
+    "dsm": {
+      "nodes": [
+        "noxfile",
+        "__init__",
+        "simple",
+        "__init__",
+        "test_simple"
+      ],
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "edges": [],
+      "outDegree": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inDegree": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topologicalOrder": [
+        "__init__",
+        "__init__",
+        "noxfile",
+        "simple",
+        "test_simple"
+      ],
+      "cyclicModules": [],
+      "reachability": [
+        {
+          "module": "noxfile",
+          "reaches": 0
+        },
+        {
+          "module": "__init__",
+          "reaches": 0
+        },
+        {
+          "module": "simple",
+          "reaches": 0
+        },
+        {
+          "module": "__init__",
+          "reaches": 0
+        },
+        {
+          "module": "test_simple",
+          "reaches": 0
+        }
+      ]
+    },
+    "compatibility": {
+      "schema_version": "1.0",
+      "policy_source": "https://devguide.python.org/versions/",
+      "policy_fetched_at": "2026-12-17",
+      "target": "3.15",
+      "stable_matrix": [
+        "3.11",
+        "3.12",
+        "3.13",
+        "3.14",
+        "3.15"
+      ],
+      "rows": [
+        {
+          "version": "3.11",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "security",
+            "status_label": "Security-only",
+            "first_release": "2022-10-24",
+            "eol": "2027-10",
+            "pep": "PEP 664",
+            "note": "Security fixes only."
+          },
+          "status": "!",
+          "action": "!",
+          "headsUp": false,
+          "blockers": [],
+          "declaredExcluded": [],
+          "declaredSatisfied": [
+            {
+              "path": "pyproject.toml",
+              "spec": ">=3.9"
+            }
+          ],
+          "reviewItems": [
+            {
+              "rule": "LAZY001",
+              "path": "noxfile.py",
+              "line": 13,
+              "title": "Lazy import candidate (explicit semantic review)",
+              "kind": "review",
+              "risk": "MEDIUM",
+              "impact_area": "Startup latency"
+            }
+          ],
+          "opportunities": [],
+          "uncertainty": [],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 5,
+            "filesDiscovered": 12,
+            "coverageComplete": true,
+            "dispositions": {
+              "total": 12,
+              "analyzed": 6,
+              "ignored": 6,
+              "metadataOnly": 0,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "irrelevant_asset": {
+                  "label": "Irrelevant project asset",
+                  "count": 4,
+                  "bytes": 4426
+                },
+                "unsupported_format": {
+                  "label": "Unsupported format",
+                  "count": 2,
+                  "bytes": 147
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": false
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.12",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "security",
+            "status_label": "Security-only",
+            "first_release": "2023-10-02",
+            "eol": "2028-10",
+            "pep": "PEP 693",
+            "note": "Security fixes only."
+          },
+          "status": "!",
+          "action": "!",
+          "headsUp": false,
+          "blockers": [],
+          "declaredExcluded": [],
+          "declaredSatisfied": [
+            {
+              "path": "pyproject.toml",
+              "spec": ">=3.9"
+            }
+          ],
+          "reviewItems": [
+            {
+              "rule": "LAZY001",
+              "path": "noxfile.py",
+              "line": 13,
+              "title": "Lazy import candidate (explicit semantic review)",
+              "kind": "review",
+              "risk": "MEDIUM",
+              "impact_area": "Startup latency"
+            }
+          ],
+          "opportunities": [],
+          "uncertainty": [],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 5,
+            "filesDiscovered": 12,
+            "coverageComplete": true,
+            "dispositions": {
+              "total": 12,
+              "analyzed": 6,
+              "ignored": 6,
+              "metadataOnly": 0,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "irrelevant_asset": {
+                  "label": "Irrelevant project asset",
+                  "count": 4,
+                  "bytes": 4426
+                },
+                "unsupported_format": {
+                  "label": "Unsupported format",
+                  "count": 2,
+                  "bytes": 147
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": false
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.13",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "security",
+            "status_label": "Security-only",
+            "first_release": "2024-10-07",
+            "eol": "2029-10",
+            "pep": "PEP 719",
+            "note": "Security fixes only."
+          },
+          "status": "!",
+          "action": "!",
+          "headsUp": false,
+          "blockers": [],
+          "declaredExcluded": [],
+          "declaredSatisfied": [
+            {
+              "path": "pyproject.toml",
+              "spec": ">=3.9"
+            }
+          ],
+          "reviewItems": [
+            {
+              "rule": "LAZY001",
+              "path": "noxfile.py",
+              "line": 13,
+              "title": "Lazy import candidate (explicit semantic review)",
+              "kind": "review",
+              "risk": "MEDIUM",
+              "impact_area": "Startup latency"
+            }
+          ],
+          "opportunities": [],
+          "uncertainty": [],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 5,
+            "filesDiscovered": 12,
+            "coverageComplete": true,
+            "dispositions": {
+              "total": 12,
+              "analyzed": 6,
+              "ignored": 6,
+              "metadataOnly": 0,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "irrelevant_asset": {
+                  "label": "Irrelevant project asset",
+                  "count": 4,
+                  "bytes": 4426
+                },
+                "unsupported_format": {
+                  "label": "Unsupported format",
+                  "count": 2,
+                  "bytes": 147
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": false
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.14",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "bugfix",
+            "status_label": "Stable (bugfix)",
+            "first_release": "2025-10-07",
+            "eol": "2030-10",
+            "pep": "PEP 745",
+            "note": "Stable release; bug and security fixes."
+          },
+          "status": "!",
+          "action": "!",
+          "headsUp": false,
+          "blockers": [],
+          "declaredExcluded": [],
+          "declaredSatisfied": [
+            {
+              "path": "pyproject.toml",
+              "spec": ">=3.9"
+            }
+          ],
+          "reviewItems": [
+            {
+              "rule": "LAZY001",
+              "path": "noxfile.py",
+              "line": 13,
+              "title": "Lazy import candidate (explicit semantic review)",
+              "kind": "review",
+              "risk": "MEDIUM",
+              "impact_area": "Startup latency"
+            }
+          ],
+          "opportunities": [],
+          "uncertainty": [],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 5,
+            "filesDiscovered": 12,
+            "coverageComplete": true,
+            "dispositions": {
+              "total": 12,
+              "analyzed": 6,
+              "ignored": 6,
+              "metadataOnly": 0,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "irrelevant_asset": {
+                  "label": "Irrelevant project asset",
+                  "count": 4,
+                  "bytes": 4426
+                },
+                "unsupported_format": {
+                  "label": "Unsupported format",
+                  "count": 2,
+                  "bytes": 147
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": false
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.15",
+          "target": true,
+          "experimental": false,
+          "lifecycle": {
+            "status": "bugfix",
+            "status_label": "Stable (bugfix) · TARGET",
+            "first_release": "2026-10-09",
+            "eol": "2031-10",
+            "pep": "PEP 790",
+            "note": "Current stable release and 3lowball target."
+          },
+          "status": "!",
+          "action": "!",
+          "headsUp": false,
+          "blockers": [],
+          "declaredExcluded": [],
+          "declaredSatisfied": [
+            {
+              "path": "pyproject.toml",
+              "spec": ">=3.9"
+            }
+          ],
+          "reviewItems": [
+            {
+              "rule": "LAZY001",
+              "path": "noxfile.py",
+              "line": 13,
+              "title": "Lazy import candidate (explicit semantic review)",
+              "kind": "review",
+              "risk": "MEDIUM",
+              "impact_area": "Startup latency"
+            }
+          ],
+          "opportunities": [],
+          "uncertainty": [],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 5,
+            "filesDiscovered": 12,
+            "coverageComplete": true,
+            "dispositions": {
+              "total": 12,
+              "analyzed": 6,
+              "ignored": 6,
+              "metadataOnly": 0,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "irrelevant_asset": {
+                  "label": "Irrelevant project asset",
+                  "count": 4,
+                  "bytes": 4426
+                },
+                "unsupported_format": {
+                  "label": "Unsupported format",
+                  "count": 2,
+                  "bytes": 147
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": false
+            }
+          },
+          "targetFeatures": [
+            {
+              "id": "pep810",
+              "label": "PEP 810 — explicit lazy imports (`lazy import`) and `__lazy_modules__` compatibility mechanism",
+              "spec_url": "https://peps.python.org/pep-0810/"
+            },
+            {
+              "id": "pep686",
+              "label": "PEP 686 — UTF-8 mode enabled by default",
+              "spec_url": "https://peps.python.org/pep-0686/"
+            }
+          ],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ],
+          "nextSteps": [
+            "Review 1 modernization checklist item(s) applicable to this evaluation.",
+            "Target-specific capabilities available: PEP810, PEP686.",
+            "Validate runtime compatibility and performance with the full Fuse (Core) before claiming runtime compatibility or RAISE."
+          ],
+          "evidenceLimitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        }
+      ],
+      "declared": [
+        {
+          "file": "pyproject.toml",
+          "spec": ">=3.9",
+          "known": true,
+          "results": {
+            "3.11": true,
+            "3.12": true,
+            "3.13": true,
+            "3.14": true,
+            "3.15": true
+          }
+        }
+      ],
+      "coverageComplete": true,
+      "analyzedFiles": 5
+    },
+    "lazySummary": {
+      "entries": [
+        {
+          "path": "noxfile.py",
+          "module": "os",
+          "line": 13,
+          "column": 1,
+          "kind": "eager",
+          "usage": "function_only",
+          "status": "candidate",
+          "proposed": true,
+          "note": "Only referenced inside a single function/class scope: deferred loading candidate. Importing a symbol still executes the module when first used; review side effects."
+        },
+        {
+          "path": "noxfile.py",
+          "module": "nox",
+          "line": 15,
+          "column": 1,
+          "kind": "eager",
+          "usage": "initialization",
+          "status": "no_action",
+          "note": "Used at module top level (initialization): lazy loading could change startup semantics; no action suggested."
+        },
+        {
+          "path": "tests/test_simple.py",
+          "module": "unittest",
+          "line": 5,
+          "column": 1,
+          "kind": "eager",
+          "usage": "initialization",
+          "status": "no_action",
+          "note": "Used at module top level (initialization): lazy loading could change startup semantics; no action suggested."
+        },
+        {
+          "path": "tests/test_simple.py",
+          "module": "sample.simple",
+          "line": 7,
+          "column": 1,
+          "kind": "eager",
+          "usage": "function_only",
+          "status": "candidate",
+          "proposed": false,
+          "note": "Only referenced inside a single function/class scope: deferred loading candidate. Importing a symbol still executes the module when first used; review side effects. Test/example/docs/benchmark path: classified only; no lazy-import checklist diff proposed by default."
+        }
+      ],
+      "dynamicImports": [],
+      "lazyModules": [],
+      "candidateCount": 2,
+      "proposedCount": 1,
+      "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default"
+    },
+    "differentials": [
+      {
+        "status": "candidate_generated",
+        "file": "noxfile.py",
+        "label": "STATIC DIFFERENTIAL ANALYSIS — compares original and candidate text without executing code; NOT functional regression testing",
+        "originalHash": "8802c3389a6387d3dd3046836de60da613fdf8821c455475c01e7cfe98126423",
+        "candidateHash": "fa3f5da5c31d5a2f385537d08a8b7118ac9ee23da18b07acbeb5c7779ddbf142",
+        "syntax": {
+          "original": {
+            "ok": true,
+            "required": "3.0",
+            "features": []
+          },
+          "candidate": {
+            "ok": true,
+            "required": "3.15",
+            "features": [
+              "pep810-lazy-import"
+            ]
+          }
+        },
+        "summary": {
+          "original": {
+            "nodeCount": 275,
+            "functions": [
+              "lint",
+              "build_and_check_dists",
+              "tests"
+            ],
+            "classes": [],
+            "typeAliases": [],
+            "imports": 2
+          },
+          "candidate": {
+            "nodeCount": 275,
+            "functions": [
+              "lint",
+              "build_and_check_dists",
+              "tests"
+            ],
+            "classes": [],
+            "typeAliases": [],
+            "imports": 2
+          }
+        },
+        "compatibilityBefore": {
+          "3.11": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.12": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.13": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.14": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.15": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          }
+        },
+        "compatibilityAfter": {
+          "3.11": {
+            "status": "OUT",
+            "reasons": [
+              "syntax pep810-lazy-import requires Python 3.15"
+            ]
+          },
+          "3.12": {
+            "status": "OUT",
+            "reasons": [
+              "syntax pep810-lazy-import requires Python 3.15"
+            ]
+          },
+          "3.13": {
+            "status": "OUT",
+            "reasons": [
+              "syntax pep810-lazy-import requires Python 3.15"
+            ]
+          },
+          "3.14": {
+            "status": "OUT",
+            "reasons": [
+              "syntax pep810-lazy-import requires Python 3.15"
+            ]
+          },
+          "3.15": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          }
+        },
+        "compatibilityChanges": [
+          {
+            "version": "3.11",
+            "before": "COMPATIBLE_STATIC",
+            "after": "OUT",
+            "reasons": [
+              "syntax pep810-lazy-import requires Python 3.15"
+            ]
+          },
+          {
+            "version": "3.12",
+            "before": "COMPATIBLE_STATIC",
+            "after": "OUT",
+            "reasons": [
+              "syntax pep810-lazy-import requires Python 3.15"
+            ]
+          },
+          {
+            "version": "3.13",
+            "before": "COMPATIBLE_STATIC",
+            "after": "OUT",
+            "reasons": [
+              "syntax pep810-lazy-import requires Python 3.15"
+            ]
+          },
+          {
+            "version": "3.14",
+            "before": "COMPATIBLE_STATIC",
+            "after": "OUT",
+            "reasons": [
+              "syntax pep810-lazy-import requires Python 3.15"
+            ]
+          }
+        ],
+        "findingsBefore": {
+          "LAZY001": 1
+        },
+        "findingsAfter": {},
+        "changes": [
+          {
+            "area": "imports",
+            "detail": "+1/-1 import statements changed (e.g. lazy import os)"
+          },
+          {
+            "area": "public_signatures",
+            "detail": "no public function/class/type signature changes detected"
+          },
+          {
+            "area": "ast_structure",
+            "detail": "nodes 275 → 275; functions 3 → 3; classes 0 → 0; type aliases 0 → 0"
+          },
+          {
+            "area": "syntax_features",
+            "detail": "added: pep810-lazy-import; removed: none; required syntax: 3.0 → 3.15"
+          },
+          {
+            "area": "rules",
+            "detail": "before: {\"LAZY001\":1}; after: {}"
+          }
+        ],
+        "conflicts": [],
+        "provenance": {
+          "file": "noxfile.py",
+          "appliedRules": [
+            "LAZY001"
+          ],
+          "editCount": 1
+        }
+      }
+    ],
+    "warnings": [
+      "6 credential/private/generated/irrelevant file(s) ignored by default and never read."
+    ],
+    "evidence_class": "LOCAL_STATIC_PRE_SCREEN",
+    "score": null,
+    "selected": []
+  }
+}

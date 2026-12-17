@@ -1,0 +1,172 @@
+{
+  "base": "https://graomelo.github.io/3lowball-arena/",
+  "ranAt": "2026-12-17T16:46:53.726Z",
+  "widths": [
+    360,
+    768,
+    1024,
+    1440
+  ],
+  "pages": [
+    "home",
+    "fuse",
+    "results",
+    "history"
+  ],
+  "checks": 20,
+  "overflowFailures": 0,
+  "results": [
+    {
+      "width": 360,
+      "page": "home",
+      "overflow": 0,
+      "sw": 360,
+      "cw": 360,
+      "shown": "page-arena"
+    },
+    {
+      "width": 360,
+      "page": "fuse",
+      "overflow": 0,
+      "sw": 360,
+      "cw": 360,
+      "shown": "page-fuse"
+    },
+    {
+      "width": 360,
+      "page": "results",
+      "overflow": 0,
+      "sw": 360,
+      "cw": 360,
+      "shown": "page-arena"
+    },
+    {
+      "width": 360,
+      "page": "history",
+      "overflow": 0,
+      "sw": 360,
+      "cw": 360,
+      "shown": "page-history"
+    },
+    {
+      "width": 360,
+      "page": "errors",
+      "count": 0,
+      "sample": []
+    },
+    {
+      "width": 768,
+      "page": "home",
+      "overflow": 0,
+      "sw": 768,
+      "cw": 768,
+      "shown": "page-arena"
+    },
+    {
+      "width": 768,
+      "page": "fuse",
+      "overflow": 0,
+      "sw": 768,
+      "cw": 768,
+      "shown": "page-fuse"
+    },
+    {
+      "width": 768,
+      "page": "results",
+      "overflow": 0,
+      "sw": 768,
+      "cw": 768,
+      "shown": "page-arena"
+    },
+    {
+      "width": 768,
+      "page": "history",
+      "overflow": 0,
+      "sw": 768,
+      "cw": 768,
+      "shown": "page-history"
+    },
+    {
+      "width": 768,
+      "page": "errors",
+      "count": 0,
+      "sample": []
+    },
+    {
+      "width": 1024,
+      "page": "home",
+      "overflow": 0,
+      "sw": 1024,
+      "cw": 1024,
+      "shown": "page-arena"
+    },
+    {
+      "width": 1024,
+      "page": "fuse",
+      "overflow": 0,
+      "sw": 1024,
+      "cw": 1024,
+      "shown": "page-fuse"
+    },
+    {
+      "width": 1024,
+      "page": "results",
+      "overflow": 0,
+      "sw": 1024,
+      "cw": 1024,
+      "shown": "page-arena"
+    },
+    {
+      "width": 1024,
+      "page": "history",
+      "overflow": 0,
+      "sw": 1024,
+      "cw": 1024,
+      "shown": "page-history"
+    },
+    {
+      "width": 1024,
+      "page": "errors",
+      "count": 0,
+      "sample": []
+    },
+    {
+      "width": 1440,
+      "page": "home",
+      "overflow": 0,
+      "sw": 1440,
+      "cw": 1440,
+      "shown": "page-arena"
+    },
+    {
+      "width": 1440,
+      "page": "fuse",
+      "overflow": 0,
+      "sw": 1440,
+      "cw": 1440,
+      "shown": "page-fuse"
+    },
+    {
+      "width": 1440,
+      "page": "results",
+      "overflow": 0,
+      "sw": 1440,
+      "cw": 1440,
+      "shown": "page-arena"
+    },
+    {
+      "width": 1440,
+      "page": "history",
+      "overflow": 0,
+      "sw": 1440,
+      "cw": 1440,
+      "shown": "page-history"
+    },
+    {
+      "width": 1440,
+      "page": "errors",
+      "count": 0,
+      "sample": []
+    }
+  ]
+}

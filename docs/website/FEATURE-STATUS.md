@@ -2,8 +2,10 @@
 
 Verified locally by Node tests **35/35 PASS** (`node --test tests/importer.test.mjs
 tests/browser-analysis.test.mjs tests/diagnostic-engine.test.mjs tests/drillbit-engine.test.mjs
-tests/viewer.test.mjs`) and Playwright **H79 local 114/114 PASS**. Production qualification results
-are recorded in `docs/website/PRODUCT-UX-RECOVERY.md`. The product works entirely client-side with
+tests/viewer.test.mjs`) and Playwright **H79 local 114/114 PASS**. Production qualification: **H79 114/114 PASS** against
+`https://graomelo.github.io/3lowball-arena/` (2026-12-17, commit `8c2d119`); Lighthouse mobile
+Perf 80 / A11y 100 / BP 100 / SEO 100; desktop Perf 71 / A11y 100 / BP 100 / SEO 100 (host lab,
+measured). Details in `docs/website/PRODUCT-UX-RECOVERY.md`. The product works entirely client-side with
 zero Worker/Cloudflare requests and US$ 0/month infrastructure.
 
 ## Available (working, verified in a real browser)

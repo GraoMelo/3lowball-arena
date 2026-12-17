@@ -10,6 +10,7 @@ import { evaluateCompatibility } from "./compatibility.mjs";
 import { buildFusePreview } from "./fuse-preview.mjs";
 import { VERSION_POLICY } from "./python-versions.mjs";
 import { RULES, REGISTRY_VERSION, FILTER_GROUPS } from "./rule-registry.mjs";
+import { METRICS, computeScenario, computeBounds, computeMeasured, fmtPct, lazyDeferredNote } from "./projection.mjs";
 import { verifyPacketCrypto } from "./oep-verify.mjs";
 import { validatePacket, actionForPacket } from "./viewer-core.js";
 import { computeScore } from "./scoring.js";
@@ -39,6 +40,8 @@ let selectedSeat = "3.15";
 let includeExperimental = false;
 let allInVersion = null;
 let foldedVersions = new Set();   // H81: user-folded seats (orange); declared restrictions fold automatically
+let projectionState = { scenarios: [] };   // H87: user-created conditional scenarios (no defaults)
+let advisoryState = { status: "NOT_CHECKED", results: null, lookedUpAt: null, consentedAt: null, error: null, data: null };  // H89
 let historyArmedClear = false;
 
 function download(filename, text, mime = "application/json") {
@@ -392,150 +395,408 @@ function buildResult(collected, fileResults, elapsedMs) {
 }
 
 // ============================================================
-// Rendering helpers
+// Rendering helpers (H83/H84: conclusions first, evidence on demand)
 // ============================================================
+// ---------- Rendering helpers (H83/H84: conclusions first, evidence on demand) ----------
 const SYMBOL = { CHECK: "CHECK", "!": "!", OUT: "OUT", FOLD: "FOLD", UNTESTED: "UNTESTED", "HEADS UP": "HEADS UP" };
 const ACTION_CLASS = { CHECK: "ok", "!": "review", OUT: "out", FOLD: "fold", UNTESTED: "untested", "HEADS UP": "heads", RAISE: "raise", "ALL IN": "allin" };
+const PAGE_SIZE_LIST = 50, PAGE_SIZE_OCC = 25, PAGE_SIZE_DIFF = 10;
+const pagerState = new Map();
+const lazyRenderers = new Map();
+let reportEventsBound = false;
 
-function fileList(arr) {
-  if (!arr || !arr.length) return `<p class="muted small">None.</p>`;
-  return `<ul class="result-list mono-list">${arr.slice(0, 200).map((p) => `<li><code>${esc(p)}</code></li>`).join("")}${arr.length > 200 ? `<li class="muted">…and ${arr.length - 200} more (see report)</li>` : ""}</ul>`;
+const SEMANTIC_FILTERS = [
+  { id: "all", label: "All" },
+  { id: "compatibility", label: "Compatibility" },
+  { id: "performance", label: "Performance" },
+  { id: "memory", label: "Memory" },
+  { id: "security", label: "Security" },
+  { id: "maintainability", label: "Maintainability" },
+];
+function filterTagsFor(ruleId) {
+  const rule = RULES[ruleId] || {};
+  const g = rule.group;
+  const tags = [];
+  if (g === "compatibility" || rule.kind === "blocker") tags.push("compatibility");
+  if (g === "startup" || g === "cpu") tags.push("performance");
+  if (g === "memory") tags.push("memory");
+  if (g === "maintainability" || g === "dependency" || g === "reliability") tags.push("maintainability");
+  return tags;
 }
-function inventorySection(result) {
-  const d = result.dispositions || {};
-  const total = d.total || 0;
-  const inv = result.inventory || [];
-  const byDisp = (disp, reasonCode) => inv.filter((e) => e.disposition === disp && (reasonCode === undefined || e.reasonCode === reasonCode));
-  const card = (disp, label) => {
-    const n = disp === "metadata_only" ? (d.metadataOnly ?? 0) : (d[disp] ?? 0);
-    return `<span class="disp-card disp-${disp}"><b>${n}</b><span>${label}</span><em>${pct(n, total)}%</em></span>`;
-  };
-  const anaPaths = byDisp("analyzed").map((e) => e.path);
-  const metaPaths = byDisp("metadata_only").map((e) => e.path);
-  const failItems = byDisp("failed");
-  const pendPaths = byDisp("pending").map((e) => e.path);
-  const reasons = Object.entries(d.ignoredByReason || {});
-  const ignoredHtml = reasons.length ? reasons.map(([code, r]) => `<details class="reason-details"><summary><code>${esc(code)}</code> ${esc(r.label)} — <b>${esc(r.count)}</b> file(s) · ${esc(fmtBytes(r.bytes))}</summary>${fileList(inv.filter((e) => e.disposition === "ignored" && e.reasonCode === code).map((e) => e.path))}</details>`).join("") : `<p class="muted small">No ignored files.</p>`;
-  const totalTrunc = result.inventory_truncated ? `<p class="note-box">History inventory lists are truncated to 500 entries; counts are exact.</p>` : "";
-  return `
-  <section class="result-section" aria-labelledby="inv-title">
-    <p class="eyebrow">DRILL BIT · PROJECT INVENTORY</p>
-    <h3 id="inv-title"><span class="inv-total">${esc(total)} files</span> <span class="muted small">· ${esc(d.analyzed ?? 0)} fully analyzed · ${esc(pct(d.ignored ?? 0, total))}% intentionally ignored</span></h3>
+
+function pagerBar(id, st) {
+  const pages = Math.max(1, Math.ceil(st.filtered.length / st.pageSize));
+  return `<div class="pager" data-pager="${id}">
+    <input type="search" class="list-search" data-search="${id}" placeholder="Filter…" aria-label="Filter list">
+    <span class="pager-info">${st.filtered.length} item(s) · page ${st.page + 1}/${pages}</span>
+    <button type="button" class="pager-btn" data-page-prev="${id}" ${st.page === 0 ? "disabled" : ""} aria-label="Previous page">◀</button>
+    <button type="button" class="pager-btn" data-page-next="${id}" ${st.page + 1 >= pages ? "disabled" : ""} aria-label="Next page">▶</button>
+  </div>`;
+}
+function registerPager(id, items, renderRow, { pageSize = PAGE_SIZE_LIST, emptyText = "None.", view = null } = {}) {
+  const prev = pagerState.get(id);
+  pagerState.set(id, { items, filtered: items, page: 0, pageSize, renderRow, emptyText, view: view ?? prev?.view ?? null });
+}
+function renderPagerPage(id) {
+  const st = pagerState.get(id); if (!st) return;
+  const host = document.getElementById("pl-" + id); if (!host) return;
+  const pages = Math.max(1, Math.ceil(st.filtered.length / st.pageSize));
+  const slice = st.filtered.slice(st.page * st.pageSize, (st.page + 1) * st.pageSize);
+  host.innerHTML = slice.length ? slice.map(st.renderRow).join("") : `<p class="muted small">${esc(st.emptyText)}</p>`;
+  const wrap = host.closest(".paged-block");
+  if (wrap) {
+    const bar = wrap.querySelector(`[data-pager="${id}"]`);
+    if (bar) {
+      const info = bar.querySelector(".pager-info");
+      if (info) info.textContent = `${st.filtered.length} item(s) · page ${st.page + 1}/${pages}`;
+      const prev = bar.querySelector("[data-page-prev]"); const next = bar.querySelector("[data-page-next]");
+      if (prev) prev.disabled = st.page === 0;
+      if (next) next.disabled = st.page + 1 >= pages;
+    }
+  }
+}
+function pagedListBlock(id, items, renderRow, opts = {}) {
+  registerPager(id, items, renderRow, opts);
+  return `<div class="paged-block">${pagerBar(id, pagerState.get(id))}<div id="pl-${id}" class="paged-list"></div></div>`;
+}
+function pathRow(p) { return `<li><code>${esc(p)}</code></li>`; }
+
+function section({ id, eyebrow, title, summaryHtml, bodyHtml, lazy = false, open = false }) {
+  return `<details class="report-section" id="rs-${id}" data-section="${id}" ${open ? "open" : ""} ${lazy ? `data-lazy="${id}"` : ""}>
+    <summary><span class="rs-eyebrow">${esc(eyebrow)}</span><span class="rs-title">${title}</span><span class="rs-summary">${summaryHtml || ""}</span><span class="rs-chevron" aria-hidden="true">▾</span></summary>
+    <div class="rs-body" ${lazy ? `data-lazy-body="${id}"` : ""}>${lazy ? `<p class="muted small">Expand to load details…</p>` : bodyHtml}</div>
+  </details>`;
+}
+
+function primarySummary(result) {
+  const s = result.summary || {}; const d = result.dispositions || {};
+  const total = d.total ?? s.discovered ?? 0;
+  const analyzed = d.analyzed ?? s.analyzed ?? 0;
+  const coverage = total ? ((analyzed / total) * 100).toFixed(1) : "0.0";
+  const card = (cls, num, label, extra = "") => `<div class="kpi-card ${cls}"><b>${esc(num)}</b> <span>${esc(label)}</span>${extra}</div>`;
+  const chip = (cls, num, label) => `<span class="chip ${cls}"><b>${esc(num)}</b> ${esc(label)}</span>`;
+  const ignored = d.ignored ?? 0;
+  const nonPython = Object.entries(d.ignoredByReason || {}).filter(([k]) => k === "irrelevant_asset" || k === "unsupported_format").reduce((n, [, v]) => n + (v.count || 0), 0);
+  return `<section class="primary-summary" aria-label="Analysis summary">
+    <div class="kpi-row">
+      ${card("kpi-neutral", total, "files discovered")}
+      ${card("kpi-green", analyzed, "files analyzed")}
+      ${card("kpi-neutral", coverage + "%", "analysis coverage", `<em class="kpi-den">of ${esc(total)} discovered files</em>`)}
+      ${card("kpi-gold", s.opportunitiesCount ?? 0, "modernization opportunities")}
+      ${card("kpi-neutral", fmtMs(s.durationMs), "analysis duration (measured)")}
+    </div>
+    <div class="chip-row">
+      ${chip("chip-gray", ignored, "ignored (intentional)")}
+      ${chip("chip-gray", nonPython, "non-Python / unrelated")}
+      ${chip("chip-gray", d.metadataOnly ?? 0, "metadata only")}
+      ${chip("chip-red", d.failed ?? 0, "failed")}
+      ${(d.pending ?? 0) > 0 ? chip("chip-gray", d.pending, "pending") : ""}
+      ${chip("chip-gray", s.lines ?? 0, "lines scanned")}
+    </div>
     <div class="inv-bar" aria-hidden="true"><span class="seg-analyzed" id="inv-seg-analyzed"></span><span class="seg-ignored" id="inv-seg-ignored"></span><span class="seg-meta" id="inv-seg-meta"></span><span class="seg-failed" id="inv-seg-failed"></span></div>
-    <div class="disp-cards">${card("analyzed", "Analyzed")}${card("ignored", "Ignored")}${card("metadata_only", "Metadata only")}${card("failed", "Failed")}${card("pending", "Pending")}</div>
-    <p class="muted small">Percentages are coverage shares of <b>${esc(total)} discovered files</b> (denominator = total inventory; analyzed + ignored + metadata-only + failed + pending = total). Analysis completion is not coverage: intentionally ignored files are not failures.</p>
-    ${totalTrunc}
-    <details class="disp-details"><summary>Analyzed — ${esc(d.analyzed ?? 0)} file(s) · ${esc(pct(d.analyzed ?? 0, total))}%</summary><p class="muted small">Supported files parsed and evaluated statically.</p>${fileList(anaPaths)}</details>
-    <details class="disp-details"><summary>Ignored — ${esc(d.ignored ?? 0)} file(s) · ${esc(pct(d.ignored ?? 0, total))}% · by reason</summary><p class="muted small">Excluded/unsupported files are listed by reason and are never read when excluded for security/environment/cache reasons.</p>${ignoredHtml}</details>
-    <details class="disp-details"><summary>Metadata only — ${esc(d.metadataOnly ?? 0)} file(s) · ${esc(pct(d.metadataOnly ?? 0, total))}%</summary><p class="muted small">Compiled extensions recognised as metadata-only artifacts; never loaded or executed.</p>${fileList(metaPaths)}</details>
-    <details class="disp-details"><summary>Failed — ${esc(d.failed ?? 0)} file(s) · ${esc(pct(d.failed ?? 0, total))}%</summary><p class="muted small">Files that failed analysis (parse error / read error) — excluded from compatibility evidence and flagged as uncertainty.</p>${failItems.length ? `<ul class="result-list">${failItems.slice(0, 100).map((e) => `<li><code>${esc(e.path)}</code> — ${esc(e.failureReason || "failed")}</li>`).join("")}</ul>` : `<p class="muted small">None.</p>`}</details>
-    <details class="disp-details"><summary>Pending — ${esc(d.pending ?? 0)} file(s) · ${esc(pct(d.pending ?? 0, total))}%</summary><p class="muted small">Pending is 0 at completion; during a run it counts files not yet processed.</p>${fileList(pendPaths)}</details>
-    <div class="inv-metrics"><span><b>${esc(fmtBytes(result.summary?.totalProjectBytes))}</b> total project size</span><span><b>${esc(fmtBytes(result.summary?.analyzedSourceBytes))}</b> analyzed source size</span><span><b>${esc(fmtMs(result.summary?.durationMs))}</b> analysis duration (measured)</span><span><b>${esc(result.summary?.lines ?? 0)}</b> lines scanned</span></div>
-  </section>
-  <section class="result-section">
-    <div class="opp-cards">
-      <div class="result-card"><b>${esc(result.summary?.opportunitiesCount ?? 0)}</b><span>Opportunities</span></div>
-      <div class="result-card"><b>${esc(result.summary?.rulesTriggered ?? 0)}</b><span>Applicable rules</span></div>
-      <div class="result-card"><b>${esc(result.summary?.requiresReviewCount ?? 0)}</b><span>Requires review</span></div>
-      <div class="result-card"><b>${esc(result.summary?.blockerCount ?? 0)}</b><span>Compatibility blockers</span></div>
+    <p class="muted small">Coverage = analyzed ÷ discovered files (denominator: ${esc(total)}). Analysis completion is not coverage: intentionally ignored files are not failures. Coverage is a share of files, not processing progress and not a quality score.</p>
+    <div class="actions-strip">
+      <span class="small"><strong>Recommended next steps:</strong> review the modernization checklist${s.requiresReviewCount ? ` (${esc(s.requiresReviewCount)} item(s) require review)` : ""}, inspect interpreters in Fuse, then export the plan for your selected items.</span>
+      <a class="text-link" href="#fuse">Open Fuse Arena &amp; Preview →</a>
+      <button type="button" class="btn ghost" data-action="download-plan" ${selectedFindings.size ? "" : "disabled"}>Export plan</button>
     </div>
   </section>`;
 }
 
-function compatTable(rows, target) {
-  if (!rows || !rows.length) return `<p class="muted small">No compatibility evaluation available.</p>`;
-  return `<div class="table-scroll"><table class="result-table"><thead><tr><th>Interpreter</th><th>Lifecycle</th><th>Verdict</th><th>Blockers</th><th>Opportunities / review</th></tr></thead><tbody>${rows.filter((r) => !r.experimental).map((r) => `<tr><td><b>${esc(r.version)}</b>${r.target ? ' <span class="badge b-target">TARGET</span>' : ""}</td><td>${esc(r.lifecycle.status_label || r.lifecycle.status)}</td><td><button type="button" class="verdict-btn action-${ACTION_CLASS[r.action] || "untested"}" data-seat-link="${esc(r.version)}">${esc(r.action)}</button></td><td>${esc(r.blockers.length)}</td><td>${esc(r.opportunities.length)} / ${esc(r.reviewItems.length)}</td></tr>`).join("")}</tbody></table></div>`;
+function reportNav() {
+  const links = [["inventory", "Inventory"], ["compat", "Interpreters"], ["checklist", "Checklist"], ["map", "Opportunities"], ["lazy", "Lazy imports"], ["projection", "Projection"], ["diff", "Differential"], ["details", "Details"]];
+  return `<div class="report-nav" role="navigation" aria-label="Report sections">
+    <span class="rn-title">REPORT</span>
+    ${links.map(([id, label]) => `<a href="#rs-${id}">${label}</a>`).join("")}
+    <span class="rn-actions">
+      <button type="button" class="pager-btn" id="expand-all">Expand all</button>
+      <button type="button" class="pager-btn" id="collapse-all">Collapse all</button>
+    </span>
+  </div>`;
+}
+
+function inventorySection(result) {
+  const d = result.dispositions || {};
+  const total = d.total || 0;
+  const inv = result.inventory || [];
+  const byDisp = (disp) => inv.filter((e) => e.disposition === disp);
+  const pctOf = (n) => `${pct(n, total)}%`;
+  const summaryHtml = `<span class="chip chip-green"><b>${esc(d.analyzed ?? 0)}</b> analyzed</span><span class="chip chip-gray"><b>${esc(d.ignored ?? 0)}</b> ignored</span><span class="chip chip-gray"><b>${esc(d.metadataOnly ?? 0)}</b> metadata</span><span class="chip ${d.failed ? "chip-red" : "chip-gray"}"><b>${esc(d.failed ?? 0)}</b> failed</span>`;
+  lazyRenderers.set("inventory", (host) => {
+    const parts = [];
+    const mk = (id, label, explain, items, extra) => `<details class="disp-details"><summary>${esc(label)} — <b>${esc(items.length)}</b> file(s) · ${esc(pctOf(items.length))}</summary><p class="muted small">${explain}</p>${extra || pagedListBlock(id, items.map((e) => e.path), pathRow)}</details>`;
+    parts.push(mk("inv-analyzed", "Analyzed", "Supported files parsed and evaluated statically (Python, stubs, notebooks, packaging and configuration manifests).", byDisp("analyzed")));
+    const reasons = Object.entries(d.ignoredByReason || {});
+    parts.push(`<details class="disp-details"><summary>Ignored — <b>${esc(d.ignored ?? 0)}</b> file(s) · ${esc(pctOf(d.ignored ?? 0))} · by reason (gray = intentional)</summary><p class="muted small">Excluded/unsupported files are listed by reason; security/environment/cache files are never read.</p>${reasons.map(([code, r]) => `<details class="reason-details"><summary><code>${esc(code)}</code> ${esc(r.label)} — <b>${esc(r.count)}</b> file(s) · ${esc(fmtBytes(r.bytes))}</summary>${pagedListBlock("inv-ign-" + code, inv.filter((e) => e.disposition === "ignored" && e.reasonCode === code).map((e) => e.path), pathRow)}</details>`).join("") || `<p class="muted small">No ignored files.</p>`}</details>`);
+    parts.push(mk("inv-meta", "Metadata only", "Compiled extensions recognised as metadata-only artifacts; never loaded or executed.", byDisp("metadata_only")));
+    parts.push(`<details class="disp-details"><summary>Failed — <b>${esc(d.failed ?? 0)}</b> file(s) · ${esc(pctOf(d.failed ?? 0))}</summary><p class="muted small">Files that failed analysis (parse error / read error) — excluded from compatibility evidence and flagged as uncertainty.</p>${byDisp("failed").length ? pagedListBlock("inv-failed", byDisp("failed").map((e) => `${e.path} — ${e.failureReason || "failed"}`), (t) => `<li><code>${esc(t)}</code></li>`) : `<p class="muted small">None.</p>`}</details>`);
+    parts.push(`<details class="disp-details"><summary>Pending — <b>${esc(d.pending ?? 0)}</b> file(s) · ${esc(pctOf(d.pending ?? 0))}</summary><p class="muted small">Pending is 0 at completion; during a run it counts files not yet processed.</p>${byDisp("pending").length ? pagedListBlock("inv-pending", byDisp("pending").map((e) => e.path), pathRow) : `<p class="muted small">None.</p>`}</details>`);
+    if (result.inventory_truncated) parts.push(`<p class="note-box">History inventory lists are truncated to 500 entries; counts are exact.</p>`);
+    host.innerHTML = parts.join("");
+    for (const id of [...pagerState.keys()]) if (id.startsWith("inv-")) renderPagerPage(id);
+  });
+  return section({ id: "inventory", eyebrow: "PROJECT INVENTORY", title: `File inventory <span class="muted small">· ${esc(total)} discovered</span>`, summaryHtml, lazy: true });
+}
+
+function compatSection(result) {
+  const rows = (result.compatibility?.rows || []).filter((r) => !r.experimental);
+  const target = result.compatibility?.target;
+  const table = `<div class="table-scroll"><table class="result-table compat-table"><thead><tr><th>Interpreter</th><th>Verdict</th><th>Checks (passed/performed)</th><th>Blockers</th><th>Review / opportunities</th><th>Eligible candidates</th></tr></thead><tbody>
+    ${rows.map((r) => `<tr>
+      <td><b>${esc(r.version)}</b>${r.target ? ' <span class="badge b-target">TARGET</span>' : ""} <span class="muted small">${esc(String(r.lifecycle.status_label || r.lifecycle.status).split("·")[0].trim())}</span></td>
+      <td><button type="button" class="verdict-btn action-${ACTION_CLASS[r.action] || "untested"}" data-seat-link="${esc(r.version)}" title="Open interpreter details in Fuse">${esc(r.action)}</button>${r.foldReason ? `<div class="muted tiny">fold: ${esc(r.foldReason)}</div>` : ""}</td>
+      <td>${esc(r.checks ? r.checks.passed : "-")}/${esc(r.checks ? r.checks.performed : "-")}${r.checks && r.checks.untested ? ` <span class="muted tiny">+${esc(r.checks.untested)} untested</span>` : ""}</td>
+      <td>${esc(r.blockers.length)}</td>
+      <td>${esc(r.reviewItems.length)} / ${esc(r.opportunities.length)}</td>
+      <td>${esc(r.eligibleCandidates ?? 0)}</td>
+    </tr>`).join("")}
+  </tbody></table></div>
+  <p class="muted small">Checks denominator: discrete checks evaluated for that version (syntax features + blocker occurrences + declared requires-python manifests). Blockers are code-level only; declared dependency restrictions produce FOLD (orange). Coverage denominator: total discovered files (${esc(result.dispositions?.total ?? 0)}). No universal compatibility percentage is derived from incomplete static findings.</p>
+  <p class="small"><a class="text-link" href="#fuse">Open Fuse Arena &amp; Preview →</a> for per-interpreter evidence (lifecycle, blockers with source locations, next steps, limitations). <span class="muted">Python ${esc(target || "3.15")} is the target · Python 3.16 excluded by default.</span></p>`;
+  return `<section class="visible-section" id="rs-compat" aria-label="Interpreter compatibility">
+    <p class="eyebrow">INTERPRETER COMPATIBILITY · STATIC</p>
+    <h3>Python version verdicts</h3>
+    ${table}
+  </section>`;
+}
+
+function groupCard(ruleId, items) {
+  const rule = RULES[ruleId] || {};
+  const files = new Set(items.map((f) => f.path));
+  const functions = new Set(items.map((f) => f.functionName).filter(Boolean));
+  const candidates = items.filter((f) => Array.isArray(f.edits) && f.edits.length && f.transform_available !== false);
+  const risk = { HIGH: 0, MEDIUM: 0, LOW: 0 };
+  for (const f of items) risk[f.risk] = (risk[f.risk] || 0) + 1;
+  const riskHtml = ["HIGH", "MEDIUM", "LOW"].filter((k) => risk[k]).map((k) => `<span class="risk-pill risk-${k === "MEDIUM" ? "med" : k === "HIGH" ? "high" : "low"}" title="${k} risk">${k[0]}${risk[k]}</span>`).join(" ");
+  const minPy = rule.min_required_python || null;
+  const tags = filterTagsFor(ruleId).join(" ");
+  return `<details class="check-group-card" data-rule="${esc(ruleId)}" data-filters="${tags}" data-lazy-group="${esc(ruleId)}">
+    <summary>
+      <input type="checkbox" class="group-check" data-rule="${esc(ruleId)}" aria-label="Select all occurrences of ${esc(ruleId)}">
+      <code>${esc(ruleId)}</code> <span class="gc-title">${esc(rule.title || ruleId)}</span>
+      <span class="gc-counts"><b>${esc(items.length)}</b> occurrences · ${esc(files.size)} file(s) · ${esc(functions.size)} function(s) · <b>${esc(candidates.length)}</b> patch candidates</span>
+      ${riskHtml}
+      ${minPy ? `<span class="badge">min Python ${esc(minPy)}</span>` : ""}
+      <span class="badge">${esc(rule.impact_area || "")}</span>
+      <a class="text-link tiny" href="${esc(rule.spec_url || "#")}" target="_blank" rel="noopener noreferrer" data-spec-link>spec ↗</a>
+      <span class="rs-chevron" aria-hidden="true">▾</span>
+    </summary>
+    <div class="group-body" data-group-body="${esc(ruleId)}"><p class="muted small">Expand to load occurrences…</p></div>
+  </details>`;
+}
+
+function renderGroupBody(ruleId, host) {
+  const items = (lastReport?.findings || []).filter((f) => f.id === ruleId);
+  const id = "grp-" + ruleId;
+  const st = pagerState.get(id);
+  const view = st?.view || "file";
+  registerPager(id, items, (f) => occRow(f), { pageSize: PAGE_SIZE_OCC, view });
+  const candidates = items.filter((f) => Array.isArray(f.edits) && f.edits.length && f.transform_available !== false).length;
+  host.innerHTML = `<div class="group-toolbar">
+      <label class="tiny">Group by <select class="group-view" data-group-view="${esc(ruleId)}" aria-label="Grouping mode">
+        <option value="file" ${view === "file" ? "selected" : ""}>file → function</option>
+        <option value="function" ${view === "function" ? "selected" : ""}>function</option>
+        <option value="flat" ${view === "flat" ? "selected" : ""}>flat list</option>
+      </select></label>
+      <button type="button" class="pager-btn" data-select-candidates="${esc(ruleId)}" ${candidates ? "" : "disabled"}>Select all patch candidates (${esc(candidates)})</button>
+      ${pagerBar(id, pagerState.get(id))}
+    </div>
+    <div id="pl-${id}" class="paged-list"></div>`;
+  renderGroupRows(id);
+}
+function occRow(f) {
+  const st = pagerState.get("grp-" + f.id);
+  const view = st?.view || "file";
+  const key = esc(f.key);
+  const hasDiff = Array.isArray(f.edits) && f.edits.length && f.transform_available !== false && f.change_before !== undefined;
+  const headerKey = view === "function" ? `${f.path} · ${f.functionName || "module scope"}` : view === "file" ? f.path : null;
+  const headerAttr = headerKey ? `data-header="${esc(headerKey)}"` : "";
+  return `<div class="occ-row" ${headerAttr}>
+    <input type="checkbox" class="check-box" data-key="${key}" ${selectedFindings.has(f.key) ? "checked" : ""} aria-label="Select ${esc(f.id)} at ${esc(f.path)}:${esc(f.line)}">
+    <code>${esc(f.id)}</code>
+    <span class="occ-loc"><code>${esc(f.path)}:${esc(f.line)}</code>${f.functionName ? ` · <span class="occ-fn">${esc(f.functionName)}()</span>` : ' · <span class="occ-fn muted">module scope</span>'}</span>
+    <span class="risk-pill risk-${f.risk === "HIGH" ? "high" : f.risk === "MEDIUM" ? "med" : "low"}">${esc(f.risk)}</span>
+    <span class="badge kind-${esc(f.kind)}">${esc(f.kind === "candidate" ? "candidate" : f.kind === "review" ? "review" : "blocker")}</span>
+    <details class="occ-details"><summary>details${hasDiff ? " + diff" : ""}</summary>
+      <dl class="finding-dl">
+        ${f.symbol ? `<dt>Affected symbol</dt><dd><code>${esc(f.symbol)}</code></dd>` : ""}
+        ${f.current ? `<dt>Current implementation</dt><dd><code>${esc(f.current)}</code></dd>` : ""}
+        <dt>Suggested alternative</dt><dd>${esc(f.suggested || "")}${f.detail ? ` <span class="muted">— ${esc(f.detail)}</span>` : ""}</dd>
+        <dt>Expected area of impact</dt><dd>${esc(f.impact_area || "")} · Potential impact: ${esc((f.impact_area || "maintenance").toLowerCase())}. Confirmed gain: pending Fuse validation.</dd>
+        <dt>Required validation</dt><dd>${esc(Array.isArray(f.validation) ? f.validation.join(", ") : "")}</dd>
+        <dt>Limitations</dt><dd>${esc(f.limitations || "")}</dd>
+        ${hasDiff ? `<dt>Candidate diff</dt><dd><pre class="code-block patch-preview">${esc(f.change_before)}</pre><pre class="code-block patch-preview">${esc(f.change_after)}</pre><p class="muted small">Candidate textual suggestion only — not applied automatically; requires validation.</p></dd>` : (f.has_candidate_diff === false || (!hasDiff && f.transform_available === false) ? `<dt>Candidate diff</dt><dd class="muted small">No automatic transform for this occurrence${f.has_candidate_diff === false ? " (candidate diff text is not stored in sanitized history — re-run to regenerate)" : "; review required"}.</dd>` : "")}
+      </dl>
+    </details>
+  </div>`;
+}
+function renderGroupRows(id) {
+  const st = pagerState.get(id); if (!st) return;
+  const host = document.getElementById("pl-" + id); if (!host) return;
+  const slice = st.filtered.slice(st.page * st.pageSize, (st.page + 1) * st.pageSize);
+  let html = ""; let lastHeader = null;
+  for (const f of slice) {
+    const row = st.renderRow(f);
+    const m = row.match(/data-header="([^"]*)"/);
+    const header = m ? m[1] : null;
+    if (header !== null && header !== lastHeader) { html += `<div class="occ-header"><code>${esc(header)}</code></div>`; lastHeader = header; }
+    html += row;
+  }
+  host.innerHTML = slice.length ? html : `<p class="muted small">${esc(st.emptyText || "None.")}</p>`;
+  const wrap = host.closest(".paged-block") || host.parentElement;
+  const bar = wrap.querySelector(`[data-pager="${id}"]`);
+  if (bar) {
+    const pages = Math.max(1, Math.ceil(st.filtered.length / st.pageSize));
+    const info = bar.querySelector(".pager-info");
+    if (info) info.textContent = `${st.filtered.length} occurrence(s) · page ${st.page + 1}/${pages}`;
+    const prev = bar.querySelector("[data-page-prev]"); const next = bar.querySelector("[data-page-next]");
+    if (prev) prev.disabled = st.page === 0;
+    if (next) next.disabled = st.page + 1 >= pages;
+  }
 }
 
 function checklistSection(result, fromHistory) {
   const findings = result.findings || [];
-  const groups = {};
-  for (const f of findings) { const g = f.group && GROUP_LABELS[f.group] ? f.group : "maintainability"; (groups[g] = groups[g] || []).push(f); }
-  const groupOrder = GROUP_ORDER.filter((g) => groups[g]);
-  const filters = FILTER_GROUPS.map((g) => `<button type="button" class="filter-btn" data-filter="${g.id}">${esc(g.label)}</button>`).join("");
-  const itemsHtml = groupOrder.map((g) => `<div class="check-group" data-group="${g}"><h4>${esc(GROUP_LABELS[g])}</h4>${groups[g].map((f) => {
-    const rule = RULES[f.id] || {};
-    const needsReview = f.kind === "review" || f.risk === "MEDIUM" || f.risk === "HIGH";
-    const experimental = f.min_required_python === "3.15" || f.transform_min_python === "3.15";
-    const filtersList = [f.kind === "candidate" && f.risk === "LOW" ? "safe" : "", needsReview ? "review" : "", f.kind === "blocker" ? "blocker" : "", experimental ? "experimental" : ""].filter(Boolean).join(" ");
-    const hasDiff = f.change_before !== undefined && f.transform_available !== false;
-    const checked = selectedFindings.has(f.key) ? "checked" : "";
-    const validation = Array.isArray(f.validation) ? f.validation.join(", ") : "";
-    const unit = f.lazy_options ? `<dt>Options</dt><dd><ul class="result-list">${f.lazy_options.map((o) => `<li><b>${esc(o.title)}</b>${o.min_python ? ` (Python ${esc(o.min_python)}+)` : ""} — ${esc(o.note || "")}</li>`).join("")}</ul></dd>` : "";
-    const diffHtml = hasDiff ? `<dt>Candidate diff</dt><dd><pre class="code-block patch-preview">${esc(f.change_before)}</pre><pre class="code-block patch-preview">${esc(f.change_after)}</pre><p class="muted small">Candidate textual suggestion only — not applied automatically; requires validation.</p></dd>` : (f.has_candidate_diff && fromHistory ? `<dt>Candidate diff</dt><dd class="muted small">Candidate diff text is not stored in sanitized history — re-run to regenerate.</dd>` : "");
-    const suggested = f.suggested || rule.suggested || "";
-    return `<div class="check-item" data-key="${esc(f.key)}" data-filters="${filtersList}">
-      <div class="check-row">
-        <input type="checkbox" class="check-box" id="chk-${esc(f.key).replace(/[^\w-]/g, "_")}" data-key="${esc(f.key)}" ${checked}>
-        <label for="chk-${esc(f.key).replace(/[^\w-]/g, "_")}" class="check-title"><code>${esc(f.id)}</code> ${esc(f.title || rule.title || f.id)}</label>
-        <span class="risk-pill risk-${f.risk === "HIGH" ? "high" : f.risk === "MEDIUM" ? "med" : "low"}">${esc(f.risk)}</span>
-        <span class="badge kind-${esc(f.kind)}">${esc(f.kind === "candidate" ? "candidate" : f.kind === "review" ? "requires review" : "blocker")}</span>
-        <span class="badge">${esc(f.impact_area || rule.impact_area || "")}</span>
-        <span class="check-loc muted"><code>${esc(f.path || "")}:${esc(f.line ?? "?")}</code></span>
-      </div>
-      <details class="check-details"><summary>Details${hasDiff ? " & candidate diff" : ""}</summary>
-        <dl class="finding-dl">
-          <dt>Rule</dt><dd><code>${esc(f.id)}</code> · ${esc(f.family || rule.family || "")} · detection: ${esc(f.detection || rule.detection || "")}</dd>
-          <dt>Official reference</dt><dd>${f.spec_url ? `<a href="${esc(f.spec_url)}" target="_blank" rel="noopener noreferrer">${esc(f.spec || f.spec_url)}</a>` : esc(f.spec || "-")}</dd>
-          <dt>Affected location</dt><dd><code>${esc(f.path || "")}:${esc(f.line ?? "?")}:${esc(f.column ?? "?")}</code>${f.symbol ? ` · symbol <code>${esc(f.symbol)}</code>` : ""}</dd>
-          ${f.current ? `<dt>Current implementation</dt><dd><code>${esc(f.current)}</code></dd>` : ""}
-          <dt>Suggested alternative</dt><dd>${esc(suggested)}${f.detail ? ` <span class="muted">— ${esc(f.detail)}</span>` : ""}</dd>
-          <dt>Minimum required Python</dt><dd>${esc(f.min_required_python || "—")}</dd>
-          <dt>Expected area of impact</dt><dd>${esc(f.impact_area || rule.impact_area || "")} · Potential impact: ${esc((f.impact_area || rule.impact_area || "maintenance").toLowerCase())}. Confirmed gain: pending Fuse validation.</dd>
-          <dt>Risk classification</dt><dd>${esc(f.risk || rule.risk || "")}</dd>
-          <dt>Required validation</dt><dd>${esc(validation)}</dd>
-          <dt>Limitations</dt><dd>${esc(f.limitations || rule.limitations || "")}</dd>
-          ${unit}${diffHtml}
-        </dl>
-      </details>
-    </div>`;
-  }).join("")}</div>`).join("");
-  return `<section class="result-section" aria-labelledby="checklist-title" id="checklist-section">
-    <div class="checklist-head"><div><p class="eyebrow">MODERNIZATION CHECKLIST</p><h3 id="checklist-title">Actionable modernization plan</h3></div><span class="checklist-count" id="checklist-count">0/${findings.length} selected</span></div>
+  const byRule = new Map();
+  for (const f of findings) { if (!byRule.has(f.id)) byRule.set(f.id, []); byRule.get(f.id).push(f); }
+  const order = GROUP_ORDER.filter((g) => [...byRule.keys()].some((id) => (RULES[id] || {}).group === g));
+  const orderedIds = [...order.flatMap((g) => [...byRule.keys()].filter((id) => (RULES[id] || {}).group === g)), ...[...byRule.keys()].filter((id) => !order.some((g) => (RULES[id] || {}).group === g))];
+  const filters = SEMANTIC_FILTERS.map((f) => `<button type="button" class="filter-btn" data-filter="${f.id}">${esc(f.label)}</button>`).join("");
+  const cards = orderedIds.map((id) => groupCard(id, byRule.get(id))).join("");
+  return `<section class="visible-section" id="rs-checklist" aria-label="Modernization checklist">
+    <div class="checklist-head"><div><p class="eyebrow">MODERNIZATION CHECKLIST</p><h3>Aggregated modernization plan <span class="muted small">· grouped by rule</span></h3></div><span class="checklist-count" id="checklist-count">0/${findings.length} selected</span></div>
     <div class="checklist-filters" role="group" aria-label="Checklist filters">${filters}</div>
     <p class="muted small" id="checklist-filter-note"></p>
-    <div id="checklist-items">${findings.length ? itemsHtml : `<p class="muted">No applicable modernization items were detected for this project.</p>`}</div>
-    <p class="muted small">Impact statements are potential areas only — confirmed gains require Fuse runtime validation. Selected items form the downloadable modernization plan.</p>
+    <p class="muted small" id="selected-summary"></p>
+    <div id="checklist-groups">${findings.length ? cards : `<p class="muted">No applicable modernization items were detected for this project.</p>`}</div>
+    <p class="muted small">Counts are static findings (occurrences), not measured performance. Impact statements are potential areas only — confirmed gains require Fuse runtime validation. Selected items form the downloadable modernization plan.</p>
+  </section>`;
+}
+
+function opportunityMapSection(result) {
+  const findings = result.findings || [];
+  if (!findings.length) return "";
+  const byFamily = new Map(); const byImpact = new Map();
+  for (const f of findings) {
+    const fam = f.family || "Other"; const imp = f.impact_area || "Other";
+    if (!byFamily.has(fam)) byFamily.set(fam, []);
+    if (!byImpact.has(imp)) byImpact.set(imp, []);
+    byFamily.get(fam).push(f); byImpact.get(imp).push(f);
+  }
+  const top = [...byFamily.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 8);
+  const max = top[0]?.[1].length || 1;
+  const bars = top.map(([fam, items], i) => `<div class="map-row" data-map-family="${esc(fam)}">
+      <button type="button" class="map-label" data-map-toggle="${esc(fam)}" aria-expanded="false">${esc(fam)}</button>
+      <span class="map-count"><b>${esc(items.length)}</b></span>
+      <span class="map-bar"><span class="map-fill" data-map-fill="${i}" style-w="${((items.length / max) * 100).toFixed(1)}"></span></span>
+      <span class="map-meta muted tiny">${esc([...new Set(items.map((f) => f.impact_area || "Other"))].join(", "))}</span>
+    </div>
+    <div class="map-detail" data-map-detail="${esc(fam)}" hidden><p class="muted small">Affected functions (paths hidden; ${esc(items.length)} occurrence(s)):</p>${pagedListBlock("map-" + fam, items.map((f) => `${f.functionName || "module scope"} — ${f.id} @ ${f.path}:${f.line}`), (t) => `<li><code>${esc(t)}</code></li>`, { pageSize: 15 })}</div>`).join("");
+  const impact = [...byImpact.entries()].sort((a, b) => b[1].length - a[1].length).map(([imp, items]) => `<span class="chip chip-gray"><b>${esc(items.length)}</b> ${esc(imp)}</span>`).join(" ");
+  return `<section class="visible-section" id="rs-map" aria-label="Optimization opportunity map">
+    <p class="eyebrow">OPTIMIZATION OPPORTUNITY MAP</p>
+    <h3>Where the opportunities are <span class="muted small">· counts of static findings, not measured performance</span></h3>
+    <div class="map-grid">${bars}</div>
+    <div class="chip-row">${impact}</div>
+    <p class="muted small">Click a family to inspect affected functions. Paths stay hidden until expanded; occurrence lists are paginated.</p>
   </section>`;
 }
 
 function lazySection(result) {
   const entries = result.lazySummary?.entries || [];
   const dynamic = result.lazySummary?.dynamicImports || [];
-  const list = result.lazySummary?.lazyModules || [];
   if (!entries.length && !dynamic.length) return "";
   const kindLabel = { eager: "Eager import", explicit_lazy: "Explicit lazy import", lazy_modules_listed: "__lazy_modules__ listed", function_deferred: "Inside function/class", optional_import: "Optional/conditional" };
   const usageLabel = { function_only: "Used only in functions", initialization: "Used during initialization", side_effect_or_unused: "Side effect / unused", explicit: "Explicit lazy", compat_listed: "Compat list", deferred: "Deferred", guarded: "Guarded", "star-import": "Wildcard" };
-  return `<section class="result-section" aria-labelledby="lazy-title">
-    <p class="eyebrow">PEP 810 · LAZY IMPORT INTELLIGENCE</p><h3 id="lazy-title">Lazy imports</h3>
-    <p class="muted small">Python 3.15 explicit <code>lazy import</code> syntax defers loading until first use; the compatibility-preserving <code>__lazy_modules__</code> list is ignored by older interpreters (they import eagerly), so the same file runs on 3.11–3.14. Importing a single symbol from a module still executes the whole module when first used. Imports potentially needed for side effects/registration are never auto-transformed.</p>
-    <p class="muted small">Single-scope function-only candidates classified: <b>${esc(result.lazySummary?.candidateCount ?? 0)}</b> · checklist diffs proposed: <b>${esc(result.lazySummary?.proposedCount ?? 0)}</b> (policy: ${esc(result.lazySummary?.proposalPolicy || "up to 2 per production file")}).</p>
-    ${list.length ? `<p class="small"><strong>__lazy_modules__ declared:</strong> ${list.map((m) => `<code>${esc(m)}</code>`).join(", ")}</p>` : ""}
-    <div class="table-scroll"><table class="result-table"><thead><tr><th>File</th><th>Module</th><th>Line</th><th>Classification</th><th>Usage</th><th>Note</th></tr></thead><tbody>
-      ${entries.map((e) => `<tr><td><code>${esc(e.path)}</code></td><td><code>${esc(e.module || "")}</code></td><td>${esc(e.line)}</td><td>${esc(kindLabel[e.kind] || e.kind)}</td><td>${esc(usageLabel[e.usage] || e.usage)}</td><td class="muted">${esc(e.status === "candidate" ? (e.proposed === false ? (e.note || "candidate — classified only (not proposed)") : "candidate — review required (diff proposed)") : e.note)}</td></tr>`).join("")}
-    </tbody></table></div>
-    ${dynamic.length ? `<p class="small"><strong>Unresolved dynamic imports (${dynamic.length}):</strong></p><ul class="result-list">${dynamic.map((d) => `<li><code>${esc(d.file || d.path || "")}:${esc(d.line)}</code> — dynamic import cannot be resolved statically <span class="muted">${esc(d.expression || "")}</span></li>`).join("")}</ul>` : ""}
-  </section>`;
+  const candidates = entries.filter((e) => e.status === "candidate").length;
+  const proposed = result.lazySummary?.proposedCount ?? 0;
+  const summaryHtml = `<span class="chip chip-gold"><b>${esc(entries.length)}</b> classified</span><span class="chip chip-gold"><b>${esc(candidates)}</b> candidates</span><span class="chip chip-gray"><b>${esc(proposed)}</b> diffs proposed</span>${dynamic.length ? `<span class="chip chip-yellow"><b>${esc(dynamic.length)}</b> dynamic</span>` : ""}`;
+  lazyRenderers.set("lazy", (host) => {
+    registerPager("lazy-entries", entries, (e) => `<tr><td><code>${esc(e.path)}</code></td><td><code>${esc(e.module || "")}</code></td><td>${esc(e.line)}</td><td>${esc(kindLabel[e.kind] || e.kind)}</td><td>${esc(usageLabel[e.usage] || e.usage)}</td><td class="muted">${esc(e.status === "candidate" ? (e.proposed === false ? (e.note || "candidate — classified only (not proposed)") : "candidate — review required (diff proposed)") : e.note)}</td></tr>`, { pageSize: 25, emptyText: "No classified imports." });
+    host.innerHTML = `
+      <p class="muted small">Python 3.15 explicit <code>lazy import</code> syntax defers loading until first use; the compatibility-preserving <code>__lazy_modules__</code> list is ignored by older interpreters (they import eagerly), so the same file runs on 3.11–3.14. Importing a single symbol from a module still executes the whole module when first used. Imports potentially needed for side effects/registration are never auto-transformed.</p>
+      <p class="muted small">Single-scope function-only candidates classified: <b>${esc(result.lazySummary?.candidateCount ?? 0)}</b> · checklist diffs proposed: <b>${esc(result.lazySummary?.proposedCount ?? 0)}</b> (policy: ${esc(result.lazySummary?.proposalPolicy || "up to 2 per production file")}).</p>
+      ${result.lazySummary?.lazyModules?.length ? `<p class="small"><strong>__lazy_modules__ declared:</strong> ${result.lazySummary.lazyModules.map((m) => `<code>${esc(m)}</code>`).join(", ")}</p>` : ""}
+      <div class="paged-block">
+        ${pagerBar("lazy-entries", pagerState.get("lazy-entries"))}
+        <div class="table-scroll"><table class="result-table"><thead><tr><th>File</th><th>Module</th><th>Line</th><th>Classification</th><th>Usage</th><th>Note</th></tr></thead><tbody id="pl-lazy-entries"></tbody></table></div>
+      </div>
+      ${dynamic.length ? `<p class="small"><strong>Unresolved dynamic imports (${dynamic.length}):</strong></p><ul class="result-list">${dynamic.map((d) => `<li><code>${esc(d.file || d.path || "")}:${esc(d.line)}</code> — dynamic import cannot be resolved statically <span class="muted">${esc(d.expression || "")}</span></li>`).join("")}</ul>` : ""}`;
+    renderPagerPage("lazy-entries");
+  });
+  return section({ id: "lazy", eyebrow: "PEP 810 · LAZY IMPORT INTELLIGENCE", title: "Lazy imports", summaryHtml, lazy: true });
 }
 
 function differentialSection(result, fromHistory) {
   const diffs = result.differentials || [];
+  const conflicts = diffs.reduce((n, d) => n + (d.conflicts?.length || 0), 0);
+  const summaryHtml = `<span class="chip chip-gray"><b>${esc(diffs.length)}</b> file diff(s)</span><span class="chip ${conflicts ? "chip-yellow" : "chip-gray"}"><b>${esc(conflicts)}</b> conflict(s)</span>`;
   if (!diffs.length) {
-    return `<section class="result-section"><p class="eyebrow">STATIC DIFFERENTIAL ANALYSIS</p><h3>Static differential</h3><p class="muted small">No transformable candidate edits were generated — no differential was computed. (Static differential analysis is not functional regression testing.)</p></section>`;
+    return section({ id: "diff", eyebrow: "STATIC DIFFERENTIAL ANALYSIS", title: "Static differential", summaryHtml, bodyHtml: `<p class="muted small">No transformable candidate edits were generated — no differential was computed. (Static differential analysis is not functional regression testing.)</p>` });
   }
-  return `<section class="result-section" aria-labelledby="diff-title">
-    <p class="eyebrow">STATIC DIFFERENTIAL ANALYSIS</p><h3 id="diff-title">Original vs candidate states (static, non-executing)</h3>
-    <p class="note-box">Compares original and generated candidate text without executing code: syntax features, import graph, public signatures, rules and static incompatibilities. This is <b>not</b> confirmed functional regression testing.</p>
-    ${diffs.map((d) => `<details class="diff-block"><summary><code>${esc(d.file)}</code> — <b>${esc(d.status)}</b> · required syntax ${esc(d.syntax?.original?.required || "-")} → ${esc(d.syntax?.candidate?.required || "-")}</summary>
-      <p class="small">${esc(d.label || "")}</p>
-      <p class="small muted">SHA-256 original <code>${esc((d.originalHash || "-").slice(0, 16))}…</code> · candidate <code>${esc((d.candidateHash || "-").slice(0, 16))}…</code> · provenance: ${esc((d.provenance?.appliedRules || []).join(", ") || "-")}</p>
-      ${d.note ? `<p class="small">${esc(d.note)}</p>` : ""}
-      ${d.conflicts && d.conflicts.length ? `<ul class="result-list">${d.conflicts.map((c) => `<li>${esc(c.description || "")}</li>`).join("")}</ul>` : ""}
-      ${d.changes && d.changes.length ? `<ul class="result-list">${d.changes.map((c) => `<li><b>${esc(c.area)}</b>: ${esc(c.detail)}</li>`).join("")}</ul>` : ""}
-      ${d.compatibilityChanges && d.compatibilityChanges.length ? `<p class="small"><strong>Compatibility changes:</strong> ${d.compatibilityChanges.map((c) => `Python ${esc(c.version)}: ${esc(c.before)} → ${esc(c.after)}`).join(" · ")}</p>` : ""}
-    </details>`).join("")}
-    ${fromHistory ? "" : `<p class="muted small">Candidate text is never stored in history; re-run the project to regenerate diffs.</p>`}
-  </section>`;
+  lazyRenderers.set("diff", (host) => {
+    host.innerHTML = `<p class="note-box">Compares original and generated candidate text without executing code: syntax features, import graph, public signatures, rules and static incompatibilities. This is <b>not</b> confirmed functional regression testing.</p>
+      ${pagedListBlock("diff-blocks", diffs, (d) => `<details class="diff-block" data-status="${esc(d.status)}"><summary><code>${esc(d.file)}</code> — <b>${esc(d.status)}</b> · required syntax ${esc(d.syntax?.original?.required || "-")} → ${esc(d.syntax?.candidate?.required || "-")}</summary>
+        <p class="small">${esc(d.label || "")}</p>
+        <p class="small muted">SHA-256 original <code>${esc((d.originalHash || "-").slice(0, 16))}…</code> · candidate <code>${esc((d.candidateHash || "-").slice(0, 16))}…</code> · provenance: ${esc((d.provenance?.appliedRules || []).join(", ") || "-")}</p>
+        ${d.note ? `<p class="small">${esc(d.note)}</p>` : ""}
+        ${d.conflicts?.length ? `<ul class="result-list">${d.conflicts.map((c) => `<li>${esc(c.description || "")}</li>`).join("")}</ul>` : ""}
+        ${d.changes?.length ? `<ul class="result-list">${d.changes.map((c) => `<li><b>${esc(c.area)}</b>: ${esc(c.detail)}</li>`).join("")}</ul>` : ""}
+        ${d.compatibilityChanges?.length ? `<p class="small"><strong>Compatibility changes:</strong> ${d.compatibilityChanges.map((c) => `Python ${esc(c.version)}: ${esc(c.before)} → ${esc(c.after)}`).join(" · ")}</p>` : ""}
+      </details>`, { pageSize: PAGE_SIZE_DIFF })}
+      ${fromHistory ? "" : `<p class="muted small">Candidate text is never stored in history; re-run the project to regenerate diffs.</p>`}`;
+    renderPagerPage("diff-blocks");
+  });
+  return section({ id: "diff", eyebrow: "STATIC DIFFERENTIAL ANALYSIS", title: "Static differential (original vs candidate)", summaryHtml, lazy: true });
+}
+
+function detailsSection(result) {
+  const s = result.summary || {};
+  const files = result.files || [];
+  const rules = result.rules || [];
+  const deps = result.dependencies || [];
+  const warnings = result.warnings || [];
+  const blocked = result.blocked || [];
+  const dsm = result.dsm;
+  const reqPys = [...new Set(files.filter((f) => f.requiresPython).map((f) => String(f.requiresPython)))];
+  const summaryHtml = `<span class="chip chip-gray"><b>${esc(files.length)}</b> file record(s)</span><span class="chip chip-gray"><b>${esc(deps.length)}</b> dep declaration(s)</span><span class="chip chip-gray"><b>${esc(rules.length)}</b> rule(s)</span>`;
+  lazyRenderers.set("details", (host) => {
+    const tree = (result.inventory || []).map((e) => `${e.path}  [${e.disposition}${e.reasonCode ? ":" + e.reasonCode : ""}]`);
+    const filesRows = () => files.map((f) => {
+      const fnd = f.findings || [];
+      const cand = fnd.filter((x) => Array.isArray(x.edits) && x.edits.length).length;
+      return `<tr><td><code>${esc(f.path)}</code></td><td>${esc(f.category)}</td><td>${f.ok === false ? "failed: " + esc(f.failureReason || "error") : f.metadataOnly ? "metadata only" : esc(f.analyzeKind || "analyzed")}</td><td>${f.metadataOnly ? "-" : esc(f.lines ?? "-")}</td><td>${esc(fmtBytes(f.bytes))}</td><td>${esc(fnd.length)}</td><td>${esc(cand)}</td></tr>`;
+    });
+    host.innerHTML = `
+      <h4>Files and modules</h4>
+      ${pagedListBlock("det-files", files, (f) => { const fnd = f.findings || []; const cand = fnd.filter((x) => Array.isArray(x.edits) && x.edits.length).length; return `<tr><td><code>${esc(f.path)}</code></td><td>${esc(f.category)}</td><td>${f.ok === false ? "failed: " + esc(f.failureReason || "error") : f.metadataOnly ? "metadata only" : esc(f.analyzeKind || "analyzed")}</td><td>${f.metadataOnly ? "-" : esc(f.lines ?? "-")}</td><td>${esc(fmtBytes(f.bytes))}</td><td>${esc(fnd.length)}</td><td>${esc(cand)}</td></tr>`; }, { pageSize: 25, emptyText: "No files." })}
+      <div class="table-scroll"><table class="result-table"><thead><tr><th>File</th><th>Category</th><th>Status</th><th>Lines</th><th>Bytes</th><th>Findings</th><th>Candidates</th></tr></thead><tbody id="pl-det-files"></tbody></table></div>
+      <h4>Project structure</h4>
+      ${pagedListBlock("det-tree", tree, (t) => `<li><code>${esc(t)}</code></li>`, { pageSize: 50 })}
+      <h4>Dependencies &amp; packaging</h4>
+      ${reqPys.length ? `<p class="small"><strong>Declared Python requirement:</strong> ${esc(reqPys.join(" · "))}</p>` : ""}
+      ${deps.length ? pagedListBlock("det-deps", deps, (d) => `<li><code>${esc(d.name)}</code>${d.spec && d.spec !== d.name ? ` · ${esc(d.spec)}` : ""} <span class="muted">— ${esc(d.source)}${d.path ? ` (${esc(d.path)})` : ""}</span></li>`, { pageSize: 25 }) : `<p class="muted small">No dependency declarations detected in imported manifests.</p>`}
+      <h4>Imports detected</h4><p class="small">${(result.importsSummary || []).length ? result.importsSummary.slice(0, 24).map((i) => `<code>${esc(i.module)}</code>${i.count > 1 ? ` ×${esc(i.count)}` : ""}`).join(", ") : "None detected."}</p>
+      ${dsm ? `<h4>Sparse DSM</h4><p class="small muted">${esc(dsm.nodes.length)} modules · ${esc(dsm.edges.length)} observed import edge(s)${dsm.cyclicModules.length ? ` · cycles: <code>${esc(dsm.cyclicModules.join(", "))}</code>` : " · acyclic"}. Topological order: ${dsm.topologicalOrder ? `<code>${esc(dsm.topologicalOrder.join(" → "))}</code>` : "n/a (cycle)"}. <a class="text-link" href="#fuse">See Fuse Preview →</a></p>` : ""}
+      <h4>Applicable modernization rules</h4>
+      ${rules.length ? `<div class="table-scroll"><table class="result-table"><thead><tr><th>Rule</th><th>Risk</th><th>Type</th><th>Count</th><th>Finding</th></tr></thead><tbody>${rules.map((r) => `<tr><td><code>${esc(r.id)}</code></td><td><span class="risk-pill risk-${r.risk === "HIGH" ? "high" : r.risk === "MEDIUM" ? "med" : "low"}">${esc(r.risk)}</span></td><td>${esc(r.kind === "candidate" ? "candidate transform" : r.kind === "blocker" ? "blocker" : "review")}</td><td>${esc(r.count)}</td><td>${esc(r.title)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted small">No modernization rules fired.</p>`}
+      <h4>Blocked transformations (compatibility blockers / detections without automatic fix)</h4>
+      ${blocked.length ? pagedListBlock("det-blocked", blocked, (b) => `<li><code>${esc(b.path || "")}:${esc(b.line ?? "?")}</code> · <b>${esc(b.id)}</b> (${esc(b.risk)}) — ${esc(b.title)}${b.current ? ` · <code>${esc(b.current.slice(0, 120))}</code>` : ""}</li>`, { pageSize: 25 }) : `<p class="muted small">No compatibility blockers detected.</p>`}
+      <h4>Warnings</h4>
+      ${warnings.length ? pagedListBlock("det-warn", warnings, (w) => `<li>${esc(w)}</li>`, { pageSize: 25 }) : `<p class="muted small">None.</p>`}`;
+    for (const id of ["det-files", "det-tree", "det-deps", "det-blocked", "det-warn"]) renderPagerPage(id);
+  });
+  return section({ id: "details", eyebrow: "PROJECT DETAILS", title: "Detailed project, dependencies and rules", summaryHtml, lazy: true });
+}
+
+function projectionSection(result) {
+  const scenarios = projectionState.scenarios || [];
+  const selectedCount = selectedFindings.size;
+  const summaryHtml = scenarios.length
+    ? scenarios.map((s) => `<span class="chip ${s.tier === "MEASURED IMPROVEMENT" ? "chip-green" : "chip-blue"}">${esc(s.metricLabel)}: ${esc(s.tier)}</span>`).join("")
+    : `<span class="chip chip-gray"><b>0</b> scenarios · conditional estimates require your assumptions</span>`;
+  const body = projectionUI(result, selectedCount);
+  return section({ id: "projection", eyebrow: "OPTIMIZATION PROJECTION", title: "Optimization projection <span class=\"muted small\">· conditional estimates only</span>", summaryHtml, bodyHtml: body, open: scenarios.length > 0 });
 }
 
 function legacyReportHtml(record) {
@@ -545,51 +806,19 @@ function legacyReportHtml(record) {
 function buildReportHtml(result, fromHistory) {
   if (fromHistory && result.format !== History.RECORD_FORMAT) return legacyReportHtml(result);
   const provenance = result.provenance || {};
-  const compatRows = result.compatibility?.rows || [];
-  const dsm = result.dsm;
-  const rules = result.rules || [];
-  const files = result.files || [];
-  const deps = result.dependencies || [];
-  const reqPys = [...new Set(files.filter((f) => f.requiresPython).map((f) => String(f.requiresPython)))];
-  const warnings = result.warnings || [];
-  const blocked = result.blocked || [];
-  const tree = (result.inventory || []).slice(0, 300).map((e) => `${e.path}  [${e.disposition}${e.reasonCode ? ":" + e.reasonCode : ""}]`).join("\n") || "(no files)";
-  const filesRows = files.map((f) => {
-    const fnd = f.findings || [];
-    const cand = fnd.filter((x) => Array.isArray(x.edits) && x.edits.length).length;
-    return `<tr><td><code>${esc(f.path)}</code></td><td>${esc(f.category)}</td><td>${f.ok === false ? "failed: " + esc(f.failureReason || "error") : f.metadataOnly ? "metadata only" : esc(f.analyzeKind || "analyzed")}</td><td>${f.metadataOnly ? "-" : esc(f.lines ?? "-")}</td><td>${esc(fmtBytes(f.bytes))}</td><td>${esc(fnd.length)}</td><td>${esc(cand)}</td></tr>`;
-  }).join("");
-  const rulesTable = rules.length ? `<div class="table-scroll"><table class="result-table"><thead><tr><th>Rule</th><th>Risk</th><th>Type</th><th>Count</th><th>Finding</th></tr></thead><tbody>${rules.map((r) => `<tr><td><code>${esc(r.id)}</code></td><td><span class="risk-pill risk-${r.risk === "HIGH" ? "high" : r.risk === "MEDIUM" ? "med" : "low"}">${esc(r.risk)}</span></td><td>${esc(r.kind === "candidate" ? "candidate transform" : r.kind === "blocker" ? "blocker" : "review")}</td><td>${esc(r.count)}</td><td>${esc(r.title)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted small">No modernization rules fired.</p>`;
-  const blockedHtml = blocked.length ? `<ul class="result-list">${blocked.slice(0, 80).map((b) => `<li><code>${esc(b.path || "")}:${esc(b.line ?? "?")}</code> · <b>${esc(b.id)}</b> (${esc(b.risk)}) — ${esc(b.title)}${b.current ? ` · <code>${esc(b.current.slice(0, 120))}</code>` : ""}</li>`).join("")}</ul>` : `<p class="muted small">No compatibility blockers detected.</p>`;
-  const depsHtml = (reqPys.length ? `<p class="small"><strong>Declared Python requirement:</strong> ${esc(reqPys.join(" · "))}</p>` : "") + (deps.length ? `<ul class="result-list">${deps.slice(0, 80).map((d) => `<li><code>${esc(d.name)}</code>${d.spec && d.spec !== d.name ? ` · ${esc(d.spec)}` : ""} <span class="muted">— ${esc(d.source)}${d.path ? ` (${esc(d.path)})` : ""}</span></li>`).join("")}</ul>${deps.length > 80 ? `<p class="muted small">Showing 80 of ${deps.length} declarations.</p>` : ""}` : `<p class="muted small">No dependency declarations detected in imported manifests.</p>`);
-  const imports = result.importsSummary || [];
-  const summaryJson = JSON.stringify({ format: result.format, id: result.id, timestamp: result.timestamp, alias: result.alias, state: result.state, revision: result.revision, provenance, summary: result.summary, dispositions: result.dispositions ? { total: result.dispositions.total, analyzed: result.dispositions.analyzed, ignored: result.dispositions.ignored, metadataOnly: result.dispositions.metadataOnly, failed: result.dispositions.failed, pending: result.dispositions.pending, ignoredByReason: result.summary?.ignoredByReason } : null, rules: rules.map((r) => ({ rule: r.id, count: r.count, risk: r.risk, kind: r.kind })), dsm: dsm ? { nodes: dsm.nodes, edgeCount: dsm.edges.length } : null }, null, 2);
-  const experimentalChecked = includeExperimental ? "checked" : "";
+  pagerState.clear(); lazyRenderers.clear();
+  const summaryJson = JSON.stringify({ format: result.format, id: result.id, timestamp: result.timestamp, alias: result.alias, state: result.state, revision: result.revision, provenance, summary: result.summary, dispositions: result.dispositions ? { total: result.dispositions.total, analyzed: result.dispositions.analyzed, ignored: result.dispositions.ignored, metadataOnly: result.dispositions.metadataOnly, failed: result.dispositions.failed, pending: result.dispositions.pending } : null, rules: (result.rules || []).map((r) => ({ rule: r.id, count: r.count, risk: r.risk, kind: r.kind })), dsm: result.dsm ? { nodes: result.dsm.nodes.length, edges: result.dsm.edges.length } : null, rendering: { reportRenderMs: window.__lastRenderMs ?? null } }, null, 2);
   return `
+    ${reportNav()}
+    ${primarySummary(result)}
     ${inventorySection(result)}
-    <section class="result-section" aria-labelledby="interp-title">
-      <p class="eyebrow">INTERPRETER COMPATIBILITY · STATIC</p>
-      <h3 id="interp-title">Python version verdicts <span class="muted small">· Python ${esc(result.compatibility?.target || "3.15")} is the target · Python 3.16 excluded by default</span></h3>
-      ${compatTable(compatRows, result.compatibility?.target)}
-      <p class="small"><a class="text-link" href="#fuse">Open Fuse Arena &amp; Preview →</a> to inspect each interpreter's lifecycle, blockers, source locations, next steps and evidence limitations.</p>
-      <p class="muted small">CHECK = no detected static incompatibility in the analyzed scope (green) · ! = review required / opportunity / uncertainty (yellow) · OUT = identified static code-level incompatibility (red) · FOLD = declared dependency restriction or user fold (orange) · UNTESTED = insufficient analysis (gray) · HEADS UP = only the target remains eligible with sufficient evidence · RAISE only from OEP evidence. Runtime compatibility is UNTESTED in the browser.</p>
-    </section>
+    ${compatSection(result)}
     ${checklistSection(result, fromHistory)}
+    ${opportunityMapSection(result)}
     ${lazySection(result)}
+    ${projectionSection(result)}
     ${differentialSection(result, fromHistory)}
-    <section class="result-section" aria-labelledby="detail-title">
-      <h3 id="detail-title">Project details</h3>
-      <p class="small"><strong>Project structure (${esc(result.summary?.discovered ?? 0)} files):</strong></p>
-      <div class="result-tree">${esc(tree)}</div>
-      <h4>Files and modules</h4>
-      <div class="table-scroll"><table class="result-table"><thead><tr><th>File</th><th>Category</th><th>Status</th><th>Lines</th><th>Bytes</th><th>Findings</th><th>Candidates</th></tr></thead><tbody>${filesRows}</tbody></table></div>
-      <h4>Dependencies &amp; packaging</h4>${depsHtml}
-      <h4>Imports detected</h4><p class="small">${imports.length ? imports.slice(0, 24).map((i) => `<code>${esc(i.module)}</code>${i.count > 1 ? ` ×${esc(i.count)}` : ""}`).join(", ") : "None detected."}</p>
-      ${dsm ? `<h4>Sparse DSM</h4><p class="small muted">${esc(dsm.nodes.length)} modules · ${esc(dsm.edges.length)} observed import edge(s)${dsm.cyclicModules.length ? ` · cycles: <code>${esc(dsm.cyclicModules.join(", "))}</code>` : " · acyclic"}. Topological order: ${dsm.topologicalOrder ? `<code>${esc(dsm.topologicalOrder.join(" → "))}</code>` : "n/a (cycle)"}. <a class="text-link" href="#fuse">See Fuse Preview →</a></p>` : ""}
-      <h4>Applicable modernization rules</h4>${rulesTable}
-      <h4>Blocked transformations (compatibility blockers / detections without automatic fix)</h4>${blockedHtml}
-      <h4>Warnings</h4>${warnings.length ? `<ul class="result-list">${warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : `<p class="muted small">None.</p>`}
-    </section>
+    ${detailsSection(result)}
     <section class="result-section">
       <p class="note-box"><strong>Evidence classification:</strong> LOCAL STATIC PRE-SCREEN (browser) — parser ${esc(provenance.parser || PARSER_INFO.name + "@" + PARSER_INFO.version)} · rule registry ${esc(provenance.registry_version || REGISTRY_VERSION)}. Not OEP evidence; no competitive Lowball Score is assigned without required evidence. Static findings never establish performance gains — “Potential impact” is an area, “Confirmed gain” is pending Fuse validation.</p>
     </section>
@@ -605,62 +834,247 @@ function paintInventoryBar(result) {
   const set = (id, n) => { const el = $(id); if (el) el.style.width = ((n / d.total) * 100).toFixed(2) + "%"; };
   set("inv-seg-analyzed", d.analyzed || 0); set("inv-seg-ignored", d.ignored || 0); set("inv-seg-meta", d.metadataOnly || 0); set("inv-seg-failed", d.failed || 0);
 }
+function paintMapBars() {
+  document.querySelectorAll("[data-map-fill]").forEach((el) => { el.style.width = (el.getAttribute("style-w") || "0") + "%"; });
+}
 function updateChecklistCount() {
   const total = (lastReport?.findings || []).length;
   const countEl = $("checklist-count");
   if (countEl) countEl.textContent = `${selectedFindings.size}/${total} selected`;
   const planBtn = $("download-plan"); if (planBtn) planBtn.disabled = selectedFindings.size === 0;
+  const stripBtn = document.querySelector('[data-action="download-plan"]'); if (stripBtn) stripBtn.disabled = selectedFindings.size === 0;
+  document.querySelectorAll(".group-check").forEach((gc) => {
+    const items = (lastReport?.findings || []).filter((f) => f.id === gc.dataset.rule);
+    const sel = items.filter((f) => selectedFindings.has(f.key)).length;
+    gc.checked = items.length > 0 && sel === items.length;
+    gc.indeterminate = sel > 0 && sel < items.length;
+  });
+  const groups = [...new Set((lastReport?.findings || []).filter((f) => selectedFindings.has(f.key)).map((f) => f.id))];
+  const sel = $("selected-summary");
+  if (sel) sel.textContent = selectedFindings.size ? `Selected: ${selectedFindings.size} occurrence(s) across ${groups.length} rule group(s): ${groups.join(", ")}` : "";
   document.querySelectorAll(".check-box").forEach((cb) => { cb.checked = selectedFindings.has(cb.dataset.key); });
 }
 function applyChecklistFilter() {
   document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b.dataset.filter === checklistFilter));
   let shown = 0, total = 0;
-  document.querySelectorAll(".check-item").forEach((item) => {
+  document.querySelectorAll(".check-group-card").forEach((card) => {
     total++;
-    const fs = (item.dataset.filters || "").split(" ").filter(Boolean);
+    const fs = (card.dataset.filters || "").split(" ").filter(Boolean);
     const vis = checklistFilter === "all" || fs.includes(checklistFilter);
-    item.hidden = !vis; if (vis) shown++;
+    card.hidden = !vis; if (vis) shown++;
   });
   const note = $("checklist-filter-note");
-  if (note) note.textContent = `${shown} of ${total} item(s) shown · filter: ${FILTER_GROUPS.find((f) => f.id === checklistFilter)?.label || checklistFilter}`;
+  if (note) {
+    let extra = "";
+    if (checklistFilter === "security" && shown === 0) extra = " — no security-classified rules exist in the current registry (34 rules; honest empty state).";
+    note.textContent = `${shown} of ${total} rule group(s) shown · filter: ${SEMANTIC_FILTERS.find((f) => f.id === checklistFilter)?.label || checklistFilter}${extra}`;
+  }
 }
-function wireChecklistEvents() {
-  document.querySelectorAll(".check-box").forEach((cb) => cb.addEventListener("change", async () => {
-    if (cb.checked) selectedFindings.add(cb.dataset.key); else selectedFindings.delete(cb.dataset.key);
-    updateChecklistCount();
-    if (lastResultFromHistory && currentHistoryId) { try { await History.updateSelection(currentHistoryId, [...selectedFindings]); } catch (e) { const st = $("results-status"); if (st) st.textContent = "Could not persist selection: " + e.message; } }
-  }));
-  document.querySelectorAll(".filter-btn").forEach((b) => b.addEventListener("click", () => { checklistFilter = b.dataset.filter; applyChecklistFilter(); }));
-  document.querySelectorAll("[data-seat-link]").forEach((b) => b.addEventListener("click", () => { selectedSeat = b.dataset.seatLink; location.hash = "#fuse"; setTimeout(() => { renderFuse(); try { $("fuse-verdict").scrollIntoView({ block: "start", behavior: "instant" }); } catch { /* ignore */ } }, 120); }));
-  applyChecklistFilter(); updateChecklistCount();
+
+function setAllSections(open) {
+  document.querySelectorAll("#results-body details").forEach((d) => { d.open = open; });
+}
+
+// ---------- H87 — Optimization Projection UI (conditional estimates only; no invented defaults) ----------
+function involvedRuleIds() {
+  const findings = lastReport?.findings || [];
+  const sel = findings.filter((f) => selectedFindings.has(f.key)).map((f) => f.id);
+  if (sel.length) return [...new Set(sel)];
+  return [...new Set(findings.map((f) => f.id))];
+}
+function projectionListHtml() {
+  const list = projectionState.scenarios || [];
+  if (!list.length) return `<p class="muted small" id="proj-empty">No scenarios yet. A conditional estimate requires your assumptions: the affected component share (s) and the assumed cost reduction (r) — or your own before/after measurement. Static analysis alone never produces a numeric gain.</p>`;
+  const byMetric = new Map();
+  list.forEach((s, idx) => { if (!byMetric.has(s.metricId)) byMetric.set(s.metricId, []); byMetric.get(s.metricId).push({ s, idx }); });
+  const parts = [];
+  for (const [metricId, items] of byMetric) {
+    const label = METRICS.find((m) => m.id === metricId)?.label || metricId;
+    parts.push(`<div class="proj-metric-block"><h4>${esc(label)}</h4>`);
+    for (const { s, idx } of items) {
+      const tierCls = s.tier === "MEASURED IMPROVEMENT" ? "chip-green" : "chip-blue";
+      parts.push(`<div class="proj-scenario" data-tier="${esc(s.tier)}">
+        <span class="chip ${tierCls}">${esc(s.tier)}</span>
+        <span class="proj-value"><b>${esc(s.display)}</b></span>
+        <span class="muted small">${esc(s.formula)}</span>
+        ${s.ceiling != null ? `<span class="muted small">Theoretical ceiling under the same assumptions: ${esc(s.ceilingDisplay)}.</span>` : ""}
+        ${s.lazyNote ? `<p class="muted tiny">${esc(s.lazyNote)}</p>` : ""}
+        <button type="button" class="pager-btn" data-scenario-del="${idx}" aria-label="Remove scenario">✕</button>
+      </div>`);
+    }
+    const conditional = items.filter(({ s }) => s.tier === "CONDITIONAL ESTIMATE");
+    if (conditional.length >= 2) {
+      const b = computeBounds(conditional.map(({ s }) => ({ share: s.share, reduction: s.reduction })));
+      parts.push(`<p class="small proj-bounds"><strong>Combined (${esc(label)}, ${conditional.length} transformations, overlap unresolved):</strong> optimistic bound (independent addition, capped) ${esc(fmtPct(b.additive * 100))} · conservative (sequential compounding) ${esc(fmtPct(b.sequential * 100))}. Treat as a bounded range — never as a sum of independent percentages.</p>`);
+    }
+    parts.push(`</div>`);
+  }
+  return parts.join("");
+}
+function projectionUI(result, selectedCount) {
+  const scope = selectedCount ? `${selectedCount} selected occurrence(s)` : "all occurrences (none selected)";
+  const rules = involvedRuleIds();
+  return `<div id="proj-body">
+    <p class="note-box"><strong>Evidence tiers:</strong> MODERNIZATION COVERAGE (counts) → POTENTIAL IMPROVEMENT (area only) → <b>CONDITIONAL ESTIMATE</b> (your assumptions; Amdahl-style math) → MEASURED IMPROVEMENT (your supplied before/after values) → CONFIRMED IMPROVEMENT (requires Fuse runtime evidence — unavailable in the browser). Static analysis alone never establishes a numeric improvement for an arbitrary project. Incompatible metrics are never combined.</p>
+    <div class="proj-form">
+      <label>Metric <select id="proj-metric" aria-label="Projection metric">${METRICS.map((m) => `<option value="${m.id}">${esc(m.label)}</option>`).join("")}</select></label>
+      <label>Affected component share s (% of this metric's total cost) <input type="number" id="proj-share" min="0" max="100" step="0.5" placeholder="e.g. 20" data-proj-input aria-label="Component share percent"></label>
+      <label>Assumed cost reduction r (% within that component) <input type="number" id="proj-reduction" min="0" max="100" step="0.5" placeholder="e.g. 50" data-proj-input aria-label="Assumed cost reduction percent"></label>
+      <details class="proj-measured"><summary>Optional: your own before/after measurement (enables MEASURED tier)</summary>
+        <label>Baseline value <input type="number" id="proj-before" min="0" step="any" placeholder="before" data-proj-input aria-label="Baseline measurement"></label>
+        <label>Value after candidate <input type="number" id="proj-after" min="0" step="any" placeholder="after" data-proj-input aria-label="After measurement"></label>
+        <p class="muted tiny">User-supplied numbers are labelled MEASURED (user-supplied) — they are not verified by 3lowball and never become CONFIRMED without Fuse evidence.</p>
+      </details>
+      <p class="muted small" id="proj-hint">Formula (single component): projected total reduction = share × assumed cost reduction. Theoretical ceiling = share. Scenario scope: ${esc(scope)} · rules involved: ${esc(rules.join(", ") || "none")}. No default gains are provided.</p>
+      <button type="button" class="btn primary" id="proj-add" disabled>Add conditional estimate</button>
+    </div>
+    <div id="proj-list">${projectionListHtml()}</div>
+  </div>`;
+}
+function updateProjectionButtonState() {
+  const share = $("proj-share")?.value, red = $("proj-reduction")?.value;
+  const before = $("proj-before")?.value, after = $("proj-after")?.value;
+  const btn = $("proj-add"); if (!btn) return;
+  const conditional = Number(share) > 0 && Number(red) > 0;
+  const measured = Number(before) > 0 && after !== "" && after != null;
+  btn.disabled = !(conditional || measured);
+}
+function addProjectionScenario() {
+  const metricId = $("proj-metric")?.value || "startup";
+  const metricLabel = METRICS.find((m) => m.id === metricId)?.label || metricId;
+  const share = Number($("proj-share")?.value), reduction = Number($("proj-reduction")?.value);
+  const before = $("proj-before")?.value, after = $("proj-after")?.value;
+  const rules = involvedRuleIds();
+  const lazyNote = lazyDeferredNote(rules);
+  let scenario = null;
+  if (Number(before) > 0 && after !== "" && after != null) {
+    const m = computeMeasured({ before, after });
+    if (m) scenario = { tier: "MEASURED IMPROVEMENT", display: fmtPct(m.measured * 100), formula: `measured = (before − after) / before = (${esc(before)} − ${esc(after)}) / ${esc(before)}; user-supplied measurement, not verified by 3lowball`, projectedPct: m.measured * 100, ceiling: null, ceilingDisplay: null };
+  }
+  if (!scenario && share > 0 && reduction > 0) {
+    const c = computeScenario({ share, reduction });
+    scenario = { tier: "CONDITIONAL ESTIMATE", display: fmtPct(c.projected * 100), formula: `projected = share × assumed cost reduction = ${esc(share)}% × ${esc(reduction)}% (conditional estimate — not a benchmark)`, projectedPct: c.projected * 100, ceiling: c.ceiling, ceilingDisplay: fmtPct(c.ceiling * 100) };
+  }
+  if (!scenario) return;
+  scenario = { ...scenario, id: "sc-" + Date.now() + "-" + Math.random().toString(16).slice(2, 6), metricId, metricLabel, share: share / 100, reduction: reduction / 100, rules, lazyNote, createdAt: nowIso() };
+  projectionState.scenarios.push(scenario);
+  if ($("proj-share")) $("proj-share").value = ""; if ($("proj-reduction")) $("proj-reduction").value = "";
+  if ($("proj-before")) $("proj-before").value = ""; if ($("proj-after")) $("proj-after").value = "";
+  renderProjectionList(); updateProjectionButtonState(); updateProjectionSummary();
+}
+function renderProjectionList() { const el = $("proj-list"); if (el) el.innerHTML = projectionListHtml(); }
+function renderProjectionBody() { const body = document.querySelector("#rs-projection .rs-body"); if (body) { body.innerHTML = projectionUI(lastReport, selectedFindings.size); renderProjectionList(); updateProjectionButtonState(); } }
+function updateProjectionSummary() {
+  const sum = document.querySelector("#rs-projection .rs-summary"); if (!sum) return;
+  const scenarios = projectionState.scenarios || [];
+  sum.innerHTML = scenarios.length
+    ? scenarios.map((s) => `<span class="chip ${s.tier === "MEASURED IMPROVEMENT" ? "chip-green" : "chip-blue"}">${esc(s.metricLabel)}: ${esc(s.tier)}</span>`).join("")
+    : `<span class="chip chip-gray"><b>0</b> scenarios · conditional estimates require your assumptions</span>`;
+}
+
+// ---------- H83/H84 — delegated report events (works with lazy-hydrated content) ----------
+function wireReportEvents() {
+  const body = $("results-body"); if (!body) return;
+  body.addEventListener("click", (e) => {
+    const t = e.target;
+    // Spec links inside group summaries open in a new tab without toggling the details element.
+    const specLink = t.closest("a[data-spec-link]");
+    if (specLink) { e.preventDefault(); window.open(specLink.href, "_blank", "noopener,noreferrer"); return; }
+    const prev = t.closest("[data-page-prev]");
+    if (prev) { const id = prev.dataset.pagePrev; const st = pagerState.get(id); if (st && st.page > 0) { st.page--; id.startsWith("grp-") ? renderGroupRows(id) : renderPagerPage(id); } return; }
+    const next = t.closest("[data-page-next]");
+    if (next) { const id = next.dataset.pageNext; const st = pagerState.get(id); if (st && st.page + 1 < Math.ceil(st.filtered.length / st.pageSize)) { st.page++; id.startsWith("grp-") ? renderGroupRows(id) : renderPagerPage(id); } return; }
+    const seat = t.closest("[data-seat-link]");
+    if (seat) { selectedSeat = seat.dataset.seatLink; location.hash = "#fuse"; setTimeout(() => { renderFuse(); try { $("fuse-verdict").scrollIntoView({ block: "start", behavior: "instant" }); } catch { /* ignore */ } }, 120); return; }
+    const act = t.closest("[data-action]");
+    if (act && !act.disabled) { if (act.dataset.action === "download-plan") downloadPlan(); else if (act.dataset.action === "download-report") downloadReport(); else if (act.dataset.action === "download-patches") downloadPatches(); return; }
+    const filt = t.closest(".filter-btn");
+    if (filt) { checklistFilter = filt.dataset.filter; applyChecklistFilter(); return; }
+    const mapT = t.closest("[data-map-toggle]");
+    if (mapT) { const fam = mapT.dataset.mapToggle; const det = document.querySelector(`[data-map-detail="${CSS.escape(fam)}"]`); if (det) { det.hidden = !det.hidden; mapT.setAttribute("aria-expanded", String(!det.hidden)); if (!det.hidden) renderPagerPage("map-" + fam); } return; }
+    if (t.closest("#expand-all")) { setAllSections(true); return; }
+    if (t.closest("#collapse-all")) { setAllSections(false); return; }
+    const selCand = t.closest("[data-select-candidates]");
+    if (selCand && !selCand.disabled) { const rule = selCand.dataset.selectCandidates; for (const f of (lastReport?.findings || [])) if (f.id === rule && Array.isArray(f.edits) && f.edits.length && f.transform_available !== false) selectedFindings.add(f.key); updateChecklistCount(); renderGroupRows("grp-" + rule); return; }
+    const del = t.closest("[data-scenario-del]");
+    if (del) { projectionState.scenarios.splice(Number(del.dataset.scenarioDel), 1); renderProjectionList(); updateProjectionSummary(); return; }
+    if (t.closest("#proj-add")) { addProjectionScenario(); return; }
+  });
+  body.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.classList.contains("check-box")) {
+      if (t.checked) selectedFindings.add(t.dataset.key); else selectedFindings.delete(t.dataset.key);
+      updateChecklistCount();
+      if (lastResultFromHistory && currentHistoryId) { History.updateSelection(currentHistoryId, [...selectedFindings]).catch(() => { const st = $("results-status"); if (st) st.textContent = "Could not persist selection: storage error."; }); }
+      return;
+    }
+    if (t.classList.contains("group-check")) {
+      const rule = t.dataset.rule; const items = (lastReport?.findings || []).filter((f) => f.id === rule);
+      if (t.checked) items.forEach((f) => selectedFindings.add(f.key)); else items.forEach((f) => selectedFindings.delete(f.key));
+      updateChecklistCount(); renderGroupRows("grp-" + rule); return;
+    }
+    if (t.classList.contains("group-view")) {
+      const rule = t.dataset.groupView; const st = pagerState.get("grp-" + rule);
+      if (st) { st.view = t.value; st.page = 0; renderGroupRows("grp-" + rule); } return;
+    }
+    if (t.id === "proj-metric") { updateProjectionButtonState(); }
+  });
+  body.addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.classList.contains("list-search")) {
+      const id = t.dataset.search; const st = pagerState.get(id); if (!st) return;
+      const q = t.value.trim().toLowerCase();
+      st.filtered = q ? st.items.filter((it) => String(typeof it === "object" ? JSON.stringify(it) : it).toLowerCase().includes(q)) : st.items;
+      st.page = 0; id.startsWith("grp-") ? renderGroupRows(id) : renderPagerPage(id); return;
+    }
+    if (t.closest(".proj-form")) updateProjectionButtonState();
+  });
+  body.addEventListener("toggle", (e) => {
+    const d = e.target;
+    if (d.matches && d.matches("details[data-lazy]")) {
+      const id = d.dataset.lazy; const fn = lazyRenderers.get(id);
+      if (fn && d.open) { const host = d.querySelector("[data-lazy-body]"); if (host) { fn(host); lazyRenderers.delete(id); } }
+    }
+    if (d.matches && d.matches("details[data-lazy-group]")) {
+      const rule = d.dataset.lazyGroup; const host = d.querySelector("[data-group-body]");
+      if (host && d.open && !host.dataset.hydrated) { host.dataset.hydrated = "1"; renderGroupBody(rule, host); }
+    }
+  }, true);
 }
 
 function renderResults(result, opts = {}) {
   const section = $("results-section"); if (!section) return;
+  const t0 = performance.now();
   lastReport = result;
   lastResultFull = opts.fromHistory ? null : result;
   lastResultFromHistory = !!opts.fromHistory;
   currentHistoryId = opts.fromHistory ? result.id : null;
+  if (!opts.fromHistory) { projectionState = { scenarios: [] }; }
+  else { projectionState = { scenarios: Array.isArray(result.projectionScenarios) ? result.projectionScenarios : [] }; }
+  advisoryState = { status: "NOT_CHECKED", results: null, lookedUpAt: result.advisories?.lookedUpAt || null, consentedAt: null, error: null, data: result.advisories?.results || null };
   section.hidden = false;
   $("results-body").innerHTML = buildReportHtml(result, !!opts.fromHistory);
-  paintInventoryBar(result);
+  window.__lastRenderMs = Math.round(performance.now() - t0);
+  paintInventoryBar(result); paintMapBars();
+  if (!reportEventsBound) { wireReportEvents(); reportEventsBound = true; }
+  for (const id of [...pagerState.keys()]) renderPagerPage(id);
   selectedFindings = new Set(Array.isArray(result.selected) ? result.selected : []);
   foldedVersions = new Set(Array.isArray(result.uiPrefs?.foldedVersions) ? result.uiPrefs.foldedVersions : []);
   checklistFilter = "all";
-  wireChecklistEvents();
+  applyChecklistFilter(); updateChecklistCount();
   const hasPatches = !opts.fromHistory && (result.candidates || []).length > 0;
   $("download-patches").disabled = !hasPatches;
   $("download-report").disabled = false;
   $("save-history").disabled = !!opts.fromHistory;
   $("save-history").textContent = opts.fromHistory ? "Saved in History" : "Save to History";
-  $("results-status").textContent = opts.fromHistory
-    ? "Opened from local History (sanitized summary)."
-    : result.state === "PARTIAL" ? "Analysis completed with warnings (partial)." : "Analysis completed.";
+  $("results-status").textContent = (opts.fromHistory ? "Opened from local History (sanitized summary). " : "") + `Report rendered in ${window.__lastRenderMs} ms.`;
   $("publish-note").textContent = "Public evidence publishing is not available yet. Your report is ready to download and export locally.";
   $("publish-badge").textContent = "UNAVAILABLE"; $("publish-evidence").disabled = true; $("export-oep").disabled = true;
-  renderFuse(); renderFusePreview();
+  renderFuse();
+  if (!$("page-fuse")?.hidden) renderFusePreview(); // H94: optional Fuse components load only when required
   if (opts.scroll) section.scrollIntoView({ block: "start", behavior: "instant" });
 }
+window.__3lowballOnRoute = (page) => { if (page === "fuse") { renderFuse(); renderFusePreview(); } };
 
 // ============================================================
 // Exports

@@ -43,6 +43,7 @@ function showPage(page, anchor) {
   const el = document.getElementById("page-" + page);
   if (el) el.hidden = false;
   setActiveNav(page);
+  if (typeof window.__3lowballOnRoute === "function") window.__3lowballOnRoute(page);
   if (el && anchor && anchor !== page) {
     const target = document.getElementById(anchor);
     if (target) setTimeout(() => target.scrollIntoView({ block: "start" }), 30);

@@ -13,6 +13,9 @@ assets/js/scoring.js        SPEC-004 port (UNCHANGED — parity vectors untouche
 assets/js/motion.js         reveal IO, counters, progress bar, active nav, mobile toggle
 assets/js/demo.js           H34 DEMO opponent/Forge simulation (no network)
 assets/js/i18n.js           EN complete; PT/ES heading dictionaries, EN fallback documented
+assets/js/diagnostic*.js    browser-first Local Python Diagnostic (#diagnostic): Web Worker
+assets/js/analyzer.mjs      lexical inventory only; online mode inert until Worker deployed
+                            (see CLOUDFLARE-INTEGRATION.md)
 assets/data/                rankings.json · sample-packet.json · score-vectors.json (unchanged)
 assets/brand/               wordmark.svg · favicon.svg · og.svg (original)
 assets/illustrations/       12 original SVGs (H32)

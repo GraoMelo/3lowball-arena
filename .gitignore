@@ -5,3 +5,6 @@ Thumbs.db
 # H41: heavy local qualification artifacts stay out of the Pages deployment artifact
 artifacts/website/screenshots/
 artifacts/website/lighthouse/
+# Cloudflare bundle is a local reference (Worker source must not be published by Pages path ".")
+3lowball-arena-cloudflare-browser-first/
+3lowball-arena-cloudflare-browser-first.zip

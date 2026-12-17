@@ -63,4 +63,11 @@ node tests/viewer.test.mjs        regression gate (expect: viewer tests passed)
 6. Stale-content fix scope: dashboard/docs release references updated to v0.7.0-rc.1; league datasets
    themselves were **not** regenerated (core pipeline untouched per instructions).
 
+## Addendum 2026-12-17 — Cloudflare browser-first integration
+Bundle analyzed (Worker API **not deployed**; bundle tests 15/15 pass locally). Integrated as
+Arena view `#diagnostic` (local-first lexical diagnostic in a Web Worker; online GitHub-read mode
+inert until operator deploys Worker + `/capabilities` feature-detect). CSP gained exact
+connect origins + `worker-src 'self'`. Bundle folder/zip gitignored (Pages publishes path ".").
+Details: `docs/website/CLOUDFLARE-INTEGRATION.md`. No deploy, no D1, no secrets touched.
+
 The lowest valid state wins.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CMR6LfKo+1RT7FfI0+cHVjofAPdHN2f0yKRTOMFyXdg='; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CMR6LfKo+1RT7FfI0+cHVjofAPdHN2f0yKRTOMFyXdg='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://3lowball-arena-api.everton-win32.workers.dev http://127.0.0.1:8787; worker-src 'self'; object-src 'none'; base-uri 'self'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="3lowball is an independent open-source engineering framework to modernize Python software, measure performance and preserve reliability through reproducible experiments. The lowest valid state wins.">
   <meta name="theme-color" content="#10151E">
@@ -27,6 +27,7 @@
   <script type="module" src="assets/js/motion.js"></script>
   <script type="module" src="assets/js/demo.js"></script>
   <script type="module" src="assets/js/i18n.js"></script>
+  <script type="module" src="assets/js/diagnostic.js"></script>
 </head>
 <body>
   <div id="progress" aria-hidden="true"></div>
@@ -180,7 +181,7 @@
       </div>
       <div class="demo-panel">
         <h3>Try a minimized public packet <span class="tag-demo">DEMO</span></h3>
-        <p>Inspect the bundled sample packet in the real <a class="text-link" href="#inspector">Evidence Inspector</a> — parsed locally, rendered as text, zero upload. The packet at <code>assets/data/sample-packet.json</code> is a genuine allowlisted export from a local fixture run.</p>
+        <p>Inspect the bundled sample packet in the real <a class="text-link" href="#inspector">Evidence Inspector</a> — parsed locally, rendered as text, zero upload. Or run the browser-first <a class="text-link" href="#diagnostic">Local Python Diagnostic</a> on your own <code>.py</code> files (lexical inventory only — executes nothing, uploads nothing in local mode). The packet at <code>assets/data/sample-packet.json</code> is a genuine allowlisted export from a local fixture run.</p>
       </div>
     </section>
     <!-- §07 ARENA EXPERIENCE / DEMO -->
@@ -310,7 +311,7 @@
   </div>
   <div id="arena" hidden>
     <nav class="arena-nav" aria-label="Arena views">
-      <a data-nav href="#dashboard">Dashboard</a><a data-nav href="#cpu-league">CPU League</a><a data-nav href="#gpu-league">GPU League</a><a data-nav href="#compatibility-league">Compatibility</a><a data-nav href="#catalog">Optimization Catalog</a><a data-nav href="#inspector">Evidence Inspector</a><a data-nav href="#calculator">Score Calculator</a><a data-nav href="#methodology">Methodology</a><a data-nav href="#submission-guide">Submission Guide</a><a data-nav href="#docs">Documentation</a><a href="#home">← Back to site</a>
+      <a data-nav href="#dashboard">Dashboard</a><a data-nav href="#cpu-league">CPU League</a><a data-nav href="#gpu-league">GPU League</a><a data-nav href="#compatibility-league">Compatibility</a><a data-nav href="#catalog">Optimization Catalog</a><a data-nav href="#inspector">Evidence Inspector</a><a data-nav href="#calculator">Score Calculator</a><a data-nav href="#methodology">Methodology</a><a data-nav href="#submission-guide">Submission Guide</a><a data-nav href="#docs">Documentation</a><a data-nav href="#diagnostic">Local Diagnostic</a><a href="#home">← Back to site</a>
     </nav>
     <section id="dashboard" class="view" aria-labelledby="dashboard-title">
       <h1 id="dashboard-title">Arena Lite</h1>
@@ -465,6 +466,37 @@
       </ul>
       <p>Main repository: <a href="https://github.com/GraoMelo/Triple-Lowball-3Lowball-CLI-TUI">GraoMelo/Triple-Lowball-3Lowball-CLI-TUI</a> (private by default at release time).</p>
       <p><img class="pixel-icon" src="assets/svg/chip.svg" alt="Pixel-art poker chip" width="64" height="64"></p>
+    </section>
+
+    <section id="diagnostic" class="view" hidden aria-labelledby="diagnostic-title">
+      <h1 id="diagnostic-title">Local Python Diagnostic <span class="tag-demo">BROWSER-FIRST</span></h1>
+      <p>Lexical inventory of <strong>local</strong> <code>.py</code> files — lines, blanks, comment-like lines, leading tabs, longest line, UTF-8 bytes — computed in a Web Worker on your device. <strong>It does not execute Python, does not measure performance, and does not produce a 3lowball score.</strong> Nothing is uploaded in local mode.</p>
+      <fieldset>
+        <legend>Local mode · zero API calls</legend>
+        <label for="diag-files">Python files</label>
+        <input type="file" id="diag-files" accept=".py,text/x-python" multiple>
+        <p><button type="button" class="primary" id="diag-local">Analyze files locally</button></p>
+      </fieldset>
+      <fieldset>
+        <legend>Optional online mode · operator Worker (not deployed by default)</legend>
+        <p class="muted">The companion Cloudflare Worker is <strong>not deployed</strong> yet, so this mode is inert until an operator publishes it and you enter its exact origin. The browser feature-detects <code>/capabilities</code> (public reads on, <code>python_execution:false</code> required), sends only owner/repo/branch/path selectors, follows no redirects, carries no credentials, and never calls submission endpoints. Source returned by the API is analyzed locally — never executed.</p>
+        <label for="diag-base">Trusted Worker origin</label>
+        <input id="diag-base" type="url" placeholder="https://3lowball-arena-api.everton-win32.workers.dev" autocomplete="off">
+        <label for="diag-owner">Owner</label>
+        <input id="diag-owner" value="GraoMelo" autocomplete="off">
+        <label for="diag-repo">Repository</label>
+        <input id="diag-repo" value="3lowball-arena" autocomplete="off">
+        <label for="diag-branch">Branch (blank = default)</label>
+        <input id="diag-branch" autocomplete="off">
+        <p><button type="button" id="diag-online">Analyze repository via Worker</button></p>
+      </fieldset>
+      <p>
+        <button type="button" id="diag-cancel" disabled>Cancel</button>
+        <button type="button" id="diag-download" disabled>Download metrics JSON (no code)</button>
+      </p>
+      <p id="diag-status" role="status" aria-live="polite">No run started.</p>
+      <pre id="diag-results" class="code-block" aria-label="Diagnostic results">No results yet.</pre>
+      <p class="muted">Bounds: ≤32 files · ≤64KiB/file · ≤512KiB total · 3-minute expiry · ≤18 requests/60s in online mode (rate cushion). Filenames appear in the export — don't share it if names reveal private material.</p>
     </section>
   </div></main>
 

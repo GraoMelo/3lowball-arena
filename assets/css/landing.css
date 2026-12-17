@@ -107,3 +107,6 @@ nav.arena-nav a{color:var(--text);text-decoration:none;padding:.3rem .6rem;borde
 
 footer.site-footer a{color:var(--text)}
 @media print{.js .reveal{opacity:1;transform:none}}
+
+#diagnostic label{display:block;margin:.7rem 0 .25rem;font-weight:600}
+#diagnostic input[type=url],#diagnostic input[type=text],#diagnostic input:not([type]){width:min(480px,100%);padding:.45rem;border-radius:.35rem;border:1px solid var(--border2);background:#10151E;color:var(--text);font:inherit}

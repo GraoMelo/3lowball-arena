@@ -392,3 +392,15 @@ details.tech-details pre{max-height:260px;overflow:auto;font-size:.75rem;white-s
 @media (prefers-reduced-motion:reduce){
   .rs-chevron,.map-fill{transition:none !important}
 }
+
+
+/* ===== H86 — quantitative opponent explanation ===== */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.45rem;margin:.5rem 0}
+.qcell{background:#0d121b;border:1px solid var(--border2);border-radius:.55rem;padding:.4rem .55rem;display:flex;flex-direction:column;gap:.1rem}
+.qcell b{font-family:ui-monospace,Consolas,monospace;font-size:1.05rem}
+.qcell span{font-size:.72rem;color:var(--muted)}
+.qcell em{font-style:normal}
+.explain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem;margin:.5rem 0}
+.explain-block{background:#0d121b;border:1px solid var(--border2);border-radius:.55rem;padding:.45rem .6rem}
+.explain-block h4{margin:0 0 .25rem;font-size:.78rem;font-family:ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--v-gold)}
+.explain-block p{margin:0}

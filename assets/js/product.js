@@ -1204,20 +1204,50 @@ function renderFuse() {
 function renderSeatDetail(row) {
   const panel = $("fuse-verdict"); if (!panel || !row) return;
   const action = seatActionLabel(row);
+  const chk = row.checks || { performed: 0, passed: 0, failed: 0, untested: 0 };
+  const coveragePct = row.scope && row.scope.filesDiscovered ? ((row.scope.filesAnalyzed / row.scope.filesDiscovered) * 100).toFixed(1) : "0.0";
   const oepTxt = row.oep ? `<p class="small"><strong>OEP evidence:</strong> action <b>${esc(row.oep.action.action)}</b> · ${esc(row.oep.action.note || "")} · Lowball Score ${row.oep.score && row.oep.score.score != null ? esc(row.oep.score.score) + "/100" : esc(row.oep.score ? row.oep.score.status : "UNSCORED")} · integrity ${esc(row.oep.crypto ? row.oep.crypto.computedClass : "-")} (integrity is not independent reproduction).</p>` : "";
+  const advisoryTxt = advisoryState.data ? `${esc(advisoryState.data.knownAffected ?? 0)} known affected · ${esc(advisoryState.data.potentiallyAffected ?? 0)} potentially affected · ${esc(advisoryState.data.unresolved ?? 0)} unresolved version(s) · lookup ${esc(advisoryState.lookedUpAt || "")}` : "Not checked (optional OSV lookup is available in the Drill Bit report; absence of matches is never proof of security).";
+  const reviewList = row.reviewItems.slice(0, 6).map((x) => `<li><code>${esc(x.rule)}</code> — ${esc(x.title || x.rule)} <span class="muted">@ <code>${esc(x.path || "")}:${esc(x.line ?? "?")}</code></span></li>`).join("");
+  const oppList = row.opportunities.slice(0, 6).map((x) => `<li><code>${esc(x.rule)}</code> — ${esc(x.title || x.rule)} <span class="muted">(${esc(x.impact_area || "")})</span></li>`).join("");
+  const blockerList = row.blockers.slice(0, 12).map((b) => `<li><code>${esc(b.file || "")}:${esc(b.line ?? "?")}</code> · <b>${esc(b.rule)}</b> — ${esc(b.message)} <span class="muted">(${esc(b.method || "")})</span></li>`).join("");
   panel.innerHTML = `<p class="eyebrow eyebrow-tight">Python ${esc(row.version)} ${row.target ? "· TARGET" : ""} ${row.experimental ? "· EXPERIMENTAL (isolated from stable matrix)" : ""}</p>
     <div class="fuse-detail-head"><p class="verdict-action" data-action="${esc(action)}">${esc(action)}</p><span class="badge">${esc(row.lifecycle.status_label || row.lifecycle.status)}</span></div>
-    <p class="small"><strong>Lifecycle:</strong> ${esc(row.lifecycle.status_label || row.lifecycle.status)} · first release ${esc(row.lifecycle.first_release || "?")} · end of life ${esc(row.lifecycle.eol || "?")} · ${esc(row.lifecycle.pep || "")}. ${esc(row.lifecycle.note || "")}</p>
-    <p class="small"><strong>Compatibility verdict:</strong> <b>${esc(row.status)}</b> · runtime validation: UNTESTED in browser (requires full Fuse)</p>
     ${row.foldReason ? `<p class="small v-orange"><strong>Fold reason:</strong> ${esc(row.foldReason)}.</p>` : ""}
-    <p class="small"><strong>Analyzed scope:</strong> ${esc(row.scope?.filesAnalyzed ?? 0)} Python-like file(s) analyzed · ${esc(row.scope?.filesDiscovered ?? 0)} file(s) discovered · coverage ${row.scope?.coverageComplete ? "complete within analyzed scope" : "incomplete / not analyzed"}</p>
-    <p class="small"><strong>Detected blockers (${row.blockers.length}):</strong></p>
-    ${row.blockers.length ? `<ul class="result-list">${row.blockers.slice(0, 12).map((b) => `<li><code>${esc(b.file || "")}:${esc(b.line ?? "?")}</code> · <b>${esc(b.rule)}</b> — ${esc(b.message)} <span class="muted">(${esc(b.method || "")})</span></li>`).join("")}</ul>` : `<p class="muted small">None identified within analyzed scope.</p>`}
-    <p class="small"><strong>Applicable modernization rules:</strong> ${esc(row.opportunities.length)} candidate(s), ${esc(row.reviewItems.length)} review item(s)${row.reviewItems.length ? ` — e.g. ${esc(row.reviewItems.slice(0, 4).map((x) => x.rule + " @ " + (x.path || "") + ":" + (x.line ?? "?")).join("; "))}` : ""}. <a class="text-link" href="#arena">Open the Drill Bit checklist →</a></p>
-    ${row.declaredSatisfied && row.declaredSatisfied.length ? `<p class="small"><strong>Declared dependency restriction satisfied:</strong> ${row.declaredSatisfied.map((d) => `<code>${esc(d.spec)}</code> (${esc(d.path)})`).join(" · ")}</p>` : ""}
-    ${row.declaredExcluded && row.declaredExcluded.length ? `<p class="small"><strong>Declared restriction excludes this interpreter:</strong> ${row.declaredExcluded.map((d) => `<code>${esc(d.spec)}</code> (${esc(d.path)})`).join(" · ")}</p>` : ""}
-    ${row.targetFeatures && row.targetFeatures.length ? `<p class="small"><strong>Target-specific features available:</strong></p><ul class="result-list">${row.targetFeatures.map((t) => `<li>${esc(t.label)} ${t.spec_url ? `<a class="text-link" href="${esc(t.spec_url)}" target="_blank" rel="noopener noreferrer">spec</a>` : ""}</li>`).join("")}</ul>` : ""}
-    <p class="small"><strong>Recommended next steps:</strong></p><ul class="result-list">${(row.nextSteps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+    <p class="small"><strong>Compatibility verdict:</strong> <b>${esc(row.status)}</b> · runtime validation: UNTESTED in browser (requires full Fuse)</p>
+    <p class="small"><strong>Lifecycle:</strong> first release ${esc(row.lifecycle.first_release || "?")} · end of life ${esc(row.lifecycle.eol || "?")} · ${esc(row.lifecycle.pep || "")}. ${esc(row.lifecycle.note || "")}</p>
+
+    <div class="qgrid" aria-label="Quantitative analysis for Python ${esc(row.version)}">
+      <div class="qcell"><b>${esc(chk.passed)}/${esc(chk.performed)}</b><span>evaluated checks passed <em class="tiny muted">(denominator: checks evaluated for Python ${esc(row.version)}: syntax features + blocker occurrences + declared manifests)</em></span></div>
+      <div class="qcell"><b class="${row.blockers.length ? "v-red" : "v-green"}">${esc(row.blockers.length)}</b><span>identified blockers (code-level)</span></div>
+      <div class="qcell"><b class="v-yellow">${esc(row.reviewItems.length)}</b><span>review-required findings</span></div>
+      <div class="qcell"><b class="v-gray">${esc(chk.untested)}</b><span>untested / unknown checks</span></div>
+      <div class="qcell"><b>${esc(row.applicableRules ? row.applicableRules.length : 0)}</b><span>applicable modernization rules</span></div>
+      <div class="qcell"><b class="v-green">${esc(row.eligibleCandidates ?? 0)}</b><span>eligible transformation candidates</span></div>
+      <div class="qcell"><b>${esc((row.declaredSatisfied?.length || 0) + (row.declaredExcluded?.length || 0))}</b><span>dependency restrictions evaluated <em class="tiny muted">(${esc(row.declaredExcluded?.length || 0)} exclude this version)</em></span></div>
+      <div class="qcell"><b>${esc(coveragePct)}%</b><span>analysis coverage <em class="tiny muted">(${esc(row.scope?.filesAnalyzed ?? 0)} analyzed ÷ ${esc(row.scope?.filesDiscovered ?? 0)} discovered files)</em></span></div>
+    </div>
+    <p class="small"><strong>Known advisory matches (dependency metadata, all versions):</strong> ${advisoryTxt}</p>
+    <p class="muted tiny">Percentages always show their denominator and never form a universal compatibility score from incomplete static findings. Missing analysis capability produces UNTESTED, not OUT.</p>
+
+    <div class="explain-grid">
+      <div class="explain-block"><h4>What works</h4><p class="small">${row.blockers.length === 0 ? `No code-level blocker identified within the analyzed scope; ${esc(chk.passed)} evaluated check(s) passed${row.declaredExcluded?.length ? "" : " and declared requirements do not exclude this interpreter"}.` : `${esc(Math.max(0, chk.performed - row.blockers.length))} of ${esc(chk.performed)} evaluated checks passed; see blockers below for what fails.`}</p></div>
+      <div class="explain-block"><h4>What requires review</h4>${reviewList ? `<ul class="result-list small">${reviewList}</ul>${row.reviewItems.length > 6 ? `<p class="muted tiny">…and ${row.reviewItems.length - 6} more review item(s).</p>` : ""}` : `<p class="small muted">None identified.</p>`}</div>
+      <div class="explain-block"><h4>What is unavailable</h4><p class="small">${row.uncertainty?.length ? esc(row.uncertainty.join(" · ")) : "No unresolved uncertainty recorded within the analyzed scope."} Runtime compatibility, dependency installation and profiling are unavailable in the browser.</p></div>
+      <div class="explain-block"><h4>What could be modernized</h4>${oppList ? `<ul class="result-list small">${oppList}</ul>${row.opportunities.length > 6 ? `<p class="muted tiny">…and ${row.opportunities.length - 6} more opportunity item(s).</p>` : ""}` : `<p class="small muted">No candidate opportunities classified for this evaluation.</p>`}</div>
+      <div class="explain-block"><h4>What requires Fuse validation</h4><p class="small">Runtime regression testing, profiling and any confirmed performance gain require the full Fuse (Core). <a class="text-link" href="#fuse-preview">See the selected plan in Fuse Preview →</a></p></div>
+    </div>
+
+    <details class="disp-details"><summary>Detected blockers (${esc(row.blockers.length)}) — source locations</summary>
+      ${blockerList ? `<ul class="result-list">${blockerList}</ul>` : `<p class="muted small">None identified within analyzed scope.</p>`}
+      ${row.blockers.length > 12 ? `<p class="muted tiny">…and ${row.blockers.length - 12} more (see Drill Bit report details).</p>` : ""}
+    </details>
+    ${row.targetFeatures && row.targetFeatures.length ? `<details class="disp-details"><summary>Target-specific features available (${esc(row.targetFeatures.length)})</summary><ul class="result-list">${row.targetFeatures.map((t) => `<li>${esc(t.label)} ${t.spec_url ? `<a class="text-link" href="${esc(t.spec_url)}" target="_blank" rel="noopener noreferrer">spec</a>` : ""}</li>`).join("")}</ul></details>` : ""}
+    <details class="disp-details"><summary>Dependency restrictions &amp; next steps</summary>
+      ${row.declaredSatisfied && row.declaredSatisfied.length ? `<p class="small"><strong>Declared dependency restriction satisfied:</strong> ${row.declaredSatisfied.map((d) => `<code>${esc(d.spec)}</code> (${esc(d.path)})`).join(" · ")}</p>` : ""}
+      ${row.declaredExcluded && row.declaredExcluded.length ? `<p class="small"><strong>Declared restriction excludes this interpreter:</strong> ${row.declaredExcluded.map((d) => `<code>${esc(d.spec)}</code> (${esc(d.path)})`).join(" · ")}</p>` : ""}
+      <ul class="result-list">${(row.nextSteps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+    </details>
     ${row.uncertainty && row.uncertainty.length ? `<p class="small"><strong>Uncertainty:</strong> ${esc(row.uncertainty.join("; "))}</p>` : ""}
     ${oepTxt}
     <p class="small"><strong>Evidence limitations:</strong> ${esc((row.limitations || []).join(" "))}</p>

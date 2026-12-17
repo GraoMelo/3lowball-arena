@@ -16,6 +16,14 @@ assets/js/i18n.js           EN complete; PT/ES heading dictionaries, EN fallback
 assets/js/diagnostic*.js    browser-first Local Python Diagnostic (#diagnostic): Web Worker
 assets/js/analyzer.mjs      lexical inventory only; online mode inert until Worker deployed
                             (see CLOUDFLARE-INTEGRATION.md)
+assets/js/static-rules.mjs  browser static pre-screen (string/comment-aware lexical detection,
+                            legacy-name candidates) — NOT the Core Drill Bit AST engine
+assets/js/dsm.mjs           sparse import-graph DSM: adjacency, Kahn topo order, cycle residue, Warshall reach
+assets/js/jcs.mjs           RFC 8785 canonicalization + OEP signed-content extraction
+assets/js/oep-verify.mjs    WebCrypto SHA-256 digest + Ed25519 verification (E1/E2 classification)
+assets/js/analysis.js       #analysis view: local files → Web Worker → metrics/findings/imports/DSM
+assets/js/analysis-worker.mjs  per-file worker (static-rules + static metrics)
+tests/browser-analysis.test.mjs  node --test: rules, masking, DSM, OEP crypto
 assets/data/                rankings.json · sample-packet.json · score-vectors.json (unchanged)
 assets/brand/               wordmark.svg · favicon.svg · og.svg (original)
 assets/illustrations/       12 original SVGs (H32)

@@ -36,6 +36,29 @@ Following the bundle's own `docs/OPENCODE.md` ("First frontend change" + browser
    with the API absent (kill-switch property required by the handoff).
 5. Digit shortcuts 1–9/0 unchanged (diagnostic appended as 11th section).
 
+## Browser-side analysis (architectural revision)
+
+The Arena does not depend on the Worker for its core analysis. Client-side modules shipped:
+- **Static pre-screen** (`static-rules.mjs`, `analysis-worker.mjs`, `#analysis` view): string/comment-aware
+  lexical detection of Py2-era syntax (`print x`, `except X, e:`, `raise X, msg`, `<>`, backticks), legacy
+  names (`xrange`, `unicode`, `basestring`, `long`, `.iteritems/.iterkeys/.itervalues`) with candidate textual
+  transforms, `open()` without encoding (UTF001 mirror), mutable defaults, wildcard imports — plus metrics.
+  **Pre-screen only, NOT the Core Drill Bit AST engine; all candidates require Core dynamic validation.**
+- **Sparse DSM** (`dsm.mjs`): adjacency matrix over the selected files' import graph, Kahn topological order,
+  cycle residue, Warshall reachability. Bounded (≤32 files).
+- **OEP cryptographic verification** (`jcs.mjs`, `oep-verify.mjs`): RFC 8785 JCS canonicalization,
+  SHA-256 digest recomputation, WebCrypto Ed25519 verification → computed class E2/E1. Verified against the
+  real bundled sample packet in Node tests (digest + signature match).
+- **Lowball Score** and structural validation remain the existing `scoring.js` + `viewer-core.js`
+  (SPEC-004 vectors, untouched); Evidence Inspector combines them with the crypto verifier.
+- WebAssembly/Pyodide/WebGPU were evaluated and **not** added: no proven need for this static scope, would add
+  large downloads/CDN dependencies, violate the no-external-resource constraint and the cost/offline design.
+  Revisit only with measured benefit and a local bundle.
+
+Taxonomy shown in the UI: browser lexical inventory < Core Drill Bit static analysis < Fuse experimental
+validation < OEP evidence validation < confirmed SPEC-004 performance score. No competitive score is ever
+attached to browser pre-screen results.
+
 ## Explicitly NOT done
 - No `wrangler deploy`, no D1 enablement, no secrets, no production smoke (no live URL exists).
 - No report publication path from the browser; scores from API reports would be self-reported.

@@ -1,11 +1,13 @@
 # CLOUDFLARE-INTEGRATION.md — browser-first bundle analysis & integration
 
-> **Status update 2026-12-17 (later):** the Worker `3lowball-arena-api` **is deployed** at
+> **Status update 2026-12-17 (final round):** the Worker `3lowball-arena-api` **is deployed** at
 > `https://3lowball-arena-api.everton-win32.workers.dev` (version 1.0.0, production) with a scoped
 > API token, on Workers Free. Budget policy has no snapshot → `local_only` (protected routes 503).
-> D1/KV/Queues/secrets not provisioned. See `CLOUDFLARE-DEPLOY-REPORT.md`. The site was **not**
-> merged/pushed in that stage. Earlier statements below that the Worker is undeployed describe the
-> state at the time of the bundle analysis.
+> D1/KV/Queues/secrets not provisioned. The frontend now integrates this URL as the prefilled
+> trusted origin in `#diagnostic` (on-demand status check only; local modes never call it) and the
+> Worker origin is allowed in CSP `connect-src`. See `CLOUDFLARE-DEPLOY-REPORT.md` and
+> `FEATURE-STATUS.md`. Earlier statements in this file that the Worker is undeployed describe the
+> bundle-analysis state before deployment.
 
 Date: 2026-12-17 · Source bundle (user-provided, local-only, gitignored here):
 `3lowball-arena-cloudflare-browser-first/arena-cloudflare/` (+ .zip). Not committed, not published

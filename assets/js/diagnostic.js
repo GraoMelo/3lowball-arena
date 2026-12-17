@@ -2,7 +2,7 @@
 // Local .py files are analyzed in a Web Worker on-device: never executed, never uploaded.
 // Online mode (optional) talks ONLY to an operator-supplied Worker origin after
 // /capabilities feature-detection; the browser never calls operator submission endpoints.
-import { LIMITS, boundedText, browserBudget, collectRepo, makeApi } from "./diagnostic-engine.mjs";
+import { LIMITS, boundedText, browserBudget, checkTrustedBase, collectRepo, makeApi } from "./diagnostic-engine.mjs";
 
 const $ = (id) => document.getElementById(id);
 const budget = browserBudget();
@@ -81,8 +81,35 @@ async function run(mode) {
   }
 }
 
+// On-demand API status check: TWO GET requests total (health + capabilities), no polling, no credentials.
+async function checkApi() {
+  const status = $("diag-api-status");
+  if (!status) return;
+  let origin;
+  try { origin = checkTrustedBase($("diag-base").value.trim()); }
+  catch (e) { status.textContent = `Invalid Worker origin: ${e.message}`; return; }
+  status.textContent = "Checking API (single request)…";
+  try {
+    const get = async (path) => {
+      const res = await fetch(origin + path, { redirect: "error", credentials: "omit", cache: "no-store", headers: { Accept: "application/json" }, signal: AbortSignal.timeout(10000) });
+      if (!res.ok) throw Error(`${path} HTTP ${res.status}`);
+      return res.json();
+    };
+    const health = await get("/health");
+    const caps = await get("/capabilities");
+    status.textContent =
+      `API reachable: version ${health.version} · ${health.environment} · budget_status=${caps.budget_status} · ` +
+      `github_public_reads=${caps.github_public_reads} · report_validation=${caps.report_validation} · ` +
+      `report_submission=${caps.report_submission} · python_execution=${caps.python_execution}. ` +
+      `Local mode works without the API.`;
+  } catch (e) {
+    status.textContent = `API unavailable (${e.message}). Local mode works without it.`;
+  }
+}
+
 if ($("diag-local")) {
   $("diag-local").addEventListener("click", () => run("local"));
+  if ($("diag-check")) $("diag-check").addEventListener("click", checkApi);
   $("diag-online").addEventListener("click", () => run("online"));
   $("diag-cancel").addEventListener("click", () => controller?.abort(Error("Run cancelled.")));
   $("diag-download").addEventListener("click", () => {

@@ -377,10 +377,11 @@
 
     <section id="inspector" class="view" hidden aria-labelledby="inspector-title">
       <h1 id="inspector-title">Evidence Inspector (local)</h1>
-      <p>Select an OEP public JSON packet. It is parsed and validated **locally in your browser** — nothing is transmitted, no submitted code is executed, and fields are rendered as text only.</p>
+      <p>Select an OEP public JSON packet. It is parsed and validated **locally in your browser** — nothing is transmitted, no submitted code is executed, and fields are rendered as text only. The inspector also recomputes the SHA-256 digest over RFC 8785 canonical content and verifies an Ed25519 signature when present (WebCrypto): integrity-verified (E2) is not the same as independently reproduced execution.</p>
       <label for="evidence-file">OEP public packet (.json)</label>
       <input type="file" id="evidence-file" accept="application/json,.json">
       <div id="viewer-result" aria-live="polite"><p class="muted">No packet loaded yet. Try the bundled sample packet (<span class="code-block">assets/data/sample-packet.json</span> in the repository).</p></div>
+      <p><button type="button" id="viewer-download" disabled>Download inspection report JSON (local, no upload)</button></p>
     </section>
 
     <section id="calculator" class="view" hidden aria-labelledby="calculator-title">
@@ -479,17 +480,18 @@
         <p><button type="button" class="primary" id="diag-local">Analyze files locally</button></p>
       </fieldset>
       <fieldset>
-        <legend>Optional online mode · operator Worker (not deployed by default)</legend>
-        <p class="muted">The companion Cloudflare Worker is <strong>not deployed</strong> yet, so this mode is inert until an operator publishes it and you enter its exact origin. The browser feature-detects <code>/capabilities</code> (public reads on, <code>python_execution:false</code> required), sends only owner/repo/branch/path selectors, follows no redirects, carries no credentials, and never calls submission endpoints. Source returned by the API is analyzed locally — never executed.</p>
+        <legend>Optional online mode · published Worker (budget policy: local_only)</legend>
+        <p class="muted">The companion Cloudflare Worker is published at the origin below (Workers Free). Its fail-closed budget policy is <code>local_only</code> — no policy snapshot is set — so remote reads and validation return 503 by design until an operator enables admission. The local mode above never needs this API. When remote reads are enabled, the browser feature-detects <code>/capabilities</code> (public reads on, <code>python_execution:false</code> required), sends only owner/repo/branch/path selectors, follows no redirects, carries no credentials, and never calls submission endpoints. Source returned by the API is analyzed locally — never executed.</p>
         <label for="diag-base">Trusted Worker origin</label>
-        <input id="diag-base" type="url" placeholder="https://3lowball-arena-api.everton-win32.workers.dev" autocomplete="off">
+        <input id="diag-base" type="url" value="https://3lowball-arena-api.everton-win32.workers.dev" placeholder="https://3lowball-arena-api.everton-win32.workers.dev" autocomplete="off">
         <label for="diag-owner">Owner</label>
         <input id="diag-owner" value="GraoMelo" autocomplete="off">
         <label for="diag-repo">Repository</label>
         <input id="diag-repo" value="3lowball-arena" autocomplete="off">
         <label for="diag-branch">Branch (blank = default)</label>
         <input id="diag-branch" autocomplete="off">
-        <p><button type="button" id="diag-online">Analyze repository via Worker</button></p>
+        <p><button type="button" id="diag-check">Check API status (one request, no polling)</button> <button type="button" id="diag-online">Analyze repository via Worker</button></p>
+        <p class="muted" id="diag-api-status" role="status" aria-live="polite">API not checked yet.</p>
       </fieldset>
       <p>
         <button type="button" id="diag-cancel" disabled>Cancel</button>

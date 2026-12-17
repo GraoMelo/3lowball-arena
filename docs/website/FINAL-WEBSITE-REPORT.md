@@ -70,4 +70,21 @@ inert until operator deploys Worker + `/capabilities` feature-detect). CSP gaine
 connect origins + `worker-src 'self'`. Bundle folder/zip gitignored (Pages publishes path ".").
 Details: `docs/website/CLOUDFLARE-INTEGRATION.md`. No deploy, no D1, no secrets touched.
 
+## Addendum 2026-12-17 (final round) — integration, tests, publication
+- Worker URL integrated in `#diagnostic` (prefilled trusted origin) with on-demand single-request status
+  check (no polling, no credentials) and Worker URL kept in CSP `connect-src`. Local modes never call it.
+- Evidence Inspector now performs real WebCrypto verification (JCS SHA-256 digest + Ed25519) and exports a
+  local inspection report; `#analysis` export includes real bytes; static pre-screen + sparse DSM views live.
+- Playwright E2E: **65/65 checks pass** locally (landing, 10 Arena routes, analysis/DSM, diagnostic,
+  inspector crypto+score+export, malformed rejection, calculator, Worker-blocked offline scenario,
+  reduced-motion, responsive 360/390/768/1024/1440/1920 + mobile nav). See
+  `artifacts/website/functional-tests/playwright-results.json`.
+- Lighthouse mobile (local preview, 2026-12-17): Perf 87 · A11y 100 · BP 100 · SEO 100 · LCP 1.6 s ·
+  CLS 0 · 136 KiB (`artifacts/website/lighthouse/final-local.json`). Perf remains below the 90 target
+  under lab CPU throttling on this host — reported as measured.
+- Secrets check: token value scan over all tracked files = 0 hits; no `.env`/secret files tracked.
+- Feature state documented in `FEATURE-STATUS.md` (available / blocked / planned).
+- Merge `feature/investor-website` → `main`, push and GitHub Pages publication: executed after tests passed.
+  Worker deployment + verification: see `CLOUDFLARE-DEPLOY-REPORT.md`.
+
 The lowest valid state wins.

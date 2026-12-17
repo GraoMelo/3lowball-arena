@@ -44,6 +44,21 @@ The Evidence Inspector parses files **locally only** — nothing is transmitted,
 submitted code is never executed, and untrusted fields are rendered as text
 with a restrictive Content-Security-Policy.
 
+## Views added in the investor-ready release
+
+- `#analysis` — browser static pre-screen of local `.py` files (Web Workers) + sparse import-graph DSM;
+  pre-screen only, never executes Python, works with no API.
+- `#diagnostic` — lexical Python inventory in a Web Worker (local mode, no network) plus optional
+  Cloudflare Worker status check (`https://3lowball-arena-api.everton-win32.workers.dev`, budget
+  policy `local_only`; local mode never depends on it).
+- `#inspector` — local OEP packet validation, Lowball Score recompute, WebCrypto SHA-256/Ed25519
+  verification and local inspection report export.
+
+Feature state (available / blocked / planned) is documented in `docs/website/FEATURE-STATUS.md`;
+Worker deployment in `docs/website/CLOUDFLARE-DEPLOY-REPORT.md`.
+
+Regression gates: `node tests/viewer.test.mjs`, `node --test tests/browser-analysis.test.mjs tests/diagnostic-engine.test.mjs`.
+
 ## Institutional website + Arena (feature/investor-website)
 
 The root page is now the institutional 3lowball website ("Software evolves. Evidence

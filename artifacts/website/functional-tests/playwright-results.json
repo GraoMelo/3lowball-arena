@@ -1,0 +1,334 @@
+{
+  "base": "http://127.0.0.1:8739/",
+  "ranAt": "2026-12-17T14:28:36.126Z",
+  "total": 65,
+  "passed": 65,
+  "failed": 0,
+  "results": [
+    {
+      "name": "landing loads with title",
+      "ok": true,
+      "detail": "3lowball — Software evolves. Evidence matters."
+    },
+    {
+      "name": "hero headline present",
+      "ok": true,
+      "detail": "Software evolves. / Evidence matters."
+    },
+    {
+      "name": "landing visible, arena hidden by default",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all 13 institutional sections + Arena views present",
+      "ok": true,
+      "detail": "25 ids"
+    },
+    {
+      "name": "all internal hash links resolve to an existing id",
+      "ok": true,
+      "detail": "43 links"
+    },
+    {
+      "name": "landing loads only same-origin resources (no CDN/fonts/tracking)",
+      "ok": true,
+      "detail": "22 requests"
+    },
+    {
+      "name": "landing console errors = 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "landing anchor CTA (#technology) keeps landing visible",
+      "ok": true,
+      "detail": "{\"hash\":\"#technology\",\"landingHidden\":false,\"arenaHidden\":true}"
+    },
+    {
+      "name": "CTA 'Explore the Arena' opens #dashboard (landing hidden, arena visible)",
+      "ok": true,
+      "detail": "{\"hash\":\"#dashboard\",\"landingHidden\":true,\"arenaHidden\":false,\"dash\":true}"
+    },
+    {
+      "name": "arena deep link #cpu-league renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "arena deep link #gpu-league renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "arena deep link #compatibility-league renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "arena deep link #catalog renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "arena deep link #inspector renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "arena deep link #calculator renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "arena deep link #methodology renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "arena deep link #submission-guide renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "arena deep link #docs renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "#home returns to institutional landing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "i18n PT switches hero heading (lang=pt)",
+      "ok": true,
+      "detail": "{\"t\":\"A evidência importa.\",\"lang\":\"pt\"}"
+    },
+    {
+      "name": "i18n EN restores original text",
+      "ok": true,
+      "detail": "Evidence matters."
+    },
+    {
+      "name": "FAQ <details> opens via summary click",
+      "ok": true,
+      "detail": "{\"before\":false,\"after\":true}"
+    },
+    {
+      "name": "analysis: detects BROWSER-PY2-PRINT / EXCEPT / RAISE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analysis: detects BROWSER-COMPAT-XRANGE + candidate replace",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analysis: detects UTF001 + mutable default",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analysis: imports table + DSM rendered (app→legacy)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analysis: zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analysis: export JSON format + 2 files",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analysis: export contains no full source text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analysis: export DSM graph (app imports legacy, acyclic topo)",
+      "ok": true,
+      "detail": "[{\"from\":\"app\",\"to\":\"legacy\"}]"
+    },
+    {
+      "name": "diagnostic local: lexical inventory result (bytes/lines)",
+      "ok": true,
+      "detail": "{\"files\":1,\"bytes\":14,\"lines\":1}"
+    },
+    {
+      "name": "diagnostic local: never benchmark_verified; makes zero Worker calls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "diagnostic: export JSON saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "diagnostic: zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inspector: sample packet digest_match true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inspector: Ed25519 signature valid and computed class E2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inspector: score recomputed (INCONCLUSIVE, no fabricated score)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inspector: action from viewer-core (OUT/INCONCLUSIVE/etc.)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inspector: zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inspector: report export has crypto digestMatch/signatureValid true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inspector: report export contains score + action + validation errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inspector: malformed/private/unknown-field packet rejected with reasons",
+      "ok": true,
+      "detail": "Action: UNSCOREDrequired metrics missingRejected / missing fieldsunknown top-level field: extra_fieldunsupported oep_version: 9.9packet_type must be 'public' fo"
+    },
+    {
+      "name": "calculator: recomputes SPEC-004 score locally",
+      "ok": true,
+      "detail": "Score status: COMPLETETotal: 100 / 100{ \"status\": \"COMPLETE\", \"score\": 100, "
+    },
+    {
+      "name": "offline Worker: local diagnostic still works with API blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "offline Worker: API status check degrades gracefully",
+      "ok": true,
+      "detail": "API unavailable (Failed to fetch). Local mode works without it."
+    },
+    {
+      "name": "offline Worker: local analysis stays functional with API blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "offline Worker: zero console errors (expected API abort is not a JS error)",
+      "ok": true,
+      "detail": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "name": "reduced-motion: counters show final value immediately (450)",
+      "ok": true,
+      "detail": "450"
+    },
+    {
+      "name": "reduced-motion: scroll cue animation disabled",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "reduced-motion: zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "responsive 360x800: no horizontal overflow on landing",
+      "ok": true,
+      "detail": "scrollW=360 clientW=360"
+    },
+    {
+      "name": "responsive 360x800: #dashboard no horizontal overflow",
+      "ok": true,
+      "detail": "scrollW=360 clientW=360"
+    },
+    {
+      "name": "responsive 360x800: #analysis no horizontal overflow",
+      "ok": true,
+      "detail": "scrollW=360 clientW=360"
+    },
+    {
+      "name": "responsive 360x800: #inspector no horizontal overflow",
+      "ok": true,
+      "detail": "scrollW=360 clientW=360"
+    },
+    {
+      "name": "responsive 360x800: #diagnostic no horizontal overflow",
+      "ok": true,
+      "detail": "scrollW=360 clientW=360"
+    },
+    {
+      "name": "responsive 390x844: no horizontal overflow on landing",
+      "ok": true,
+      "detail": "scrollW=390 clientW=390"
+    },
+    {
+      "name": "mobile nav: toggle visible, aria-expanded toggles and menu opens",
+      "ok": true,
+      "detail": "{\"nav\":{\"toggleVisible\":true,\"navHidden\":true},\"opened\":{\"open\":true,\"exp\":\"true\"}}"
+    },
+    {
+      "name": "responsive 768x1024: no horizontal overflow on landing",
+      "ok": true,
+      "detail": "scrollW=768 clientW=768"
+    },
+    {
+      "name": "responsive 1024x768: no horizontal overflow on landing",
+      "ok": true,
+      "detail": "scrollW=1024 clientW=1024"
+    },
+    {
+      "name": "responsive 1440x900: no horizontal overflow on landing",
+      "ok": true,
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "name": "responsive 1440x900: #dashboard no horizontal overflow",
+      "ok": true,
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "name": "responsive 1440x900: #analysis no horizontal overflow",
+      "ok": true,
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "name": "responsive 1440x900: #inspector no horizontal overflow",
+      "ok": true,
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "name": "responsive 1440x900: #diagnostic no horizontal overflow",
+      "ok": true,
+      "detail": "scrollW=1440 clientW=1440"
+    },
+    {
+      "name": "responsive 1920x1080: no horizontal overflow on landing",
+      "ok": true,
+      "detail": "scrollW=1920 clientW=1920"
+    }
+  ]
+}

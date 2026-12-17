@@ -99,7 +99,7 @@ async function run() {
     currentResult = {
       format: "arena-lite-static-analysis/1",
       limit_notice: "browser lexical pre-screen; Python not executed; not a score",
-      files: results.map((r) => ({ name: r.name, bytes: r.ok ? null : 0, ok: r.ok, analysis: r.ok ? r.analysis : null, error: r.error })),
+      files: results.map((r) => ({ name: r.name, bytes: r.ok ? r.metrics.bytes : 0, ok: r.ok, analysis: r.ok ? r.analysis : null, error: r.error })),
       dsm,
     };
     status(`${inputFiles.length} / ${inputFiles.length} file(s) analyzed. Lexical inventory only — not a score.`);

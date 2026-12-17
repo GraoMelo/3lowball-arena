@@ -1,0 +1,95 @@
+{
+  "captured_at": "2026-12-17T20:35:30.156Z",
+  "url": "https://graomelo.github.io/3lowball-arena/",
+  "note": "H80 baseline captured from production (post-H79 build) BEFORE H80–H95 UI changes.",
+  "errors": [],
+  "home": {
+    "title": "3lowball Arena — Drill Bit: Submit. Analyze. Modernize.",
+    "modules": [
+      "drillbit",
+      "fuse",
+      "drillbit",
+      "fuse"
+    ],
+    "precision": true,
+    "submitBtn": "SUBMIT PROJECT",
+    "seatsDefault": null
+  },
+  "results": {
+    "state": "COMPLETE",
+    "inventoryHead": "DRILL BIT · PROJECT INVENTORY\n\n1 files · 1 fully analyzed · 0.0% intentionally ignored\n1\nAnalyzed\n100.0%\n0\nIgnored\n0.0%\n0\nMetadata only\n0.0%\n0\nFailed\n0.0%\n0\nPending\n0.0%\n\nPercentages are coverage shares of 1 discovered files (denominator = total inventory; analyzed + ignored + metadata-only + failed + pending = total). Analysis completion is not coverage: intentionally ignored files are not failur",
+    "checklistCount": "0/4 selected",
+    "filterButtons": [
+      "all",
+      "safe",
+      "review",
+      "blocker",
+      "experimental"
+    ],
+    "actions": [
+      {
+        "id": "download-report",
+        "disabled": false
+      },
+      {
+        "id": "download-patches",
+        "disabled": false
+      },
+      {
+        "id": "download-plan",
+        "disabled": true
+      },
+      {
+        "id": "save-history",
+        "disabled": false
+      }
+    ],
+    "renderSample": "DRILL BIT · PROJECT INVENTORY\n\n1 files · 1 fully analyzed · 0.0% intentionally ignored\n1\nAnalyzed\n100.0%\n0\nIgnored\n0.0%\n0\nMetadata only\n0.0%\n0\nFailed\n0.0%\n0\nPending\n0.0%\n\nPercentages are coverage shares of 1 discovered files (denominator = total inventory; analyzed + ignored + metadata-only + failed + pending = total). Analysis completion is not coverage: intentionally ignored files are not failures.\n\nAnalyzed — 1 file(s) · 100.0%\nIgnored — 0 file(s) · 0.0% · by reason\nMetadata only — 0 file(s) · 0.0%\nFailed — 0 file(s) · 0.0%\nPending — 0 file(s) · 0.0%\n93 B total project size\n93 B analyzed source size\n285 ms analysis duration (measured)\n4 lines scanned\n4\nOpportunities\n4\nApplicable rules\n0\nRequires review\n0\nCompatibility blockers\n\nINTERPRETER COMPATIBILITY · STATIC\n\nPython version verdicts · Python 3.15 is the target · Python 3.16 excluded by default\nInterpreter\tLifecycle\tVerdict\tBlocker"
+  },
+  "fuse": {
+    "seats": [
+      {
+        "v": "3.11",
+        "action": "!"
+      },
+      {
+        "v": "3.12",
+        "action": "!"
+      },
+      {
+        "v": "3.13",
+        "action": "!"
+      },
+      {
+        "v": "3.14",
+        "action": "!"
+      },
+      {
+        "v": "3.15",
+        "action": "!"
+      }
+    ],
+    "seatLabels": [
+      "3.11",
+      "3.12",
+      "3.13",
+      "3.14",
+      "3.15"
+    ],
+    "eyebrow": "CPython 3.15 · TARGET ",
+    "legend": "Actions: CHECK = no detected static incompatibility in analyzed scope · ! = review required / opportunity / uncertainty · OUT = identified static incompatibility · ALL IN = user-selected deep migratio",
+    "previewHead": "FUSE PREVIEW — static planning only; nothing is executed in the browser. Nothing is executed. Structural relationships are observed imports; transitive reachability is inferred. Performance model not available — runtime evidence required.\n\nStatic compatibility matrix\nInterpreter\tLifecycle\tVerdict\tBl",
+    "services": "PRODUCT LEVELS & SERVICES\n\nDrill Bit free. Fuse Preview free. Professional validation optional.\nDrill Bit\n\nFree\n\nBrowser-based modernization diagnosis, compatibility findings and interactive checklist.\n\nFuse Preview\n\nFree\n\nStatic differential analysis, dependency DSM and experimental plan.\n\nFuse Professional\n\nfrom US$ 250\n\nContracted experimental validation: multi-version regression testing, profi"
+  },
+  "preserved_inventory": {
+    "importer": "assets/js/importer.mjs (240 files/6MiB, 8 ignore reasons)",
+    "parser": "@lezer/python@1.1.22 vendored (90,002 bytes) + preprocessors PEP810/PEP750 + recovery shims",
+    "registry": "2026-12-17.drillbit.1 — 34 rules (14 candidate, 10 review, 10 blocker)",
+    "matrix": "3.11–3.15 stable, 3.16 experimental excluded by default",
+    "precisionEngine": "#precision-section concentric rings",
+    "differential": "per-file STATIC DIFFERENTIAL ANALYSIS with conflicts/hashes",
+    "fusePreview": "static compatibility matrix, sparse DSM, applicability, conflicts, experiment plan, performance model unavailable statement",
+    "persistence": "IndexedDB sanitized v2 (3lowball-arena-history/2)",
+    "exports": "report JSON, patch candidates, modernization plan MD, history export/restore"
+  }
+}

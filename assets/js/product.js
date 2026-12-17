@@ -778,7 +778,7 @@ function renderSeatDetail(row) {
   const panel = $("fuse-verdict"); if (!panel || !row) return;
   const action = seatActionLabel(row);
   const oepTxt = row.oep ? `<p class="small"><strong>OEP evidence:</strong> action <b>${esc(row.oep.action.action)}</b> · ${esc(row.oep.action.note || "")} · Lowball Score ${row.oep.score && row.oep.score.score != null ? esc(row.oep.score.score) + "/100" : esc(row.oep.score ? row.oep.score.status : "UNSCORED")} · integrity ${esc(row.oep.crypto ? row.oep.crypto.computedClass : "-")} (integrity is not independent reproduction).</p>` : "";
-  panel.innerHTML = `<p class="eyebrow eyebrow-tight">CPython ${esc(row.version)} ${row.target ? "· TARGET" : ""} ${row.experimental ? "· EXPERIMENTAL (isolated from stable matrix)" : ""}</p>
+  panel.innerHTML = `<p class="eyebrow eyebrow-tight">Python ${esc(row.version)} ${row.target ? "· TARGET" : ""} ${row.experimental ? "· EXPERIMENTAL (isolated from stable matrix)" : ""}</p>
     <div class="fuse-detail-head"><p class="verdict-action" data-action="${esc(action)}">${esc(action)}</p><span class="badge">${esc(row.lifecycle.status_label || row.lifecycle.status)}</span></div>
     <p class="small"><strong>Lifecycle:</strong> ${esc(row.lifecycle.status_label || row.lifecycle.status)} · first release ${esc(row.lifecycle.first_release || "?")} · end of life ${esc(row.lifecycle.eol || "?")} · ${esc(row.lifecycle.pep || "")}. ${esc(row.lifecycle.note || "")}</p>
     <p class="small"><strong>Compatibility verdict:</strong> <b>${esc(row.status)}</b> · runtime validation: UNTESTED in browser (requires full Fuse)</p>

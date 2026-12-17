@@ -29,6 +29,16 @@ main#app{max-width:none;padding:0}
 .github-row .btn{padding:.55rem 1rem;font-size:.88rem;white-space:nowrap}
 .submit-big{display:block;width:100%;margin-top:.75rem;background:var(--py-gold);color:#10151E;border:none;border-radius:.7rem;padding:.9rem 1rem;font-weight:800;letter-spacing:.06em;font-size:1.05rem;cursor:pointer;text-align:center}
 .submit-big:hover{filter:brightness(1.05)}
+/* H81 — primary Submit Project CTA (workflow unchanged) */
+#submit-project.submit-big{
+  font-size:1.05rem;letter-spacing:.06em;font-weight:800;
+  background:linear-gradient(135deg,var(--py-gold) 0%,#ffd97a 55%,var(--py-gold) 100%);
+  box-shadow:0 0 0 1px rgba(242,193,78,.35),0 6px 22px rgba(242,193,78,.22);
+  transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;
+}
+#submit-project.submit-big:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 0 0 1px rgba(242,193,78,.5),0 10px 28px rgba(242,193,78,.32)}
+#submit-project.submit-big:active:not(:disabled){transform:translateY(0)}
+#submit-project.submit-big:focus-visible{outline:2px solid var(--v-gold);outline-offset:2px}
 .submit-big:disabled{opacity:.55;cursor:not-allowed}
 .privacy-line{margin:.65rem 0 0;color:var(--muted);font-size:.8rem;line-height:1.45}
 .btn{cursor:pointer;font:inherit}
@@ -246,7 +256,16 @@ details.tech-details pre{max-height:260px;overflow:auto;font-size:.75rem;white-s
 .result-table td, .result-table th{overflow-wrap:anywhere}
 .verdict-btn{background:var(--surface);color:var(--text);border:1px solid var(--border2);border-radius:2rem;padding:.15rem .6rem;font-family:ui-monospace,Consolas,monospace;font-size:.75rem;font-weight:700;cursor:pointer}
 .badge.b-target{color:var(--py-gold);border-color:var(--py-gold)}
-.action-ok{color:#5BD598}.action-review{color:var(--py-gold)}.action-out{color:#FF8A93}.action-untested{color:var(--muted)}.action-heads{color:var(--py-gold)}.action-raise{color:#5BD598}.action-allin{color:var(--py-blue)}
+/* H81 — semantic verdict colors (never color alone: textual labels always accompany) */
+:root{
+  --v-green:#37c98a;--v-yellow:#e8c352;--v-orange:#ef9d4f;--v-red:#f07178;
+  --v-blue:#6ea8ff;--v-gold:#f2c14e;--v-gray:#93a0b4;
+}
+.v-green{color:var(--v-green)}.v-yellow{color:var(--v-yellow)}.v-orange{color:var(--v-orange)}
+.v-red{color:var(--v-red)}.v-blue{color:var(--v-blue)}.v-gold{color:var(--v-gold)}.v-gray{color:var(--v-gray)}
+.action-ok{color:var(--v-green)}.action-review{color:var(--v-yellow)}.action-out{color:var(--v-red)}
+.action-fold{color:var(--v-orange)}.action-untested{color:var(--v-gray)}.action-heads{color:var(--v-gold)}
+.action-raise{color:var(--v-green)}.action-allin{color:var(--v-blue)}
 
 .checklist-head{display:flex;justify-content:space-between;align-items:flex-end;gap:.8rem;flex-wrap:wrap}
 .checklist-count{font-family:ui-monospace,Consolas,monospace;font-size:.85rem;color:var(--py-gold)}
@@ -263,7 +282,15 @@ details.tech-details pre{max-height:260px;overflow:auto;font-size:.75rem;white-s
 .check-details summary{cursor:pointer;font-size:.8rem;color:var(--muted)}
 .finding-dl{display:grid;grid-template-columns:max-content 1fr;gap:.2rem .8rem;font-size:.84rem;margin:.5rem 0 .2rem}
 .finding-dl dt{color:var(--muted)} .finding-dl dd{margin:0;overflow-wrap:anywhere}
-.kind-candidate{color:#5BD598}.kind-review{color:var(--py-gold)}.kind-blocker{color:#FF8A93}
+.kind-candidate{color:var(--v-green)}.kind-review{color:var(--v-yellow)}.kind-blocker{color:var(--v-red)}
+/* semantic accents on inventory disposition cards (H81/H83) */
+.disp-analyzed{border-left:3px solid var(--v-green)}
+.disp-analyzed b{color:var(--v-green)}
+.disp-ignored,.disp-metadata_only,.disp-pending{border-left:3px solid var(--v-gray)}
+.disp-ignored b,.disp-metadata_only b,.disp-pending b{color:var(--v-gray)}
+.disp-failed{border-left:3px solid var(--v-red)}
+.disp-failed b{color:var(--v-red)}
+.risk-high{color:var(--v-red)}.risk-med{color:var(--v-yellow)}.risk-low{color:var(--v-green)}
 .diff-block{background:var(--surface);border:1px solid var(--border2);border-radius:.6rem;padding:.5rem .7rem;margin:.4rem 0;font-size:.85rem}
 .diff-block summary{cursor:pointer;font-weight:600}
 .verdict-action[data-action="!"]{color:var(--py-gold)}

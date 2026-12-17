@@ -75,7 +75,7 @@ export function buildFusePreview(result) {
   const workloads = areas.map((area) => ({ area, experiment: (AREA_PLAN[area] || AREA_PLAN["Maintainability"]).experiment, suggested: (AREA_PLAN[area] || AREA_PLAN["Maintainability"]).workloads }));
   const environments = versions.map((v) => ({ version: v, target: v === VERSION_POLICY.target, lifecycle: VERSION_POLICY.versions[v].status_label }));
   const capabilities = [
-    "CPython environments for the stable matrix (3.11–3.15)",
+    "Python environments for the stable matrix (3.11–3.15)",
     "Functional test runner (pytest/unittest)",
     "Property-based testing (Hypothesis — Fuse full)",
     "Serial benchmark runner with raw samples and noise guard (pyperf-style)",

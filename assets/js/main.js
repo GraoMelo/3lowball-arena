@@ -7,13 +7,19 @@ const SECTIONS = [
 ];
 
 function showSection(id) {
-  const target = SECTIONS.includes(id) ? id : "dashboard";
+  // Landing is default (no hash / landing anchors); arena hashes preserved exactly.
+  const isArena = SECTIONS.includes(id);
+  const target = isArena ? id : "dashboard";
+  const landing = document.getElementById("landing");
+  const arena = document.getElementById("arena");
+  if (landing) landing.hidden = isArena;
+  if (arena) arena.hidden = !isArena;
   for (const sectionId of SECTIONS) {
     const node = document.getElementById(sectionId);
     if (node) node.hidden = sectionId !== target;
   }
   document.querySelectorAll("[data-nav]").forEach((link) => {
-    const active = link.getAttribute("href") === `#${target}`;
+    const active = isArena && link.getAttribute("href") === `#${target}`;
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
@@ -144,18 +150,29 @@ function wireCalculator() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const initial = (location.hash || "#dashboard").slice(1);
+  const initial = (location.hash || "").slice(1);
   showSection(initial);
-  window.addEventListener("hashchange", () => showSection(location.hash.slice(1) || "dashboard"));
+  if (SECTIONS.includes(initial)) {
+    const node = document.getElementById(initial);
+    if (node) node.scrollIntoView();
+  }
+  let dataLoaded = false;
+  const maybeLoad = () => {
+    const arenaNow = document.getElementById("arena");
+    if (!dataLoaded && arenaNow && !arenaNow.hidden) { dataLoaded = true; loadData(); }
+  };
+  maybeLoad(); // deep-linked Arena hashes load immediately; landing defers (perf)
+  window.addEventListener("hashchange", () => { showSection(location.hash.slice(1)); maybeLoad(); });
   document.addEventListener("keydown", (event) => {
     const tag = (event.target && event.target.tagName) || "";
     if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
+    const landingNow = document.getElementById("landing");
+    if (landingNow && !landingNow.hidden) return; // digit shortcuts are Arena-context only
     const digit = Number(event.key);
     if (Number.isInteger(digit) && digit >= 0 && digit <= 9) {
       const target = SECTIONS[digit === 0 ? 9 : digit - 1];
       if (target) location.hash = target;
     }
   });
-  loadData();
   wireCalculator();
 });

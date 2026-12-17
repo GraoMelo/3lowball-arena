@@ -44,6 +44,19 @@ The Evidence Inspector parses files **locally only** — nothing is transmitted,
 submitted code is never executed, and untrusted fields are rendered as text
 with a restrictive Content-Security-Policy.
 
+## Institutional website + Arena (feature/investor-website)
+
+The root page is now the institutional 3lowball website ("Software evolves. Evidence
+matters.") with the full Arena Lite app preserved under its original hash routes
+(`#dashboard`, `#cpu-league`, …). Design/content/qualification docs live in `DESIGN.md`,
+`BRAND.md`, and `docs/website/` (architecture, investor overview, evidence sources,
+accessibility/performance/visual-regression reports). Local preview:
+
+```powershell
+python -m http.server 8734 --bind 127.0.0.1   # http://127.0.0.1:8734/
+node tests/viewer.test.mjs                    # scoring/viewer regression gate
+```
+
 ## License
 
 MIT (see `LICENSE`).

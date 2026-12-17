@@ -16,21 +16,21 @@
     },
     {
       "harness": "H47",
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "harness": "H48",
-      "status": "FAIL"
+      "status": "PASS"
     }
   ],
-  "evidence_files": 52,
-  "evidence_bytes": 337829,
+  "evidence_files": 58,
+  "evidence_bytes": 355217,
   "repositories": {
     "arena": {
-      "bytes": 104718
+      "bytes": 121307
     },
     "core": {
-      "bytes": 789744
+      "bytes": 781399
     }
   },
   "releases": {
@@ -48,11 +48,11 @@
     }
   },
   "integrity": {
-    "checked_files": 123,
-    "issues": 1
+    "checked_files": 129,
+    "issues": 0
   },
   "restore_drill": {
-    "status": "FAIL",
+    "status": "PASS",
     "checks": [
       {
         "name": "restore arena repo from bundle (git clone)",
@@ -64,7 +64,7 @@
       },
       {
         "name": "restored arena evidence files match H44 manifest",
-        "ok": false
+        "ok": true
       },
       {
         "name": "restored arena: node tests/viewer.test.mjs",

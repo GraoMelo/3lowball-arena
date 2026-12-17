@@ -38,6 +38,7 @@ let oepState = null;
 let selectedSeat = "3.15";
 let includeExperimental = false;
 let allInVersion = null;
+let foldedVersions = new Set();   // H81: user-folded seats (orange); declared restrictions fold automatically
 let historyArmedClear = false;
 
 function download(filename, text, mime = "application/json") {
@@ -355,7 +356,7 @@ function buildResult(collected, fileResults, elapsedMs) {
   const manifests = manifestFiles.map((f) => ({ path: f.path, requiresPython: f.requiresPython || null }));
   const filesForCompat = fileResults.filter((f) => f.ok !== false && !f.metadataOnly && f.analyzeKind !== "manifest" && Array.isArray(f.features));
   const dynamicImports = fileResults.flatMap((f) => (f.lazyAnalysis && f.lazyAnalysis.dynamicImports || []).map((d) => ({ file: f.path, line: d.line, column: d.column, expression: d.expression || "" })));
-  const compatibility = evaluateCompatibility({ files: filesForCompat, manifests, dispositions: { ...dispositions, limitsHit: !!collected.partialHit || !!collected.revision?.treeTruncated }, dynamicImports, experimental: false });
+  const compatibility = evaluateCompatibility({ files: filesForCompat, manifests, dispositions: { ...dispositions, limitsHit: !!collected.partialHit || !!collected.revision?.treeTruncated }, dynamicImports, folded: [...foldedVersions], experimental: false });
   const lazySummary = {
     entries: fileResults.flatMap((f) => (f.lazyAnalysis && f.lazyAnalysis.entries || []).map((e) => ({ path: f.path, module: e.module, line: e.line, column: e.column, kind: e.kind, usage: e.usage, status: e.status, proposed: e.proposed, note: e.note }))),
     dynamicImports,
@@ -393,8 +394,8 @@ function buildResult(collected, fileResults, elapsedMs) {
 // ============================================================
 // Rendering helpers
 // ============================================================
-const SYMBOL = { CHECK: "CHECK", "!": "!", OUT: "OUT", UNTESTED: "UNTESTED", "HEADS UP": "HEADS UP" };
-const ACTION_CLASS = { CHECK: "ok", "!": "review", OUT: "out", UNTESTED: "untested", "HEADS UP": "heads", RAISE: "raise", "ALL IN": "allin" };
+const SYMBOL = { CHECK: "CHECK", "!": "!", OUT: "OUT", FOLD: "FOLD", UNTESTED: "UNTESTED", "HEADS UP": "HEADS UP" };
+const ACTION_CLASS = { CHECK: "ok", "!": "review", OUT: "out", FOLD: "fold", UNTESTED: "untested", "HEADS UP": "heads", RAISE: "raise", "ALL IN": "allin" };
 
 function fileList(arr) {
   if (!arr || !arr.length) return `<p class="muted small">None.</p>`;
@@ -571,7 +572,7 @@ function buildReportHtml(result, fromHistory) {
       <h3 id="interp-title">Python version verdicts <span class="muted small">· Python ${esc(result.compatibility?.target || "3.15")} is the target · Python 3.16 excluded by default</span></h3>
       ${compatTable(compatRows, result.compatibility?.target)}
       <p class="small"><a class="text-link" href="#fuse">Open Fuse Arena &amp; Preview →</a> to inspect each interpreter's lifecycle, blockers, source locations, next steps and evidence limitations.</p>
-      <p class="muted small">CHECK = no detected static incompatibility in the analyzed scope · ! = review required / opportunity / uncertainty · OUT = identified static incompatibility · UNTESTED = insufficient analysis · HEADS UP = only the target remains eligible with sufficient evidence · RAISE only from OEP evidence. Runtime compatibility is UNTESTED in the browser.</p>
+      <p class="muted small">CHECK = no detected static incompatibility in the analyzed scope (green) · ! = review required / opportunity / uncertainty (yellow) · OUT = identified static code-level incompatibility (red) · FOLD = declared dependency restriction or user fold (orange) · UNTESTED = insufficient analysis (gray) · HEADS UP = only the target remains eligible with sufficient evidence · RAISE only from OEP evidence. Runtime compatibility is UNTESTED in the browser.</p>
     </section>
     ${checklistSection(result, fromHistory)}
     ${lazySection(result)}
@@ -644,6 +645,7 @@ function renderResults(result, opts = {}) {
   $("results-body").innerHTML = buildReportHtml(result, !!opts.fromHistory);
   paintInventoryBar(result);
   selectedFindings = new Set(Array.isArray(result.selected) ? result.selected : []);
+  foldedVersions = new Set(Array.isArray(result.uiPrefs?.foldedVersions) ? result.uiPrefs.foldedVersions : []);
   checklistFilter = "all";
   wireChecklistEvents();
   const hasPatches = !opts.fromHistory && (result.candidates || []).length > 0;
@@ -740,17 +742,28 @@ function compatInputsFromReport(report) {
 function getFuseRows() {
   const base = lastReport && lastReport.compatibility && lastReport.compatibility.rows ? lastReport.compatibility.rows : null;
   let rows;
-  if (base && base.length) {
-    // Experimental versions stay isolated from stable compatibility results: shown as UNTESTED experimental.
-    rows = includeExperimental ? [...base.filter((r) => !r.experimental), defaultRow("3.16", true)] : base;
+  const inputs = lastReport ? compatInputsFromReport(lastReport) : null;
+  if (inputs && (inputs.files.length || inputs.manifests.length)) {
+    // Re-evaluate live so declared-restriction FOLD and user folds are reflected without reanalysis.
+    const re = evaluateCompatibility({ ...inputs, folded: [...foldedVersions], experimental: false });
+    rows = re.rows.length ? re.rows : (base || []);
+  } else if (base && base.length) {
+    rows = base;
   } else {
     rows = VERSION_POLICY.stable_matrix.map((v) => defaultRow(v, false));
-    if (includeExperimental) rows.push(defaultRow("3.16", true));
   }
+  // Experimental versions stay isolated from stable compatibility results: shown as UNTESTED experimental.
+  rows = rows.filter((r) => !r.experimental);
+  if (includeExperimental) rows.push(defaultRow("3.16", true));
+  // User fold override (orange): applies to any non-OUT seat.
+  rows = rows.map((r) => foldedVersions.has(r.version) && r.status !== "OUT"
+    ? { ...r, status: "FOLD", action: "FOLD", foldReason: r.foldReason ? r.foldReason + " + user fold" : "user fold" }
+    : r);
   return rows.map((r) => ({ ...r, oep: oepState && oepState.valid && String(oepState.packet.python_version || "") === r.version ? oepState : null }));
 }
 function seatActionLabel(row) {
   if (row.oep && row.oep.action && row.oep.action.action === "RAISE") return "RAISE";
+  if (row.status === "FOLD" || foldedVersions.has(row.version)) return "FOLD";
   if (allInVersion === row.version) return "ALL IN";
   return SYMBOL[row.action] || row.action;
 }
@@ -782,6 +795,7 @@ function renderSeatDetail(row) {
     <div class="fuse-detail-head"><p class="verdict-action" data-action="${esc(action)}">${esc(action)}</p><span class="badge">${esc(row.lifecycle.status_label || row.lifecycle.status)}</span></div>
     <p class="small"><strong>Lifecycle:</strong> ${esc(row.lifecycle.status_label || row.lifecycle.status)} · first release ${esc(row.lifecycle.first_release || "?")} · end of life ${esc(row.lifecycle.eol || "?")} · ${esc(row.lifecycle.pep || "")}. ${esc(row.lifecycle.note || "")}</p>
     <p class="small"><strong>Compatibility verdict:</strong> <b>${esc(row.status)}</b> · runtime validation: UNTESTED in browser (requires full Fuse)</p>
+    ${row.foldReason ? `<p class="small v-orange"><strong>Fold reason:</strong> ${esc(row.foldReason)}.</p>` : ""}
     <p class="small"><strong>Analyzed scope:</strong> ${esc(row.scope?.filesAnalyzed ?? 0)} Python-like file(s) analyzed · ${esc(row.scope?.filesDiscovered ?? 0)} file(s) discovered · coverage ${row.scope?.coverageComplete ? "complete within analyzed scope" : "incomplete / not analyzed"}</p>
     <p class="small"><strong>Detected blockers (${row.blockers.length}):</strong></p>
     ${row.blockers.length ? `<ul class="result-list">${row.blockers.slice(0, 12).map((b) => `<li><code>${esc(b.file || "")}:${esc(b.line ?? "?")}</code> · <b>${esc(b.rule)}</b> — ${esc(b.message)} <span class="muted">(${esc(b.method || "")})</span></li>`).join("")}</ul>` : `<p class="muted small">None identified within analyzed scope.</p>`}
@@ -793,8 +807,16 @@ function renderSeatDetail(row) {
     ${row.uncertainty && row.uncertainty.length ? `<p class="small"><strong>Uncertainty:</strong> ${esc(row.uncertainty.join("; "))}</p>` : ""}
     ${oepTxt}
     <p class="small"><strong>Evidence limitations:</strong> ${esc((row.limitations || []).join(" "))}</p>
-    <p><button type="button" class="btn ghost" id="allin-btn" data-allin="${esc(row.version)}">${allInVersion === row.version ? "ALL IN strategy selected for " + esc(row.version) + " — click to clear" : "Choose ALL IN deep-migration strategy for " + esc(row.version)}</button></p>
-    <p class="muted small">ALL IN is a user-selected deep migration strategy (selects the modernization checklist for a migration plan) — it is not an automatic compatibility claim.</p>`;
+    <p class="small">
+      <button type="button" class="btn ghost" id="fold-btn" data-fold="${esc(row.version)}">${foldedVersions.has(row.version) ? "Unfold " + esc(row.version) + " (return to evaluation)" : "Fold " + esc(row.version) + " from consideration (orange)"}</button>
+      ${foldedVersions.has(row.version) ? "" : `<button type="button" class="btn ghost" id="allin-btn" data-allin="${esc(row.version)}">${allInVersion === row.version ? "ALL IN strategy selected for " + esc(row.version) + " — click to clear" : "Choose ALL IN deep-migration strategy for " + esc(row.version)}</button>`}
+    </p>
+    <p class="muted small">FOLD (orange) removes this interpreter from the active evaluation — automatically when only a declared dependency restriction (requires-python) excludes it, or manually by user choice; it is not a code-level incompatibility claim (that is OUT, red). ALL IN is a user-selected deep migration strategy (selects the modernization checklist for a migration plan) — it is not an automatic compatibility claim.</p>`;
+  const foldBtn = $("fold-btn");
+  if (foldBtn) foldBtn.addEventListener("click", () => {
+    if (foldedVersions.has(row.version)) foldedVersions.delete(row.version); else { foldedVersions.add(row.version); if (allInVersion === row.version) allInVersion = null; }
+    renderFuse();
+  });
   const btn = $("allin-btn");
   if (btn) btn.addEventListener("click", () => {
     if (allInVersion === row.version) allInVersion = null;
@@ -1039,7 +1061,7 @@ function wireProduct() {
   $("save-history").addEventListener("click", async () => {
     if (!lastResultFull) return;
     try {
-      const toSave = { ...lastResultFull, selected: [...selectedFindings] };
+      const toSave = { ...lastResultFull, selected: [...selectedFindings], uiPrefs: { foldedVersions: [...foldedVersions], checklistFilter } };
       await History.saveReport(toSave);
       $("save-history").disabled = true; $("save-history").textContent = "Saved in History";
       $("results-status").textContent = "Saved to local History (sanitized summary — no source code or candidate diff text stored).";
@@ -1047,7 +1069,7 @@ function wireProduct() {
     } catch (e) { $("results-status").textContent = "Could not save to History: " + e.message; }
   });
   $("new-analysis").addEventListener("click", () => {
-    selection = null; oepState = null; lastReport = null; lastResultFull = null; lastResultFromHistory = false; currentHistoryId = null; selectedFindings = new Set(); allInVersion = null;
+    selection = null; oepState = null; lastReport = null; lastResultFull = null; lastResultFromHistory = false; currentHistoryId = null; selectedFindings = new Set(); allInVersion = null; foldedVersions = new Set();
     const sf = $("submit-form"); if (sf) sf.reset();
     $("github-hint").textContent = "Public repositories only · no GitHub account needed.";
     const rs = $("results-section"); if (rs) rs.hidden = true;

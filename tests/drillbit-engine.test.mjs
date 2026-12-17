@@ -14,7 +14,7 @@ async function analyze(src, path = "sample.py") { return analyzeAdvanced({ path,
 function compatFor(res, opts = {}) {
   const files = res.ok ? [{ path: res.path, features: res.features || [], findings: res.findings, imports: res.imports }] : [];
   const disp = res.ok ? dispositions(1) : { ...dispositions(0), total: 1, failed: 1 };
-  return evaluateCompatibility({ files, manifests: opts.manifests || [], dispositions: disp, dynamicImports: res.lazyAnalysis ? res.lazyAnalysis.dynamicImports : [], experimental: !!opts.experimental });
+  return evaluateCompatibility({ files, manifests: opts.manifests || [], dispositions: disp, dynamicImports: res.lazyAnalysis ? res.lazyAnalysis.dynamicImports : [], folded: opts.folded || [], experimental: !!opts.experimental });
 }
 const ids = (res) => res.findings.map((f) => f.id);
 
@@ -161,21 +161,56 @@ test("fixture 5: removed and deprecated APIs produce evidence-based verdicts", a
   assert.ok(out13.includes("LEG003"));
 });
 
-test("fixture 6: requires-python restricts interpreter compatibility; unknown specifier is uncertainty", async () => {
+test("fixture 6: declared restrictions FOLD (orange); OUT stays code-level; unknown specifier is uncertainty", async () => {
   const res = await analyze("VALUE = 1\n");
   const c = compatFor(res, { manifests: [{ path: "pyproject.toml", requiresPython: ">=3.13,<3.15" }] });
-  assert.equal(c.rows.find((r) => r.version === "3.11").status, "OUT");
-  assert.equal(c.rows.find((r) => r.version === "3.12").status, "OUT");
+  for (const v of ["3.11", "3.12", "3.15"]) {
+    const row = c.rows.find((r) => r.version === v);
+    assert.equal(row.status, "FOLD", v);
+    assert.equal(row.action, "FOLD");
+    assert.equal(row.foldReason, "declared dependency restriction");
+    assert.equal(row.blockers.length, 0, "declared restriction must not be a red OUT blocker");
+    assert.ok(row.declaredExcluded.some((d) => d.spec === ">=3.13,<3.15"));
+  }
   assert.equal(c.rows.find((r) => r.version === "3.13").status, "CHECK");
   assert.equal(c.rows.find((r) => r.version === "3.14").status, "CHECK");
-  assert.equal(c.rows.find((r) => r.version === "3.15").status, "OUT");
-  assert.equal(c.rows.find((r) => r.version === "3.11").blockers[0].type, "declared");
   const cu = compatFor(res, { manifests: [{ path: "pyproject.toml", requiresPython: "^3.11" }] });
   assert.ok(cu.rows.every((r) => r.status === "!" && r.uncertainty.some((u) => /requires-python/.test(u))));
   // manifest rule PKG001
   const mf = manifestFindings("pyproject.toml", { requiresPython: null });
   assert.equal(mf.length, 1); assert.equal(mf[0].id, "PKG001");
   assert.equal(manifestFindings("pyproject.toml", { requiresPython: ">=3.11" }).length, 0);
+});
+
+test("H81: manual user fold is orange and reversible; HEADS UP counts OUT or FOLD as ineligible", async () => {
+  const res = await analyze("VALUE = 1\n");
+  const c = compatFor(res, { folded: ["3.15"] });
+  const r15 = c.rows.find((r) => r.version === "3.15");
+  assert.equal(r15.status, "FOLD");
+  assert.equal(r15.foldReason, "user fold");
+  assert.ok(c.rows.filter((r) => r.version !== "3.15").every((r) => r.status === "CHECK"));
+  // declared restriction on every non-target version + clean target → HEADS UP with FOLD seats
+  const c2 = compatFor(res, { manifests: [{ path: "pyproject.toml", requiresPython: ">=3.15" }] });
+  assert.ok(["3.11", "3.12", "3.13", "3.14"].every((v) => c2.rows.find((r) => r.version === v).status === "FOLD"));
+  const t = c2.rows.find((r) => r.version === "3.15");
+  assert.equal(t.status, "CHECK");
+  assert.equal(t.action, "HEADS UP");
+  assert.equal(t.headsUp, true);
+  // code-level incompatibility still wins over fold → OUT
+  const legacy = await analyze("print hello\n");
+  const c3 = compatFor(legacy, { folded: ["3.15"] });
+  assert.ok(c3.rows.every((r) => r.status === "OUT"));
+});
+
+test("H85/H88 foundation: findings carry enclosing function attribution", async () => {
+  const method = await analyze("class Repo:\n    def load(self, path='a.txt'):\n        return open(path).read()\n");
+  const mf = method.findings.find((x) => x.id === "UTF001");
+  assert.ok(mf);
+  assert.equal(mf.functionName, "Repo.load");
+  const fn = await analyze("def handler(items):\n    return any([x for x in items])\n");
+  assert.equal(fn.findings.find((x) => x.id === "ITER001").functionName, "handler");
+  const mod = await analyze("VALUE = open('a.txt').read()\n");
+  assert.equal(mod.findings.find((x) => x.id === "UTF001").functionName, null);
 });
 
 test("fixture 7: malformed source is failed/parse_error and produces UNTESTED (never CHECK)", async () => {

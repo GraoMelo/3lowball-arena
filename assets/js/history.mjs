@@ -90,6 +90,7 @@ export function sanitizeForHistory(report) {
     candidates: { count: (report.candidates || []).length, files: [...new Set((report.candidates || []).map((c) => c.path))] },
     blocked: (report.blocked || []).length, warnings: report.warnings || [], registry_version: report.provenance && report.provenance.registry_version || null,
     selected: Array.isArray(report.selected) ? report.selected : [],
+    uiPrefs: { foldedVersions: Array.isArray(report.uiPrefs?.foldedVersions) ? report.uiPrefs.foldedVersions : [], checklistFilter: report.uiPrefs?.checklistFilter || "all" },
     evidence_class: report.evidence_class || "LOCAL_STATIC_PRE_SCREEN",
     sanitized: true,
     note: "Sanitized summary: source code, excerpts, candidate diff text and raw import statements are not stored in history.",

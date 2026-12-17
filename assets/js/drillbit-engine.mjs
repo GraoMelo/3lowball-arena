@@ -126,6 +126,32 @@ function moduleTop(module) {
   return String(module || "").replace(/^\.+/, "").split(".")[0];
 }
 
+/** Index of function definitions (with enclosing class when applicable) for function-level attribution. */
+function buildFunctionIndex(ast, source) {
+  const fns = [];
+  walk(ast, (n, ancestors) => {
+    if (n.name !== "FunctionDefinition") return;
+    const nameNode = n.children.find((c) => c.name === "VariableName");
+    if (!nameNode) return;
+    const cls = [...ancestors].reverse().find((a) => a.name === "ClassDefinition");
+    let className = null;
+    if (cls) {
+      const cn = cls.children.find((c) => c.name === "VariableName");
+      if (cn) className = source.slice(cn.from, cn.to);
+    }
+    fns.push({ name: source.slice(nameNode.from, nameNode.to), className, from: n.from, to: n.to });
+  });
+  fns.sort((a, b) => a.from - b.from);
+  return fns;
+}
+function functionNameAt(fns, offset) {
+  let best = null;
+  for (const f of fns) {
+    if (offset >= f.from && offset < f.to && (!best || f.to - f.from <= best.to - best.from)) best = f;
+  }
+  return best;
+}
+
 /** True when the node is the declared name of a def/class/type statement (not a reference). */
 function isDefinitionName(n, ancestors) {
   const p = ancestors[ancestors.length - 1];
@@ -698,8 +724,11 @@ export function analyzeCore({ path, text, kind = "python", skipDifferential = fa
   const lazy = analyzeLazyImports(parse.ast, source, parse.locate, imports, parse.pre, parse.features, path);
   const findings = [...astFindings, ...py2Findings, ...lazy.findings];
   // attach path & stable finding key; compute self-contained before/after line snippets for supported transforms
+  const fnIndex = buildFunctionIndex(parse.ast, source);
   findings.forEach((f, i) => {
     f.path = path; f.key = `${path}#${f.id}#${f.line}#${f.column}#${i}`;
+    const fn = functionNameAt(fnIndex, f.from);
+    f.functionName = fn ? (fn.className ? `${fn.className}.${fn.name}` : fn.name) : null;
     if (Array.isArray(f.edits) && f.edits.length) {
       const min = Math.min(...f.edits.map((e) => e.start));
       const max = Math.max(...f.edits.map((e) => e.end));
@@ -758,7 +787,7 @@ export function manifestFindings(path, manifest) {
     const rule = RULES.PKG001;
     findings.push({
       id: "PKG001", rule: "PKG001", key: `${path}#PKG001#1#1#0`, path, title: rule.title, family: rule.family, spec: rule.spec, spec_url: rule.spec_url,
-      kind: rule.kind, risk: rule.risk, group: rule.group, impact_area: rule.impact_area, detection: "manifest", min_required_python: null, transform_min_python: null,
+      kind: rule.kind, risk: rule.risk, group: rule.group, impact_area: rule.impact_area, detection: "manifest", min_required_python: null, transform_min_python: null, functionName: null,
       validation: rule.validation, limitations: rule.limitations, line: 1, column: 1, from: 0, to: 0, symbol: "requires-python",
       current: "pyproject.toml without requires-python", suggested: rule.suggested, detail: "Declare requires-python so installers and tools enforce interpreter compatibility.", edits: [],
     });

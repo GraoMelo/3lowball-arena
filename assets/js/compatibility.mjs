@@ -1,7 +1,8 @@
 // H67/H68 — Independent static compatibility evaluation per stable Python version.
-// Verdicts: CHECK | ! | OUT | UNTESTED (static); HEADS UP is derived for the target only when
-// every other stable version is OUT and coverage is complete. RAISE is never derived from static
-// analysis — it can only come from imported OEP evidence (evaluated by the caller).
+// Verdicts: CHECK | ! | OUT | FOLD | UNTESTED (static); HEADS UP is derived for the target only
+// when every other stable version is OUT (code-level incompatibility) or FOLD (declared dependency
+// restriction / user fold) and coverage is complete. RAISE is never derived from static analysis —
+// it can only come from imported OEP evidence (evaluated by the caller).
 import { VERSION_POLICY, compareVersions, versionAtLeast, versionTuple } from "./python-versions.mjs";
 import { RULES } from "./rule-registry.mjs";
 
@@ -103,13 +104,15 @@ export function evaluateCompatibility(input) {
     const isExperimental = version in VERSION_POLICY.experimental;
     const target = version === VERSION_POLICY.target;
     const lifecycle = isExperimental ? VERSION_POLICY.experimental[version] : VERSION_POLICY.versions[version];
+    // code-level blockers only (syntax / legacy syntax / removed APIs). Declared dependency
+    // restrictions are kept separate and produce FOLD (orange), never OUT (red).
     const blockers = [];
     for (const file of files) for (const b of staticCompatibilityForFile(file, version)) blockers.push(b);
-    // declared restrictions
     const declaredExcluded = [];
     for (const d of declared) {
-      if (d.results[version] === false) { declaredExcluded.push({ path: d.file, spec: d.spec }); blockers.push({ type: "declared", rule: "REQUIRES-PYTHON", file: d.file, line: 1, message: `Declared requires-python '${d.spec}' excludes Python ${version}`, method: "declared manifest" }); }
+      if (d.results[version] === false) declaredExcluded.push({ path: d.file, spec: d.spec, message: `Declared requires-python '${d.spec}' excludes Python ${version}` });
     }
+    const userFolded = (input.folded || []).includes(version);
     // scheduled removals / review items / opportunities
     const reviewItems = [];
     const opportunities = [];
@@ -130,16 +133,32 @@ export function evaluateCompatibility(input) {
     if (dynamicImports.length > 0) uncertainty.push(`${dynamicImports.length} dynamic import(s) cannot be resolved statically`);
     if (declaredUnknown) uncertainty.push("declared requires-python specifier could not be evaluated");
 
+    // H86 — quantitative counters (every percentage shown by the UI names its denominator)
+    const checksPerformed = files.reduce((n, f) => n + (f.features || []).length, 0) + allFindings.filter((f) => f.kind === "blocker").length + declared.length;
+    const checksFailed = blockers.length + declaredExcluded.length;
+    const checksPassed = Math.max(0, checksPerformed - checksFailed);
+    const applicableRules = [...new Set([...opportunities, ...reviewItems].map((i) => i.rule))];
+    const eligibleCandidates = allFindings.filter((f) => {
+      const rule = RULES[f.id] || {};
+      const hasDiff = (Array.isArray(f.edits) && f.edits.length > 0) || f.has_candidate_diff === true;
+      const minReq = f.transform_min_python || rule.transform_min_python || f.min_required_python || rule.min_required_python || null;
+      return hasDiff && (!minReq || versionAtLeast(version, minReq));
+    }).length;
+
     let status;
+    let foldReason = null;
     if (blockers.length > 0) status = "OUT";
     else if (files.length === 0) status = "UNTESTED";
+    else if (userFolded || declaredExcluded.length > 0) { status = "FOLD"; foldReason = userFolded && declaredExcluded.length > 0 ? "user fold + declared dependency restriction" : userFolded ? "user fold" : "declared dependency restriction"; }
     else if (!coverageComplete) status = "!";
     else if (opportunities.length > 0 || reviewItems.length > 0 || dynamicImports.length > 0 || uncertainty.length > 0) status = "!";
     else status = "CHECK";
     return {
-      version, target, experimental: isExperimental, lifecycle, status, action: status, headsUp: false,
+      version, target, experimental: isExperimental, lifecycle, status, action: status, headsUp: false, foldReason,
       blockers, declaredExcluded, declaredSatisfied: declared.filter((d) => d.results[version] === true).map((d) => ({ path: d.file, spec: d.spec })),
       reviewItems, opportunities, uncertainty, dynamicImports,
+      checks: { performed: checksPerformed, passed: checksPassed, failed: checksFailed, untested: uncertainty.length },
+      applicableRules, eligibleCandidates,
       scope: { filesAnalyzed: files.length, filesDiscovered: dispositions.total ?? files.length, coverageComplete, dispositions },
       targetFeatures: target ? (VERSION_POLICY.target_features[version] || []) : [],
       limitations: [
@@ -153,15 +172,16 @@ export function evaluateCompatibility(input) {
   for (const row of rows) {
     if (!row.target || row.experimental) continue;
     const others = rows.filter((r) => r.version !== row.version && !r.experimental);
-    if ((row.status === "CHECK" || row.status === "!") && row.scope.coverageComplete && row.scope.filesAnalyzed > 0 && others.length > 0 && others.every((r) => r.status === "OUT")) {
+    if ((row.status === "CHECK" || row.status === "!") && row.scope.coverageComplete && row.scope.filesAnalyzed > 0 && others.length > 0 && others.every((r) => r.status === "OUT" || r.status === "FOLD")) {
       row.action = "HEADS UP";
       row.headsUp = true;
     }
     // next steps
     const steps = [];
     if (row.blockers.length) {
-      for (const b of row.blockers.slice(0, 4)) steps.push(b.type === "declared" ? `Update requires-python or target an allowed interpreter (${b.message}).` : `Fix blocker ${b.rule} at ${b.file}:${b.line} — ${b.message}.`);
+      for (const b of row.blockers.slice(0, 4)) steps.push(`Fix blocker ${b.rule} at ${b.file}:${b.line} — ${b.message}.`);
     }
+    if (row.declaredExcluded.length) steps.push(`Declared dependency restriction excludes this interpreter (${row.declaredExcluded.map((d) => d.spec).join(", ")}) — FOLD until requires-python is updated.`);
     if (row.opportunities.length + row.reviewItems.length > 0) steps.push(`Review ${row.opportunities.length + row.reviewItems.length} modernization checklist item(s) applicable to this evaluation.`);
     if (row.target && row.targetFeatures.length) steps.push("Target-specific capabilities available: " + row.targetFeatures.map((t) => t.id.toUpperCase()).join(", ") + ".");
     steps.push("Validate runtime compatibility and performance with the full Fuse (Core) before claiming runtime compatibility or RAISE.");

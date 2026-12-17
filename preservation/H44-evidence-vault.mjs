@@ -2,7 +2,8 @@
 // outside the public repo, with a SHA-256 manifest and verification. Public repo stays clean.
 import fs from "node:fs";
 import path from "node:path";
-import { ARENA, CORE, vaultDir, ensureDir, listFiles, sha256File, writeJson, copyWithHash, git, redact, nowIso, receiptPath, manifestPath, sha256Text } from "./lib.mjs";
+import { spawnSync } from "node:child_process";
+import { ARENA, CORE, vaultDir, ensureDir, listFiles, sha256File, writeJson, git, redact, nowIso, receiptPath, manifestPath, sha256Text } from "./lib.mjs";
 
 const vault = vaultDir();
 // Fresh snapshot: remove stale files from previous runs so manifest == vault content.
@@ -15,25 +16,22 @@ const tracked = {
 };
 const posix = (p) => p.split(path.sep).join("/");
 
-function addArenaDir(relDir) {
-  const dir = path.join(ARENA, relDir);
-  for (const rel of listFiles(dir)) {
-    const sourceRel = posix(`${relDir}/${rel}`);
-    if (!tracked.arena.has(sourceRel)) continue; // only evidence committed to the repo can be restored from its bundle
-    const dst = path.join(vault, "evidence", "arena", sourceRel);
-    const h = copyWithHash(path.join(ARENA, sourceRel), dst);
-    entries.push({ repo: "arena", source_rel: sourceRel, vault_rel: `evidence/arena/${sourceRel}`, ...h });
-  }
-}
-function addSingle(repo, base, relRaw) {
-  const rel = posix(relRaw);
+// Capture committed blob bytes (git show HEAD:path) so the vault is byte-identical to a clone
+// with core.autocrlf=false, independent of working-tree line-ending conversion on Windows.
+function addBlob(repo, base, rel) {
   if (!tracked[repo].has(rel)) return;
-  const src = path.join(base, rel);
-  if (!fs.existsSync(src)) return;
+  const show = spawnSync("git", ["-C", base, "show", `HEAD:${rel}`], { maxBuffer: 16 * 1024 * 1024 });
+  if (show.status !== 0) return;
+  const buf = show.stdout;
   const dst = path.join(vault, "evidence", repo, rel);
-  const h = copyWithHash(src, dst);
-  entries.push({ repo, source_rel: rel, vault_rel: `evidence/${repo}/${rel}`, ...h });
+  ensureDir(path.dirname(dst));
+  fs.writeFileSync(dst, buf);
+  entries.push({ repo, source_rel: rel, vault_rel: `evidence/${repo}/${rel}`, bytes: buf.length, sha256: sha256File(dst) });
 }
+function addArenaDir(relDir) {
+  for (const rel of listFiles(path.join(ARENA, relDir))) addBlob("arena", ARENA, posix(`${relDir}/${rel}`));
+}
+function addSingle(repo, base, relRaw) { addBlob(repo, base, posix(relRaw)); }
 
 // Arena evidence (public site reports, E2E results, audit docs, design docs)
 for (const d of ["docs/website", "artifacts/web-audit", "artifacts/website/functional-tests"]) addArenaDir(d);

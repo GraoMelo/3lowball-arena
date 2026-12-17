@@ -31,6 +31,9 @@ Latest observed statuses, counts, release checks and restore-drill checks are re
 ## Independence & limitations
 - Independent from GitHub and Cloudflare (local bundles + files), but stored on this machine;
   the operator must copy the vault directory to offline media for off-machine backup.
+- H44 captures committed blob bytes (`git show HEAD:path`); H47 restores with `core.autocrlf=false`,
+  so evidence hashes are byte-identical across Windows line-ending conversion. Uncommitted edits are
+  not captured until committed.
 - No tokens/credentials are copied; `.env.deploy.local` is excluded.
 - Core tests are not re-run in the restore drill (git-level + file presence only); site tests are.
 - Published site remains reproducible from the arena repo alone; the vault preserves evidence,

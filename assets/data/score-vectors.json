@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "formula_version": "1.0",
+  "profile_id": "default-v1",
+  "vectors": [
+    {
+      "name": "perfect_confirmed_improvement",
+      "packet": {
+        "oep_version": "0.1",
+        "packet_type": "public",
+        "submission_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "participant_alias": "tester",
+        "framework_version": "0.7.0a1",
+        "rule_category": "op",
+        "workload": {"id": "B01", "revision": "B01-000000000000"},
+        "python_version": "3.15",
+        "hardware_class": "cpu-x86_64",
+        "compute_backend": {"name": "cpu", "kind": "cpu"},
+        "metrics": {"baseline_median_ms": 100.0, "candidate_median_ms": 50.0, "improvement_percent": 50.0, "samples": 5, "memory_baseline_bytes": 1000000, "memory_candidate_bytes": 500000},
+        "uncertainty": {"relative_noise_percent": 0.0, "samples": 5},
+        "compatibility": {"interpreter": "3.15", "technical_status": "TEST_VALIDATED", "required_interpreters": ["3.12", "3.13", "3.14", "3.15"], "validated_interpreters": ["3.12", "3.13", "3.14", "3.15"]},
+        "functional_validation": {"status": "passed", "tests_run": true},
+        "budget": {"attempts": 10, "benchmarks": 5, "timeout_seconds": 300.0},
+        "patch_reduction": {"original_changed_lines": 100, "reduced_changed_lines": 0, "rules": ["ITER001"]},
+        "evidence_class": "E1",
+        "score": null,
+        "integrity": {}
+      },
+      "expected_status": "COMPLETE",
+      "expected_score": 100.0
+    },
+    {
+      "name": "no_gain_valid_outcome",
+      "packet": {
+        "oep_version": "0.1",
+        "packet_type": "public",
+        "submission_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "participant_alias": null,
+        "framework_version": "0.7.0a1",
+        "rule_category": "op",
+        "workload": {"id": "B01", "revision": "B01-000000000000"},
+        "python_version": "3.15",
+        "hardware_class": "cpu-x86_64",
+        "compute_backend": {"name": "cpu", "kind": "cpu"},
+        "metrics": {"baseline_median_ms": 100.0, "candidate_median_ms": 100.0, "improvement_percent": 0.0, "samples": 5, "memory_baseline_bytes": 1000, "memory_candidate_bytes": 1000},
+        "uncertainty": {"relative_noise_percent": 0.0, "samples": 5},
+        "compatibility": {"interpreter": "3.15", "technical_status": "TEST_VALIDATED", "required_interpreters": ["3.12", "3.13", "3.14", "3.15"], "validated_interpreters": ["3.15"]},
+        "functional_validation": {"status": "passed", "tests_run": true},
+        "budget": {"attempts": 20, "benchmarks": 5, "timeout_seconds": 300.0},
+        "patch_reduction": {"original_changed_lines": 200, "reduced_changed_lines": 200, "rules": []},
+        "evidence_class": "E1",
+        "score": null,
+        "integrity": {}
+      },
+      "expected_status": "COMPLETE",
+      "expected_score": 18.75
+    },
+    {
+      "name": "half_improvement_with_noise",
+      "packet": {
+        "oep_version": "0.1",
+        "packet_type": "public",
+        "submission_id": "cccccccccccccccccccccccccccccccc",
+        "participant_alias": null,
+        "framework_version": "0.7.0a1",
+        "rule_category": "op",
+        "workload": {"id": "B01", "revision": "B01-000000000000"},
+        "python_version": "3.15",
+        "hardware_class": "cpu-x86_64",
+        "compute_backend": {"name": "cpu", "kind": "cpu"},
+        "metrics": {"baseline_median_ms": 100.0, "candidate_median_ms": 75.0, "improvement_percent": 25.0, "samples": 5, "memory_baseline_bytes": 1000, "memory_candidate_bytes": 750},
+        "uncertainty": {"relative_noise_percent": 5.0, "samples": 5},
+        "compatibility": {"interpreter": "3.15", "technical_status": "TEST_VALIDATED", "required_interpreters": ["3.12", "3.13", "3.14", "3.15"], "validated_interpreters": ["3.14", "3.15"]},
+        "functional_validation": {"status": "passed", "tests_run": true},
+        "budget": {"attempts": 40, "benchmarks": 5, "timeout_seconds": 300.0},
+        "patch_reduction": {"original_changed_lines": 150, "reduced_changed_lines": 100, "rules": ["ITER001"]},
+        "evidence_class": "E1",
+        "score": null,
+        "integrity": {}
+      },
+      "expected_status": "INCONCLUSIVE",
+      "expected_score": null
+    },
+    {
+      "name": "functional_failure_out",
+      "packet": {
+        "oep_version": "0.1",
+        "packet_type": "public",
+        "submission_id": "dddddddddddddddddddddddddddddddd",
+        "participant_alias": null,
+        "framework_version": "0.7.0a1",
+        "rule_category": "op",
+        "workload": {"id": "B01", "revision": "B01-000000000000"},
+        "python_version": "3.15",
+        "hardware_class": "cpu-x86_64",
+        "compute_backend": {"name": "cpu", "kind": "cpu"},
+        "metrics": {"baseline_median_ms": 100.0, "candidate_median_ms": 10.0, "improvement_percent": 90.0, "samples": 5, "memory_baseline_bytes": 1000, "memory_candidate_bytes": 500},
+        "uncertainty": {"relative_noise_percent": 0.0, "samples": 5},
+        "compatibility": {"interpreter": "3.15", "technical_status": "TEST_VALIDATED", "required_interpreters": ["3.12", "3.13", "3.14", "3.15"], "validated_interpreters": ["3.15"]},
+        "functional_validation": {"status": "failed", "tests_run": true},
+        "budget": {"attempts": 5, "benchmarks": 5, "timeout_seconds": 300.0},
+        "patch_reduction": {"original_changed_lines": 10, "reduced_changed_lines": 0, "rules": ["ITER001"]},
+        "evidence_class": "E1",
+        "score": null,
+        "integrity": {}
+      },
+      "expected_status": "OUT",
+      "expected_score": null
+    }
+  ]
+}

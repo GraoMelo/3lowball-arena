@@ -1,0 +1,235 @@
+{
+  "formula_version": "1.0",
+  "kind": "lowball-rankings",
+  "leagues": {
+    "compatibility": [
+      {
+        "entries": [
+          {
+            "backend": "cpu",
+            "baseline_median_ms": 100.0,
+            "candidate_median_ms": 50.0,
+            "evidence_class": "E1",
+            "hardware_class": "cpu-x86_64",
+            "improvement_percent": 50.0,
+            "participant_alias": "tester",
+            "python_version": "3.15",
+            "rank": 1,
+            "reasons": [
+              "score recomputed from validated evidence"
+            ],
+            "score": 100.0,
+            "score_status": "COMPLETE",
+            "submission_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "workload": {
+              "id": "B01",
+              "revision": "B01-000000000000"
+            }
+          },
+          {
+            "backend": "cpu",
+            "baseline_median_ms": 100.0,
+            "candidate_median_ms": 100.0,
+            "evidence_class": "E1",
+            "hardware_class": "cpu-x86_64",
+            "improvement_percent": 0.0,
+            "participant_alias": null,
+            "python_version": "3.15",
+            "rank": 2,
+            "reasons": [
+              "score recomputed from validated evidence"
+            ],
+            "score": 18.75,
+            "score_status": "COMPLETE",
+            "submission_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "workload": {
+              "id": "B01",
+              "revision": "B01-000000000000"
+            }
+          },
+          {
+            "backend": "cpu",
+            "baseline_median_ms": 100.0,
+            "candidate_median_ms": 75.0,
+            "evidence_class": "E1",
+            "hardware_class": "cpu-x86_64",
+            "improvement_percent": 25.0,
+            "participant_alias": null,
+            "python_version": "3.15",
+            "rank": null,
+            "reasons": [
+              "relative noise 5.00% exceeds threshold 3.0%"
+            ],
+            "score": null,
+            "score_status": "INCONCLUSIVE",
+            "submission_id": "cccccccccccccccccccccccccccccccc",
+            "workload": {
+              "id": "B01",
+              "revision": "B01-000000000000"
+            }
+          },
+          {
+            "backend": "cpu",
+            "baseline_median_ms": 100.0,
+            "candidate_median_ms": 10.0,
+            "evidence_class": "E1",
+            "hardware_class": "cpu-x86_64",
+            "improvement_percent": 90.0,
+            "participant_alias": null,
+            "python_version": "3.15",
+            "rank": null,
+            "reasons": [
+              "functional validation failed"
+            ],
+            "score": null,
+            "score_status": "OUT",
+            "submission_id": "dddddddddddddddddddddddddddddddd",
+            "workload": {
+              "id": "B01",
+              "revision": "B01-000000000000"
+            }
+          }
+        ],
+        "key": {
+          "backend": "cpu",
+          "evidence_class": "E1",
+          "formula": "1.0",
+          "hardware_class": "cpu-x86_64",
+          "precision": "float64",
+          "profile": "default-v1",
+          "python_policy": "3.12,3.13,3.14,3.15",
+          "workload": "B01@B01-000000000000"
+        },
+        "note": "scores are recomputed from validated evidence; unscored entries are listed without rank",
+        "tie_groups": []
+      }
+    ],
+    "cpu": [
+      {
+        "entries": [
+          {
+            "backend": "cpu",
+            "baseline_median_ms": 100.0,
+            "candidate_median_ms": 50.0,
+            "evidence_class": "E1",
+            "hardware_class": "cpu-x86_64",
+            "improvement_percent": 50.0,
+            "participant_alias": "tester",
+            "python_version": "3.15",
+            "rank": 1,
+            "reasons": [
+              "score recomputed from validated evidence"
+            ],
+            "score": 100.0,
+            "score_status": "COMPLETE",
+            "submission_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "workload": {
+              "id": "B01",
+              "revision": "B01-000000000000"
+            }
+          },
+          {
+            "backend": "cpu",
+            "baseline_median_ms": 100.0,
+            "candidate_median_ms": 100.0,
+            "evidence_class": "E1",
+            "hardware_class": "cpu-x86_64",
+            "improvement_percent": 0.0,
+            "participant_alias": null,
+            "python_version": "3.15",
+            "rank": 2,
+            "reasons": [
+              "score recomputed from validated evidence"
+            ],
+            "score": 18.75,
+            "score_status": "COMPLETE",
+            "submission_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "workload": {
+              "id": "B01",
+              "revision": "B01-000000000000"
+            }
+          },
+          {
+            "backend": "cpu",
+            "baseline_median_ms": 100.0,
+            "candidate_median_ms": 75.0,
+            "evidence_class": "E1",
+            "hardware_class": "cpu-x86_64",
+            "improvement_percent": 25.0,
+            "participant_alias": null,
+            "python_version": "3.15",
+            "rank": null,
+            "reasons": [
+              "relative noise 5.00% exceeds threshold 3.0%"
+            ],
+            "score": null,
+            "score_status": "INCONCLUSIVE",
+            "submission_id": "cccccccccccccccccccccccccccccccc",
+            "workload": {
+              "id": "B01",
+              "revision": "B01-000000000000"
+            }
+          },
+          {
+            "backend": "cpu",
+            "baseline_median_ms": 100.0,
+            "candidate_median_ms": 10.0,
+            "evidence_class": "E1",
+            "hardware_class": "cpu-x86_64",
+            "improvement_percent": 90.0,
+            "participant_alias": null,
+            "python_version": "3.15",
+            "rank": null,
+            "reasons": [
+              "functional validation failed"
+            ],
+            "score": null,
+            "score_status": "OUT",
+            "submission_id": "dddddddddddddddddddddddddddddddd",
+            "workload": {
+              "id": "B01",
+              "revision": "B01-000000000000"
+            }
+          }
+        ],
+        "key": {
+          "backend": "cpu",
+          "evidence_class": "E1",
+          "formula": "1.0",
+          "hardware_class": "cpu-x86_64",
+          "precision": "float64",
+          "profile": "default-v1",
+          "python_policy": "3.12,3.13,3.14,3.15",
+          "workload": "B01@B01-000000000000"
+        },
+        "note": "scores are recomputed from validated evidence; unscored entries are listed without rank",
+        "tie_groups": []
+      }
+    ],
+    "gpu": [],
+    "showcase": []
+  },
+  "notes": [
+    "rankings are separated by workload, profile, formula, backend, hardware, precision, Python policy and evidence class",
+    "E1 entries are never compared directly with E3/E4 (reserved classes are rejected by validation)",
+    "private packets appear only in the showcase section, never in competitive leagues",
+    "absolute speed on expensive hardware does not determine the general ranking; confirmed relative improvement is shown per entry"
+  ],
+  "profile": {
+    "formula_version": "1.0",
+    "full_improvement_percent": 50.0,
+    "min_samples": 3,
+    "noise_threshold_percent": 3.0,
+    "profile_id": "default-v1",
+    "reference_attempts": 20,
+    "reference_patch_lines": 200,
+    "required_interpreters": [
+      "3.12",
+      "3.13",
+      "3.14",
+      "3.15"
+    ]
+  },
+  "rejected": [],
+  "schema_version": "1.0"
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>3lowball Arena Lite — Heterogeneous Computing League</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/viewer.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">3lowball <span class="tagline">Arena Lite · Python Differential State Mapping Framework</span></div>
+    <nav class="main-nav" aria-label="Arena Lite views">
+      <a data-nav href="#dashboard">Dashboard</a>
+      <a data-nav href="#cpu-league">CPU League</a>
+      <a data-nav href="#gpu-league">GPU League</a>
+      <a data-nav href="#compatibility-league">Compatibility</a>
+      <a data-nav href="#catalog">Optimization Catalog</a>
+      <a data-nav href="#inspector">Evidence Inspector</a>
+      <a data-nav href="#calculator">Score Calculator</a>
+      <a data-nav href="#methodology">Methodology</a>
+      <a data-nav href="#submission-guide">Submission Guide</a>
+      <a data-nav href="#docs">Documentation</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="dashboard" class="view" aria-labelledby="dashboard-title">
+      <h1 id="dashboard-title">Arena Lite</h1>
+      <p class="suit-row" aria-hidden="true">
+        <span class="suit-clubs">♣</span><span class="suit-diamonds">♦</span><span class="suit-hearts">♥</span><span class="suit-spades">♠</span>
+      </p>
+      <img class="pixel-icon" src="assets/svg/suits.svg" alt="Four-Color Deck pixel suits" width="200" height="56">
+      <p><strong>The lowest valid state wins.</strong> Experimental results are ranked only from validated, minimized public evidence (OEP v0.1). Scores are always recomputed; participant-supplied scores are never trusted.</p>
+      <div class="cards">
+        <div class="card"><div class="big" id="stat-cpu-entries">-</div><p>CPU league entries (sample dataset)</p></div>
+        <div class="card"><div class="big" id="stat-gpu-entries">-</div><p>GPU league entries (BLOCKED without a real accelerator)</p></div>
+        <div class="card"><div class="big" id="stat-formula">-</div><p>Scoring formula version</p></div>
+        <div class="card">
+          <img class="pixel-icon" src="assets/svg/drill.svg" alt="Pixel-art industrial drill" width="96" height="72">
+          <p>Drill Bit Forge · Fuse Arena · Sparse DSM</p>
+        </div>
+      </div>
+      <h2>Current release</h2>
+      <p>3lowball v0.5.0-rc.1 is an experimental release candidate (PARTIAL): real CPython 3.12/3.15 runs are recorded; 3.13/3.14 are untested on the release host. See the Documentation view for specs and limitations.</p>
+      <p class="muted">Keyboard: use Tab to move through links, keys 1–9/0 switch views, Enter activates. The page respects reduced-motion preferences and works on mobile layouts.</p>
+    </section>
+
+    <section id="cpu-league" class="view" hidden aria-labelledby="cpu-title">
+      <h1 id="cpu-title">CPU League</h1>
+      <p>Ranked by recomputed Lowball Score within identical workload/profile/formula/backend/hardware/precision/Python-policy/evidence-class groups. Absolute speed on expensive hardware does not determine the general optimization ranking.</p>
+      <div id="cpu-league-body"><p>Loading sample rankings…</p></div>
+    </section>
+
+    <section id="gpu-league" class="view" hidden aria-labelledby="gpu-title">
+      <h1 id="gpu-title">GPU League</h1>
+      <p>GPU results appear here only from real accelerator runs (CUDA/ROCm/SYCL) published as public evidence. On hosts without a verified accelerator this league stays empty — mock execution is never presented as GPU.</p>
+      <div id="gpu-league-body"><p>Loading sample rankings…</p></div>
+    </section>
+
+    <section id="compatibility-league" class="view" hidden aria-labelledby="compat-title">
+      <h1 id="compat-title">Compatibility League</h1>
+      <p>Compatibility groups by required interpreter policy. Unavailable interpreters stay in the denominator and are never silently excluded to inflate scores.</p>
+      <div id="compatibility-league-body"><p>Loading sample rankings…</p></div>
+    </section>
+
+    <section id="catalog" class="view" hidden aria-labelledby="catalog-title">
+      <h1 id="catalog-title">Optimization Catalog</h1>
+      <p>Reference workloads (B01–B10) and Drill Bit families. Candidates are proposals until dynamically validated; static analysis never claims a performance gain.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Workload</th><th>What it measures</th></tr></thead>
+        <tbody>
+          <tr><td>B01</td><td>Dense matrix multiplication</td></tr>
+          <tr><td>B02</td><td>Sparse matrix operations (CSR)</td></tr>
+          <tr><td>B03</td><td>Least-squares regression</td></tr>
+          <tr><td>B04</td><td>Vector similarity (cosine)</td></tr>
+          <tr><td>B05</td><td>Batched statistical operations</td></tr>
+          <tr><td>B06</td><td>Experimental design matrix processing (XᵀX, Xᵀy)</td></tr>
+          <tr><td>B07</td><td>DSM dependency propagation</td></tr>
+          <tr><td>B08</td><td>Data transfer and synchronization overhead</td></tr>
+          <tr><td>B09</td><td>Memory allocation and release</td></tr>
+          <tr><td>B10</td><td>End-to-end experimental selection</td></tr>
+        </tbody>
+      </table></div>
+      <h2>Drill Bit rule families</h2>
+      <p>Precision · OP · Legacy · UTF · Import · Async · Collection · Iterator/Generator · String/Binary · Immutable/Allocation. Executable rules live in the main 3lowball repository (`rules/catalog.json`).</p>
+    </section>
+
+    <section id="inspector" class="view" hidden aria-labelledby="inspector-title">
+      <h1 id="inspector-title">Evidence Inspector (local)</h1>
+      <p>Select an OEP public JSON packet. It is parsed and validated **locally in your browser** — nothing is transmitted, no submitted code is executed, and fields are rendered as text only.</p>
+      <label for="evidence-file">OEP public packet (.json)</label>
+      <input type="file" id="evidence-file" accept="application/json,.json">
+      <div id="viewer-result" aria-live="polite"><p class="muted">No packet loaded yet. Try the bundled sample packet (<span class="code-block">assets/data/sample-packet.json</span> in the repository).</p></div>
+    </section>
+
+    <section id="calculator" class="view" hidden aria-labelledby="calculator-title">
+      <h1 id="calculator-title">Local Score Calculator</h1>
+      <p>Recomputes the Lowball Score (SPEC-004, formula 1.0) from your inputs. The same vectors drive the Python engine tests.</p>
+      <form id="calculator-form" class="calculator">
+        <label for="baseline_ms">Baseline median (ms)</label>
+        <input id="baseline_ms" name="baseline_ms" type="number" step="any" min="0" value="100" required>
+        <label for="candidate_ms">Candidate median (ms)</label>
+        <input id="candidate_ms" name="candidate_ms" type="number" step="any" min="0" value="50" required>
+        <label for="improvement_percent">Improvement (%)</label>
+        <input id="improvement_percent" name="improvement_percent" type="number" step="any" value="50">
+        <label for="noise_percent">Relative noise (%)</label>
+        <input id="noise_percent" name="noise_percent" type="number" step="any" min="0" value="0">
+        <label for="samples">Samples</label>
+        <input id="samples" name="samples" type="number" min="0" value="5">
+        <label for="memory_baseline_bytes">Baseline peak memory (bytes)</label>
+        <input id="memory_baseline_bytes" name="memory_baseline_bytes" type="number" min="0" value="1000000">
+        <label for="memory_candidate_bytes">Candidate peak memory (bytes)</label>
+        <input id="memory_candidate_bytes" name="memory_candidate_bytes" type="number" min="0" value="500000">
+        <fieldset>
+          <legend>Validated interpreters</legend>
+          <label><input type="checkbox" name="validated" value="3.12" checked> 3.12</label>
+          <label><input type="checkbox" name="validated" value="3.13" checked> 3.13</label>
+          <label><input type="checkbox" name="validated" value="3.14" checked> 3.14</label>
+          <label><input type="checkbox" name="validated" value="3.15" checked> 3.15</label>
+        </fieldset>
+        <label for="attempts">Experimental attempts</label>
+        <input id="attempts" name="attempts" type="number" min="1" value="10">
+        <label for="original_lines">Original changed lines</label>
+        <input id="original_lines" name="original_lines" type="number" min="0" value="100">
+        <label for="reduced_lines">Reduced (minimal) changed lines</label>
+        <input id="reduced_lines" name="reduced_lines" type="number" min="0" value="0">
+        <label for="functional_status">Functional validation</label>
+        <select id="functional_status" name="functional_status">
+          <option value="passed" selected>passed</option>
+          <option value="failed">failed (OUT)</option>
+          <option value="untested">untested</option>
+        </select>
+        <label for="rule_category">Rule category</label>
+        <select id="rule_category" name="rule_category">
+          <option value="op" selected>op</option>
+          <option value="compatibility">compatibility</option>
+          <option value="mixed">mixed</option>
+          <option value="none">none</option>
+        </select>
+        <br><button class="primary" type="submit">Recompute score</button>
+      </form>
+      <div id="calculator-result" aria-live="polite"></div>
+    </section>
+
+    <section id="methodology" class="view" hidden aria-labelledby="methodology-title">
+      <h1 id="methodology-title">Experimental Methodology</h1>
+      <p>Four streets: <span class="suit-clubs">♣ PRE-FLOP</span> discovery and planning (no target execution), <span class="suit-diamonds">♦ FLOP</span> baseline and calibration, <span class="suit-hearts">♥ TURN</span> bounded experimentation, <span class="suit-spades">♠ RIVER</span> independent confirmation, scoring and evidence generation.</p>
+      <ul>
+        <li>Static candidates never claim performance gain; gains require confirmed, noise-adjusted measurements.</li>
+        <li>Functional validation is a hard gate: failed ⇒ <strong>OUT</strong>; insufficient/noisy ⇒ <strong>INCONCLUSIVE</strong>; missing required metrics ⇒ <strong>UNSCORED</strong>; static-only ⇒ <strong>CANDIDATE</strong>.</li>
+        <li>Evidence classes: E1 self-reported; E2 integrity-verified (digest + optional Ed25519). E3/E4 are reserved and rejected without qualified attestation/reproduction.</li>
+        <li>Public evidence is minimized/pseudonymous — never anonymous by guarantee. Private evidence is never submitted.</li>
+      </ul>
+      <h2>Score (SPEC-004)</h2>
+      <p>Performance 40 · Memory 20 · Compatibility 15 · Experimental efficiency 15 · Minimal patch 10. Full points at a confirmed 50% reduction; conservative estimates subtract relative noise; components are clipped and never redistributed.</p>
+    </section>
+
+    <section id="submission-guide" class="view" hidden aria-labelledby="submission-title">
+      <h1 id="submission-title">Participant Submission Guide</h1>
+      <ol>
+        <li>Run experiments locally with 3lowball (explicit <code>--execute</code> only for trusted fixtures).</li>
+        <li>Export a **public** packet: <code>3lowball evidence export RUN_ID --public</code>. Inspect the exact payload first (<code>3lowball evidence inspect packet.json</code>).</li>
+        <li>Validate and verify locally: <code>3lowball evidence validate packet.json</code>, <code>3lowball evidence verify packet.json</code>, <code>3lowball evidence score packet.json</code>.</li>
+        <li>Submit **only the public JSON** through a pull request to the submissions area of the main repository.</li>
+      </ol>
+      <p><strong>Warning:</strong> public pull requests and commits persist in Git history forever. Submit only minimized evidence you approved. Never submit private packets, source code, patches, logs or secrets. Automation validates and recomputes scores; maintainers approve publication. Nothing is executed from submitted files.</p>
+    </section>
+
+    <section id="docs" class="view" hidden aria-labelledby="docs-title">
+      <h1 id="docs-title">Release and Framework Documentation</h1>
+      <ul>
+        <li>SPEC-001 — integrated technical specification (main repository, docs/development/spec/)</li>
+        <li>SPEC-002 — heterogeneous compute backends</li>
+        <li>SPEC-003 — Open Evidence Protocol (OEP v0.1)</li>
+        <li>SPEC-004 — Lowball Score Engine</li>
+        <li>Release v0.5.0-rc.1 — experimental release candidate (PARTIAL); see FINAL-RELEASE.md and LIMITATIONS.md in the main repository.</li>
+      </ul>
+      <p>Main repository: <a href="https://github.com/GraoMelo/Triple-Lowball-3Lowball-CLI-TUI">GraoMelo/Triple-Lowball-3Lowball-CLI-TUI</a> (private by default at release time).</p>
+      <p><img class="pixel-icon" src="assets/svg/chip.svg" alt="Pixel-art poker chip" width="64" height="64"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>3lowball Arena Lite · MIT License · No tracking, no backend, no transmitted evidence. Sample datasets are labelled SAMPLE/DEMO where applicable.</p>
+  </footer>
+</body>
+</html>

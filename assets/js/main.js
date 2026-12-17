@@ -8,8 +8,15 @@ const PAGE_ANCHOR_TO_PAGE = {
   research: "research", applications: "research", sustainability: "research", roadmap: "research",
   funding: "funding",
 };
-const PAGE_IDS = ["arena", "history", "about", "technology", "research", "funding"];
-const NAV_MAP = { arena: "arena", history: "history", catalog: "catalog", docs: "docs", about: "about", technology: "about", research: "about", funding: "about" };
+const PAGE_IDS = ["arena", "fuse", "history", "about", "technology", "research", "funding"];
+const NAV_MAP = { arena: "arena", fuse: "arena", history: "history", catalog: "catalog", docs: "docs", about: "about", technology: "about", research: "about", funding: "about" };
+function setModuleSwitch(page) {
+  document.querySelectorAll(".module-switch .module-tab").forEach((a) => {
+    const on = (page === "arena" && a.dataset.module === "drillbit") || (page === "fuse" && a.dataset.module === "fuse");
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+}
 
 function hideAll() {
   for (const p of PAGE_IDS) { const el = document.getElementById("page-" + p); if (el) el.hidden = true; }
@@ -45,7 +52,8 @@ function showPage(page, anchor) {
 }
 function route() {
   const raw = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
-  if (!raw || raw === "arena" || raw === "submit") { showPage("arena"); return; }
+  if (!raw || raw === "arena" || raw === "submit") { showPage("arena"); setModuleSwitch("arena"); return; }
+  if (raw === "fuse") { showPage("fuse"); setModuleSwitch("fuse"); return; }
   if (raw === "history") { showPage("history"); return; }
   if (raw === "diagnostic" || raw === "analysis") { showLegacyView("analysis"); return; } // legacy deep link: no infrastructure UI
   if (LEGACY_VIEWS.includes(raw)) { showLegacyView(raw); return; }

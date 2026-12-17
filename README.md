@@ -6,6 +6,23 @@ SVG assets. No backend, no database, no tracking, no paid infrastructure.
 
 **The lowest valid state wins.**
 
+## Product modules (H64–H79)
+
+- **Drill Bit (default, free)** — browser-first static modernization of Python projects:
+  real bundled parser (`@lezer/python@1.1.22`, MIT, vendored locally), 34-rule versioned registry,
+  exclusive file dispositions with reason codes, Python 3.11–3.15 compatibility matrix (3.16 excluded
+  by default), interactive modernization checklist + plan export, PEP 810 lazy-import intelligence,
+  static differential analysis and the Precision Engine indicator. Imported code is never executed.
+- **Fuse** (`#fuse`) — experimental engineering module: explainable interpreter opponents with full
+  evidence detail, free static **Fuse Preview** (compatibility matrix, sparse module DSM,
+  transformation applicability/conflicts, experiment requirements; no performance model without
+  runtime evidence), optional local OEP import, and presentation of contracted experimental services
+  (Fuse Professional from US$ 250; Fuse ALL IN from US$ 750; no checkout). Drill Bit and Fuse Preview
+  remain free.
+- Details: `docs/website/PRODUCT-UX-RECOVERY.md`, `docs/website/H64-BASELINE-AUDIT.md`,
+  `docs/website/H78-VERIFICATION.md`, `docs/website/FEATURE-STATUS.md`.
+  Vendored parser provenance: `assets/vendor/lezer/README.md`.
+
 ## Views
 
 Dashboard · CPU League · GPU League · Compatibility League · Optimization

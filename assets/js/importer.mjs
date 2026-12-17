@@ -4,24 +4,40 @@
 export const IMPORT_LIMITS = Object.freeze({
   files: 240, fileBytes: 262_144, totalBytes: 6 * 1024 * 1024,
   archiveBytes: 24 * 1024 * 1024, decompressedBytes: 32 * 1024 * 1024,
-  archiveEntries: 1500, githubFiles: 80, githubFileBytes: 262_144, githubTotalBytes: 3 * 1024 * 1024,
+  archiveEntries: 1500, githubFiles: 240, githubFileBytes: 262_144, githubTotalBytes: 6 * 1024 * 1024,
+});
+
+// H66 — explicit ignore reasons (every ignored file belongs to exactly one reason).
+export const IGNORE_REASONS = Object.freeze({
+  security_exclusion: "Security exclusion (credentials / private keys / env files)",
+  virtual_environment: "Virtual environment",
+  cache: "Cache directory",
+  generated_artifact: "Generated artifact",
+  unsupported_format: "Unsupported format",
+  size_limit: "Size limit",
+  user_exclusion: "User exclusion",
+  irrelevant_asset: "Irrelevant project asset",
 });
 
 export class ImportError extends Error {
   constructor(code, message) { super(message); this.code = code; }
 }
 
-const EXCLUDED_DIRS = new Set([".git", ".hg", ".svn", ".venv", "venv", "env", ".env", "virtualenv", "node_modules", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".tox", ".nox", ".idea", ".vscode", ".cache", "dist", "build", ".eggs"]);
-const EXCLUDED_FILE = [
-  /^\.env(\.|$)/i, /\.pem$/i, /\.key$/i, /(^|\/)id_(rsa|dsa|ecdsa|ed25519)(\.pub)?$/i, /^\.npmrc$/i, /^\.pypirc$/i,
-  /credential/i, /secret/i, /\.(p12|pfx|jks|keystore)$/i, /^\.netrc$/i, /\.(log)$/i,
-  /\.(pyc|pyo|o|obj|a|lib|class|jar|whl|egg)$/i,
+const VENV_DIRS = new Set([".venv", "venv", "env", "virtualenv", ".virtualenv"]);
+const CACHE_DIRS = new Set(["__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".tox", ".nox", ".cache", ".hypothesis"]);
+const GENERATED_DIRS = new Set(["dist", "build", ".eggs", "htmlcov", ".coverage"]);
+const IRRELEVANT_DIRS = new Set([".git", ".hg", ".svn", ".idea", ".vscode", "node_modules", ".github"]);
+const SECURITY_FILES = [
+  /^\.env(\.|$)/i, /\.pem$/i, /\.key$/i, /^id_(rsa|dsa|ecdsa|ed25519)(\.pub)?$/i, /^\.npmrc$/i, /^\.pypirc$/i,
+  /credential/i, /secret/i, /\.(p12|pfx|jks|keystore)$/i, /^\.netrc$/i,
 ];
+const GENERATED_FILE_RE = /\.(pyc|pyo|o|obj|a|lib|class|jar|whl|egg|log)$/i;
 const PY_EXT = new Set([".py", ".pyw"]);
 const STUB_EXT = new Set([".pyi"]);
 const CYTHON_EXT = new Set([".pyx", ".pxd"]);
 const COMPILED_EXT = new Set([".so", ".pyd", ".dll", ".dylib", ".dSYM"]);
-const CONFIG_EXT = new Set([".json", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".txt", ".lock", ".md", ".rst"]);
+const CONFIG_EXT = new Set([".json", ".yaml", ".yml", ".toml", ".ini", ".cfg"]);
+const IRRELEVANT_EXT = new Set([".md", ".rst", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".webp", ".pdf", ".mp4", ".mov", ".woff", ".woff2", ".ttf"]);
 const KNOWN_NAMES = new Map([
   ["pyproject.toml", "packaging"], ["setup.py", "packaging"], ["setup.cfg", "packaging"],
   ["pipfile", "packaging"], ["uv.lock", "packaging"], ["poetry.lock", "packaging"],
@@ -51,28 +67,30 @@ export function classifyPath(rawPath) {
   const parts = lower.split("/").filter(Boolean);
   const ext = base.includes(".") ? "." + base.split(".").pop() : "";
   const dirs = parts.slice(0, -1);
+  const ignored = (category, ignoreReason, reason) => ({ path, category, excluded: true, ignored: true, supported: false, analyze: null, metadataOnly: false, ignoreReason, reason });
 
-  if (dirs.some((d) => EXCLUDED_DIRS.has(d)) || dirs.some((d) => d.endsWith(".egg-info"))) {
-    return { path, category: "excluded", excluded: true, supported: false, analyze: null, metadataOnly: false, reason: "environment/build/cache directory excluded by default" };
-  }
-  if (EXCLUDED_FILE.some((re) => re.test(path) || re.test(base))) {
-    return { path, category: "excluded", excluded: true, supported: false, analyze: null, metadataOnly: false, reason: "credential/private/generated artifact excluded by default" };
-  }
+  if (dirs.some((d) => VENV_DIRS.has(d))) return ignored("excluded", "virtual_environment", "virtual environment directory excluded by default");
+  if (dirs.some((d) => CACHE_DIRS.has(d))) return ignored("excluded", "cache", "cache directory excluded by default");
+  if (dirs.some((d) => GENERATED_DIRS.has(d) || d.endsWith(".egg-info"))) return ignored("excluded", "generated_artifact", "build/generated directory excluded by default");
+  if (dirs.some((d) => IRRELEVANT_DIRS.has(d))) return ignored("excluded", "irrelevant_asset", "VCS/IDE/dependency-install directory excluded by default");
+  if (SECURITY_FILES.some((re) => re.test(path) || re.test(base))) return ignored("excluded", "security_exclusion", "credential/private/env file excluded by default (never read)");
+  if (GENERATED_FILE_RE.test(base)) return ignored("excluded", "generated_artifact", "generated artifact excluded by default");
   if (KNOWN_NAMES.has(base)) {
     const category = KNOWN_NAMES.get(base);
-    return { path, category, ext, supported: true, analyze: base === "setup.py" ? "python" : "manifest", metadataOnly: false, reason: category };
+    return { path, category, ext, supported: true, ignored: false, analyze: base === "setup.py" ? "python" : "manifest", metadataOnly: false, reason: category };
   }
-  if (PY_EXT.has(ext)) return { path, category: "python", ext, supported: true, analyze: "python", metadataOnly: false, reason: "Python source" };
-  if (STUB_EXT.has(ext)) return { path, category: "stub", ext, supported: true, analyze: "python", metadataOnly: false, reason: "Python type stub" };
-  if (ext === ".ipynb") return { path, category: "notebook", ext, supported: true, analyze: "notebook", metadataOnly: false, reason: "Jupyter notebook" };
-  if (CYTHON_EXT.has(ext)) return { path, category: "cython", ext, supported: true, analyze: "python", metadataOnly: false, reason: "Cython source (approx. lexical pre-screen)" };
-  if (COMPILED_EXT.has(ext)) return { path, category: "compiled", ext, supported: true, analyze: null, metadataOnly: true, reason: "compiled extension (metadata only, never loaded)" };
+  if (PY_EXT.has(ext)) return { path, category: "python", ext, supported: true, ignored: false, analyze: "python", metadataOnly: false, reason: "Python source" };
+  if (STUB_EXT.has(ext)) return { path, category: "stub", ext, supported: true, ignored: false, analyze: "python", metadataOnly: false, reason: "Python type stub" };
+  if (ext === ".ipynb") return { path, category: "notebook", ext, supported: true, ignored: false, analyze: "notebook", metadataOnly: false, reason: "Jupyter notebook" };
+  if (CYTHON_EXT.has(ext)) return { path, category: "cython", ext, supported: true, ignored: false, analyze: "python", metadataOnly: false, reason: "Cython source (approximate lexical pre-screen)" };
+  if (COMPILED_EXT.has(ext)) return { path, category: "compiled", ext, supported: true, ignored: false, analyze: null, metadataOnly: true, reason: "compiled extension (metadata only, never loaded)" };
   if (base === "requirements.txt" || /^requirements[\w.-]*\.txt$/.test(base) || /^(pipfile|constraints)[\w.-]*\.txt$/.test(base)) {
-    return { path, category: "packaging", ext, supported: true, analyze: "manifest", metadataOnly: false, reason: "dependency manifest" };
+    return { path, category: "packaging", ext, supported: true, ignored: false, analyze: "manifest", metadataOnly: false, reason: "dependency manifest" };
   }
-  if (base.startsWith("requirements") && ext === ".txt") return { path, category: "packaging", ext, supported: true, analyze: "manifest", metadataOnly: false, reason: "dependency manifest" };
-  if (CONFIG_EXT.has(ext)) return { path, category: "config", ext, supported: true, analyze: "manifest", metadataOnly: false, reason: "project configuration" };
-  return { path, category: "unsupported", excluded: false, supported: false, analyze: null, metadataOnly: false, reason: "unsupported file type" };
+  if (base.startsWith("requirements") && ext === ".txt") return { path, category: "packaging", ext, supported: true, ignored: false, analyze: "manifest", metadataOnly: false, reason: "dependency manifest" };
+  if (CONFIG_EXT.has(ext)) return { path, category: "config", ext, supported: true, ignored: false, analyze: "manifest", metadataOnly: false, reason: "project configuration" };
+  if (IRRELEVANT_EXT.has(ext) || ext === ".txt") return ignored("unsupported", "irrelevant_asset", "documentation/media/text asset excluded as irrelevant");
+  return ignored("unsupported", "unsupported_format", "unsupported file format");
 }
 
 // ---------- dependency / manifest metadata (best-effort, non-executing) ----------
@@ -295,19 +313,19 @@ export async function importGithub(input, { signal, onEvent = () => {}, fetchImp
   const supported = [];
   for (const b of blobs) {
     const c = classifyPath(b.path);
-    if (c.excluded) { excluded++; if (excludedList.length < 20) excludedList.push({ path: c.path, reason: c.reason }); continue; }
-    if (!c.supported) { skipped++; if (skippedList.length < 20) skippedList.push({ path: c.path, reason: c.reason }); continue; }
+    if (c.excluded) { excluded++; excludedList.push({ path: c.path, size: b.size, reason: c.reason, reasonCode: c.ignoreReason || "irrelevant_asset" }); continue; }
+    if (!c.supported) { skipped++; skippedList.push({ path: c.path, size: b.size, reason: c.reason, reasonCode: c.ignoreReason || "unsupported_format" }); continue; }
     if (c.category === "compiled") { metadata.push({ ...b, ...c }); continue; }
-    if (b.size > limits.githubFileBytes) { skipped++; if (skippedList.length < 20) skippedList.push({ path: c.path, reason: `exceeds per-file limit (${limits.githubFileBytes} B)` }); continue; }
+    if (b.size > limits.githubFileBytes) { skipped++; skippedList.push({ path: c.path, size: b.size, reason: `exceeds per-file limit (${limits.githubFileBytes} B)`, reasonCode: "size_limit" }); truncated = true; continue; }
     supported.push({ ...b, ...c });
   }
   supported.sort((a, b) => a.path.localeCompare(b.path));
-  if (supported.length > limits.githubFiles) { truncated = true; supported.length = limits.githubFiles; }
   let total = 0;
   const files = [];
   for (const entry of supported) {
     if (signal?.aborted) throw new ImportError("CANCELLED", "Cancelled.");
-    if (total + entry.size > limits.githubTotalBytes) { truncated = true; break; }
+    if (files.length >= limits.githubFiles) { truncated = true; skipped++; skippedList.push({ path: entry.path, size: entry.size, reason: `exceeds GitHub file count limit (${limits.githubFiles})`, reasonCode: "size_limit" }); continue; }
+    if (total + entry.size > limits.githubTotalBytes) { truncated = true; skipped++; skippedList.push({ path: entry.path, size: entry.size, reason: `exceeds GitHub total size limit (${limits.githubTotalBytes} B)`, reasonCode: "size_limit" }); continue; }
     onEvent({ type: "github", phase: "file", path: entry.path });
     const rawUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${entry.path.split("/").map(encodeURIComponent).join("/")}`;
     let text;
@@ -323,7 +341,7 @@ export async function importGithub(input, { signal, onEvent = () => {}, fetchImp
       if (!r2.ok) throw new ImportError("NETWORK", "GitHub file download failed.");
       text = await r2.text();
     }
-    if (new TextEncoder().encode(text).byteLength > limits.githubFileBytes) { truncated = true; continue; }
+    if (new TextEncoder().encode(text).byteLength > limits.githubFileBytes) { truncated = true; skipped++; skippedList.push({ path: entry.path, size: entry.size, reason: `exceeds per-file limit (${limits.githubFileBytes} B)`, reasonCode: "size_limit" }); continue; }
     total += new TextEncoder().encode(text).byteLength;
     files.push({ path: entry.path, text, descriptor: entry });
   }

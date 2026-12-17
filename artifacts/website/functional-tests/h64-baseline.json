@@ -1,0 +1,61 @@
+{
+  "captured_at": "2026-12-17T16:33:24.272Z",
+  "url": "https://graomelo.github.io/3lowball-arena/",
+  "errors": [],
+  "info": {
+    "title": "3lowball Arena — Submit. Analyze. Visualize. Export.",
+    "hasForgeSection": true,
+    "hasForgeDrillSvg": true,
+    "hasPrecisionEngine": false,
+    "hasFusePage": false,
+    "hasModuleSwitch": false,
+    "modulesInHome": [],
+    "hasLezerParser": false,
+    "views": [
+      "page-arena",
+      "page-history",
+      "page-about",
+      "page-technology",
+      "page-research",
+      "page-funding"
+    ],
+    "nav": [
+      "Arena",
+      "History",
+      "Catalog",
+      "About",
+      "Documentation"
+    ],
+    "oldStaticRulesScript": [
+      "",
+      "main.js",
+      "viewer.js",
+      "motion.js",
+      "demo.js",
+      "i18n.js",
+      "analysis.js",
+      "product.js"
+    ]
+  },
+  "after": {
+    "state": "COMPLETE",
+    "resultsHidden": false,
+    "forgeStateLabel": "Precision Pass",
+    "fuseVerdict": "CPYTHON 3.15 · CLUBS\n\nCHECK\n\nCHECK\nOUT\nRAISE\nHEADS UP\nFOLD\nDROP IT\nALL IN\n\nClassification: Static compatibility candidate\n\nPre-flop discovery: no blocking stati",
+    "reportTextHasLexical": false,
+    "bodySample": "1\nfiles discovered\n1\nfiles analyzed\n0\nmetadata-only\n0\nskipped (unsupported/limits)\n0\nexcluded by default\n5\nlines scanned\n0\nrules triggered\n0\ncandidate transforms\n0\nblocked transforms\n\nProject: local files · State: COMPLE",
+    "forgeTiers": [
+      "Manual\n            Portable\n            Industrial\n            Infernal\n          \n          \n            \n              \n              \n              \n              \n              \n              \n            \n          \n          Precision Pass\n          \n          Tool tier is chosen automatically from transformation effort: Manual ≤3 · Portable 4–9 · Industrial 10–20 · Infernal >20 effort points.",
+      "Manual",
+      "Portable",
+      "Industrial",
+      "Infernal"
+    ]
+  },
+  "mobile": {
+    "sw": 390,
+    "cw": 390
+  },
+  "screenshots": "C:/Users/baraka/Python7/3lowball-arena/artifacts/website/screenshots/h64-baseline",
+  "notes": "Baseline captured from production before H64–H79 implementation was published."
+}

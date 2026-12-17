@@ -1,0 +1,6478 @@
+{
+  "format": "3lowball-arena-report/2",
+  "generator": "3lowball Arena — Drill Bit (browser local static pre-screen)",
+  "disclaimer": "Static analysis only. Not OEP evidence; no competitive Lowball Score; no confirmed performance gains. Runtime validation pending Fuse.",
+  "report": {
+    "format": "3lowball-arena-report/2",
+    "id": "d1eefadf-1a3f-4d09-b9b7-a67942d0ced9",
+    "timestamp": "2026-12-17T16:41:54.544Z",
+    "alias": "project.zip",
+    "source": "zip",
+    "state": "COMPLETE",
+    "revision": null,
+    "provenance": {
+      "source": "zip",
+      "revision": null,
+      "parser": "@lezer/python@1.1.22",
+      "preprocessors": "PEP 810 lazy import / PEP 750 t-strings (same-length, validated against CPython 3.15.0 locally)",
+      "registry_version": "2026-12-17.drillbit.1",
+      "versions_source": "https://devguide.python.org/versions/",
+      "versions_fetched_at": "2026-12-17"
+    },
+    "summary": {
+      "discovered": 48,
+      "analyzed": 41,
+      "ignored": 6,
+      "metadataOnly": 1,
+      "failed": 0,
+      "pending": 0,
+      "lines": 95,
+      "totalProjectBytes": 1937,
+      "analyzedSourceBytes": 1794,
+      "durationMs": 168,
+      "rulesTriggered": 4,
+      "candidateCount": 3,
+      "reviewCount": 1,
+      "blockerCount": 2,
+      "requiresReviewCount": 1,
+      "opportunitiesCount": 4,
+      "limitsHit": false,
+      "ignoredByReason": {
+        "security_exclusion": {
+          "label": "Security exclusion (credentials / private keys / env files)",
+          "count": 1,
+          "bytes": 35
+        },
+        "irrelevant_asset": {
+          "label": "Irrelevant project asset",
+          "count": 2,
+          "bytes": 60
+        },
+        "virtual_environment": {
+          "label": "Virtual environment",
+          "count": 1,
+          "bytes": 19
+        },
+        "cache": {
+          "label": "Cache directory",
+          "count": 1,
+          "bytes": 10
+        },
+        "unsupported_format": {
+          "label": "Unsupported format",
+          "count": 1,
+          "bytes": 10
+        }
+      }
+    },
+    "dispositions": {
+      "total": 48,
+      "analyzed": 41,
+      "ignored": 6,
+      "metadataOnly": 1,
+      "failed": 0,
+      "pending": 0,
+      "ignoredByReason": {
+        "security_exclusion": {
+          "label": "Security exclusion (credentials / private keys / env files)",
+          "count": 1,
+          "bytes": 35
+        },
+        "irrelevant_asset": {
+          "label": "Irrelevant project asset",
+          "count": 2,
+          "bytes": 60
+        },
+        "virtual_environment": {
+          "label": "Virtual environment",
+          "count": 1,
+          "bytes": 19
+        },
+        "cache": {
+          "label": "Cache directory",
+          "count": 1,
+          "bytes": 10
+        },
+        "unsupported_format": {
+          "label": "Unsupported format",
+          "count": 1,
+          "bytes": 10
+        }
+      },
+      "failedFiles": []
+    },
+    "inventory": [
+      {
+        "path": "proj-1.0/pyproject.toml",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 157,
+        "category": "packaging",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/requirements.txt",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 36,
+        "category": "packaging",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/setup.cfg",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 79,
+        "category": "packaging",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/Dockerfile",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 36,
+        "category": "config",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/__init__.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 20,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/mod.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 95,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/helper.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/legacy.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 48,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/stub.pyi",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 37,
+        "category": "stub",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/notebook.ipynb",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 366,
+        "category": "notebook",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/.env",
+        "disposition": "ignored",
+        "reasonCode": "security_exclusion",
+        "reason": "credential/private/env file excluded by default (never read)",
+        "size": 35,
+        "category": "ignored"
+      },
+      {
+        "path": "proj-1.0/.git/config",
+        "disposition": "ignored",
+        "reasonCode": "irrelevant_asset",
+        "reason": "VCS/IDE/dependency-install directory excluded by default",
+        "size": 38,
+        "category": "ignored"
+      },
+      {
+        "path": "proj-1.0/.venv/lib/python3.15/site-packages/dep.py",
+        "disposition": "ignored",
+        "reasonCode": "virtual_environment",
+        "reason": "virtual environment directory excluded by default",
+        "size": 19,
+        "category": "ignored"
+      },
+      {
+        "path": "proj-1.0/node_modules/x/index.py",
+        "disposition": "ignored",
+        "reasonCode": "irrelevant_asset",
+        "reason": "VCS/IDE/dependency-install directory excluded by default",
+        "size": 22,
+        "category": "ignored"
+      },
+      {
+        "path": "proj-1.0/__pycache__/junk.pyc",
+        "disposition": "ignored",
+        "reasonCode": "cache",
+        "reason": "cache directory excluded by default",
+        "size": 10,
+        "category": "ignored"
+      },
+      {
+        "path": "proj-1.0/data.csv",
+        "disposition": "ignored",
+        "reasonCode": "unsupported_format",
+        "reason": "unsupported file format",
+        "size": 10,
+        "category": "ignored"
+      },
+      {
+        "path": "proj-1.0/lib/ext.so",
+        "disposition": "metadata_only",
+        "reasonCode": null,
+        "reason": "compiled extension (metadata only, never loaded)",
+        "size": 9,
+        "category": "compiled"
+      },
+      {
+        "path": "proj-1.0/pkg/requirements-dev.txt",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 10,
+        "category": "packaging",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_00.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 28,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_01.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 28,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_02.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 28,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_03.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 28,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_04.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 28,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_05.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 28,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_06.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 28,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_07.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 28,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_08.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 28,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_09.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 28,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_10.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_11.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_12.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_13.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_14.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_15.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_16.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_17.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_18.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_19.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_20.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_21.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_22.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_23.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_24.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_25.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_26.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_27.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_28.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_29.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 30,
+        "category": "python",
+        "failureReason": null
+      }
+    ],
+    "files": [
+      {
+        "path": "proj-1.0/lib/ext.so",
+        "category": "compiled",
+        "ok": true,
+        "metadataOnly": true,
+        "status": "metadata",
+        "bytes": 9,
+        "lines": null,
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "analyzeKind": "compiled",
+        "differential": null,
+        "lazyAnalysis": null
+      },
+      {
+        "path": "proj-1.0/pyproject.toml",
+        "category": "packaging",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "manifest",
+        "failureReason": null,
+        "bytes": 157,
+        "sourceBytes": 157,
+        "lines": 7,
+        "metrics": {
+          "bytes": 157,
+          "lines": 7,
+          "blank": 1,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 37
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": []
+        },
+        "differential": null,
+        "dependencies": [
+          {
+            "name": "attrs",
+            "spec": "attrs>=23",
+            "source": "pyproject.toml dependencies"
+          },
+          {
+            "name": "click",
+            "spec": "click",
+            "source": "pyproject.toml dependencies"
+          }
+        ],
+        "requiresPython": ">=3.13",
+        "extra": {
+          "project": "demo-project"
+        }
+      },
+      {
+        "path": "proj-1.0/requirements.txt",
+        "category": "packaging",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "manifest",
+        "failureReason": null,
+        "bytes": 36,
+        "sourceBytes": 36,
+        "lines": 2,
+        "metrics": {
+          "bytes": 36,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 22
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": []
+        },
+        "differential": null,
+        "dependencies": [
+          {
+            "name": "requests",
+            "spec": "requests>=2.31",
+            "source": "requirements"
+          },
+          {
+            "name": "numpy",
+            "spec": "numpy==2.0",
+            "source": "requirements"
+          }
+        ],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/setup.cfg",
+        "category": "packaging",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "manifest",
+        "failureReason": null,
+        "bytes": 79,
+        "sourceBytes": 79,
+        "lines": 6,
+        "metrics": {
+          "bytes": 79,
+          "lines": 6,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 18
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": []
+        },
+        "differential": null,
+        "dependencies": [
+          {
+            "name": "tomli",
+            "spec": "tomli",
+            "source": "setup.cfg install_requires"
+          },
+          {
+            "name": "pyyaml",
+            "spec": "pyyaml",
+            "source": "setup.cfg install_requires"
+          }
+        ],
+        "requiresPython": null,
+        "extra": {
+          "project": "demo"
+        }
+      },
+      {
+        "path": "proj-1.0/Dockerfile",
+        "category": "config",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "manifest",
+        "failureReason": null,
+        "bytes": 36,
+        "sourceBytes": 36,
+        "lines": 2,
+        "metrics": {
+          "bytes": 36,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 21
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": []
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/__init__.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 20,
+        "sourceBytes": 20,
+        "lines": 1,
+        "metrics": {
+          "bytes": 20,
+          "lines": 1,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 18
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/mod.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 95,
+        "sourceBytes": 95,
+        "lines": 5,
+        "metrics": {
+          "bytes": 95,
+          "lines": 5,
+          "blank": 1,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 34
+        },
+        "findings": [
+          {
+            "id": "UTF001",
+            "rule": "UTF001",
+            "title": "Add explicit encoding to text open()",
+            "family": "UTF-8",
+            "spec": "Python docs: open() default encoding is locale-dependent (UTF-8 mode default from 3.15)",
+            "spec_url": "https://docs.python.org/3/library/functions.html#open",
+            "kind": "candidate",
+            "risk": "LOW",
+            "group": "compatibility",
+            "impact_area": "Compatibility",
+            "detection": "ast",
+            "min_required_python": null,
+            "transform_min_python": null,
+            "validation": [
+              "tests"
+            ],
+            "limitations": "Only calls named open() are detected; openers wrapped in helpers or opened with **kwargs are skipped. Binary modes are excluded.",
+            "line": 5,
+            "column": 12,
+            "from": 70,
+            "to": 86,
+            "symbol": "open",
+            "current": "open('data.txt')",
+            "suggested": "Pass encoding='utf-8' explicitly for text-mode open().",
+            "detail": "Text-mode open() without explicit encoding depends on the locale (3.15 switches to UTF-8 mode by default; explicit is still safer).",
+            "symbol_info": {
+              "call": "open('data.txt')"
+            },
+            "edits": [
+              {
+                "start": 85,
+                "end": 85,
+                "replacement": ", encoding='utf-8'"
+              }
+            ],
+            "transformation": "insert encoding='utf-8'",
+            "path": "proj-1.0/pkg/mod.py",
+            "key": "proj-1.0/pkg/mod.py#UTF001#5#12#0",
+            "change_before": "    return open('data.txt').read()\r",
+            "change_after": "    return open('data.txt', encoding='utf-8').read()\r",
+            "change_line": 5
+          },
+          {
+            "id": "ALLOC001",
+            "rule": "ALLOC001",
+            "title": "Mutable default argument",
+            "family": "Immutable/Allocation",
+            "spec": "Python FAQ: mutable default arguments are shared across calls",
+            "spec_url": "https://docs.python.org/3/faq/programming.html#why-are-default-values-shared-between-objects",
+            "kind": "review",
+            "risk": "MEDIUM",
+            "group": "reliability",
+            "impact_area": "Reliability",
+            "detection": "ast",
+            "min_required_python": null,
+            "transform_min_python": null,
+            "validation": [
+              "tests",
+              "semantic_review"
+            ],
+            "limitations": "Only literal [], {}, set(), list(), dict() defaults in function parameters are detected.",
+            "line": 4,
+            "column": 16,
+            "from": 52,
+            "to": 53,
+            "symbol": "items",
+            "current": "=",
+            "suggested": "Use a default of None and create the mutable object inside the function.",
+            "detail": "Default value [] is created once and shared across calls.",
+            "symbol_info": null,
+            "edits": [],
+            "path": "proj-1.0/pkg/mod.py",
+            "key": "proj-1.0/pkg/mod.py#ALLOC001#4#16#1"
+          }
+        ],
+        "imports": [
+          {
+            "module": "os",
+            "level": 0,
+            "line": 1
+          },
+          {
+            "module": "pkg",
+            "level": 0,
+            "line": 2
+          }
+        ],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [
+            {
+              "module": "os",
+              "line": 1,
+              "column": 1,
+              "from": 0,
+              "to": 9,
+              "statement": "import os",
+              "kind": "eager",
+              "usage": "side_effect_or_unused",
+              "status": "review",
+              "note": "Imported name is never referenced outside the import: it may exist for side effects/registration or be unused. Not auto-transformed."
+            },
+            {
+              "module": "pkg",
+              "line": 2,
+              "column": 1,
+              "from": 11,
+              "to": 33,
+              "statement": "from pkg import helper",
+              "kind": "eager",
+              "usage": "side_effect_or_unused",
+              "status": "review",
+              "note": "Imported name is never referenced outside the import: it may exist for side effects/registration or be unused. Not auto-transformed."
+            }
+          ],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": {
+          "status": "candidate_generated",
+          "file": "proj-1.0/pkg/mod.py",
+          "label": "STATIC DIFFERENTIAL ANALYSIS — compares original and candidate text without executing code; NOT functional regression testing",
+          "originalHash": "ebdd967897a15469be826c3108ea14bdca0743a1898376664672c80f4b9a2448",
+          "candidateHash": "7247df9d8d3b6b59687456592dc26c3ef21dc5f696e5a1c12469536403df9231",
+          "syntax": {
+            "original": {
+              "ok": true,
+              "required": "3.0",
+              "features": []
+            },
+            "candidate": {
+              "ok": true,
+              "required": "3.0",
+              "features": []
+            }
+          },
+          "summary": {
+            "original": {
+              "nodeCount": 37,
+              "functions": [
+                "build"
+              ],
+              "classes": [],
+              "typeAliases": [],
+              "imports": 2
+            },
+            "candidate": {
+              "nodeCount": 41,
+              "functions": [
+                "build"
+              ],
+              "classes": [],
+              "typeAliases": [],
+              "imports": 2
+            }
+          },
+          "compatibilityBefore": {
+            "3.11": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.12": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.13": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.14": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.15": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            }
+          },
+          "compatibilityAfter": {
+            "3.11": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.12": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.13": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.14": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.15": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            }
+          },
+          "compatibilityChanges": [],
+          "findingsBefore": {
+            "UTF001": 1,
+            "ALLOC001": 1
+          },
+          "findingsAfter": {
+            "ALLOC001": 1
+          },
+          "changes": [
+            {
+              "area": "public_signatures",
+              "detail": "no public function/class/type signature changes detected"
+            },
+            {
+              "area": "ast_structure",
+              "detail": "nodes 37 → 41; functions 1 → 1; classes 0 → 0; type aliases 0 → 0"
+            },
+            {
+              "area": "rules",
+              "detail": "before: {\"UTF001\":1,\"ALLOC001\":1}; after: {\"ALLOC001\":1}"
+            }
+          ],
+          "conflicts": [],
+          "provenance": {
+            "file": "proj-1.0/pkg/mod.py",
+            "appliedRules": [
+              "UTF001"
+            ],
+            "editCount": 1
+          }
+        },
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/helper.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 13
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/legacy.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 48,
+        "sourceBytes": 48,
+        "lines": 3,
+        "metrics": {
+          "bytes": 48,
+          "lines": 3,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 19
+        },
+        "findings": [
+          {
+            "id": "BROWSER-COMPAT-XRANGE",
+            "rule": "BROWSER-COMPAT-XRANGE",
+            "title": "Legacy xrange() name (Python 2 builtin)",
+            "family": "Legacy",
+            "spec": "Python 3 porting: range is lazy",
+            "spec_url": "https://docs.python.org/3/whatsnew/3.0.html#views-and-iterators-instead-of-lists",
+            "kind": "candidate",
+            "risk": "LOW",
+            "group": "compatibility",
+            "impact_area": "Compatibility",
+            "detection": "ast",
+            "min_required_python": null,
+            "transform_min_python": null,
+            "validation": [
+              "tests",
+              "semantic_review"
+            ],
+            "limitations": "Assumes xrange is the Python 2 builtin, not a project-defined symbol.",
+            "line": 2,
+            "column": 10,
+            "from": 26,
+            "to": 32,
+            "symbol": "xrange",
+            "current": "xrange",
+            "suggested": "Replace xrange with range (both lazy in Python 3).",
+            "detail": "Python 2 builtin; Python 3 range() is lazy.",
+            "symbol_info": null,
+            "edits": [
+              {
+                "start": 26,
+                "end": 32,
+                "replacement": "range"
+              }
+            ],
+            "transformation": "xrange -> range",
+            "path": "proj-1.0/pkg/legacy.py",
+            "key": "proj-1.0/pkg/legacy.py#BROWSER-COMPAT-XRANGE#2#10#0",
+            "change_before": "for i in xrange(2):\r",
+            "change_after": "for i in range(2):\r",
+            "change_line": 2
+          },
+          {
+            "id": "BROWSER-PY2-PRINT",
+            "rule": "BROWSER-PY2-PRINT",
+            "title": "Python 2 print statement (syntax error in Python 3)",
+            "family": "Legacy",
+            "spec": "Python 3 porting: print function",
+            "spec_url": "https://docs.python.org/3/whatsnew/3.0.html#print-is-a-function",
+            "kind": "blocker",
+            "risk": "HIGH",
+            "group": "compatibility",
+            "impact_area": "Compatibility",
+            "detection": "lexical",
+            "min_required_python": null,
+            "transform_min_python": null,
+            "validation": [
+              "semantic_review"
+            ],
+            "limitations": "Lexical heuristic (string/comment-aware); no AST available for Python 2 statement syntax.",
+            "line": 1,
+            "column": 1,
+            "from": 0,
+            "to": 7,
+            "symbol": null,
+            "current": "print old_style",
+            "suggested": "Rewrite as a print() function call.",
+            "detail": "",
+            "symbol_info": null,
+            "edits": [],
+            "path": "proj-1.0/pkg/legacy.py",
+            "key": "proj-1.0/pkg/legacy.py#BROWSER-PY2-PRINT#1#1#1"
+          }
+        ],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": {
+          "status": "candidate_generated",
+          "file": "proj-1.0/pkg/legacy.py",
+          "label": "STATIC DIFFERENTIAL ANALYSIS — compares original and candidate text without executing code; NOT functional regression testing",
+          "originalHash": "ca490f9c2c3b6644c346cbeebe922b19a695f69909b7a49942459f9fd886451f",
+          "candidateHash": "efd8d4ce2a7ca2062e4ec52df675198bd11b87df3f814fa3b2b1ab6546415f59",
+          "syntax": {
+            "original": {
+              "ok": true,
+              "required": "3.0",
+              "features": []
+            },
+            "candidate": {
+              "ok": true,
+              "required": "3.0",
+              "features": []
+            }
+          },
+          "summary": {
+            "original": {
+              "nodeCount": 18,
+              "functions": [],
+              "classes": [],
+              "typeAliases": [],
+              "imports": 0
+            },
+            "candidate": {
+              "nodeCount": 18,
+              "functions": [],
+              "classes": [],
+              "typeAliases": [],
+              "imports": 0
+            }
+          },
+          "compatibilityBefore": {
+            "3.11": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.12": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.13": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.14": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.15": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            }
+          },
+          "compatibilityAfter": {
+            "3.11": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.12": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.13": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.14": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.15": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            }
+          },
+          "compatibilityChanges": [],
+          "findingsBefore": {
+            "BROWSER-COMPAT-XRANGE": 1,
+            "BROWSER-PY2-PRINT": 1
+          },
+          "findingsAfter": {
+            "BROWSER-PY2-PRINT": 1
+          },
+          "changes": [
+            {
+              "area": "public_signatures",
+              "detail": "no public function/class/type signature changes detected"
+            },
+            {
+              "area": "ast_structure",
+              "detail": "nodes 18 → 18; functions 0 → 0; classes 0 → 0; type aliases 0 → 0"
+            },
+            {
+              "area": "rules",
+              "detail": "before: {\"BROWSER-COMPAT-XRANGE\":1,\"BROWSER-PY2-PRINT\":1}; after: {\"BROWSER-PY2-PRINT\":1}"
+            }
+          ],
+          "conflicts": [],
+          "provenance": {
+            "file": "proj-1.0/pkg/legacy.py",
+            "appliedRules": [
+              "BROWSER-COMPAT-XRANGE"
+            ],
+            "editCount": 1
+          }
+        },
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/stub.pyi",
+        "category": "stub",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 37,
+        "sourceBytes": 37,
+        "lines": 1,
+        "metrics": {
+          "bytes": 37,
+          "lines": 1,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 35
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/notebook.ipynb",
+        "category": "notebook",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "notebook",
+        "failureReason": null,
+        "bytes": 366,
+        "sourceBytes": 366,
+        "lines": 5,
+        "metrics": {
+          "bytes": 68,
+          "lines": 5,
+          "blank": 1,
+          "commentLike": 1,
+          "leadingTab": 0,
+          "maxLineLength": 25
+        },
+        "findings": [
+          {
+            "id": "BROWSER-COMPAT-XRANGE",
+            "rule": "BROWSER-COMPAT-XRANGE",
+            "title": "Legacy xrange() name (Python 2 builtin)",
+            "family": "Legacy",
+            "spec": "Python 3 porting: range is lazy",
+            "spec_url": "https://docs.python.org/3/whatsnew/3.0.html#views-and-iterators-instead-of-lists",
+            "kind": "candidate",
+            "risk": "LOW",
+            "group": "compatibility",
+            "impact_area": "Compatibility",
+            "detection": "ast",
+            "min_required_python": null,
+            "transform_min_python": null,
+            "validation": [
+              "tests",
+              "semantic_review"
+            ],
+            "limitations": "Assumes xrange is the Python 2 builtin, not a project-defined symbol.",
+            "line": 3,
+            "column": 10,
+            "from": 47,
+            "to": 53,
+            "symbol": "xrange",
+            "current": "xrange",
+            "suggested": "Replace xrange with range (both lazy in Python 3).",
+            "detail": "Python 2 builtin; Python 3 range() is lazy.",
+            "symbol_info": null,
+            "edits": [
+              {
+                "start": 47,
+                "end": 53,
+                "replacement": "range"
+              }
+            ],
+            "transformation": "xrange -> range",
+            "path": "proj-1.0/notebook.ipynb",
+            "key": "proj-1.0/notebook.ipynb#BROWSER-COMPAT-XRANGE#3#10#0",
+            "change_before": "for i in xrange(2):",
+            "change_after": "for i in range(2):",
+            "change_line": 3
+          },
+          {
+            "id": "BROWSER-PY2-PRINT",
+            "rule": "BROWSER-PY2-PRINT",
+            "title": "Python 2 print statement (syntax error in Python 3)",
+            "family": "Legacy",
+            "spec": "Python 3 porting: print function",
+            "spec_url": "https://docs.python.org/3/whatsnew/3.0.html#print-is-a-function",
+            "kind": "blocker",
+            "risk": "HIGH",
+            "group": "compatibility",
+            "impact_area": "Compatibility",
+            "detection": "lexical",
+            "min_required_python": null,
+            "transform_min_python": null,
+            "validation": [
+              "semantic_review"
+            ],
+            "limitations": "Lexical heuristic (string/comment-aware); no AST available for Python 2 statement syntax.",
+            "line": 2,
+            "column": 1,
+            "from": 26,
+            "to": 33,
+            "symbol": null,
+            "current": "print hello",
+            "suggested": "Rewrite as a print() function call.",
+            "detail": "",
+            "symbol_info": null,
+            "edits": [],
+            "path": "proj-1.0/notebook.ipynb",
+            "key": "proj-1.0/notebook.ipynb#BROWSER-PY2-PRINT#2#1#1"
+          }
+        ],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": {
+          "status": "candidate_generated",
+          "file": "proj-1.0/notebook.ipynb",
+          "label": "STATIC DIFFERENTIAL ANALYSIS — compares original and candidate text without executing code; NOT functional regression testing",
+          "originalHash": "3b9e1a74daf41fec6a25c77083479fc0b0743bcfcc2efec13a5d7a3796bea607",
+          "candidateHash": "3e142781398a212f540684cd141e6a7d8b4fdd392fd7365e07c896a75450906f",
+          "syntax": {
+            "original": {
+              "ok": true,
+              "required": "3.0",
+              "features": []
+            },
+            "candidate": {
+              "ok": true,
+              "required": "3.0",
+              "features": []
+            }
+          },
+          "summary": {
+            "original": {
+              "nodeCount": 19,
+              "functions": [],
+              "classes": [],
+              "typeAliases": [],
+              "imports": 0
+            },
+            "candidate": {
+              "nodeCount": 19,
+              "functions": [],
+              "classes": [],
+              "typeAliases": [],
+              "imports": 0
+            }
+          },
+          "compatibilityBefore": {
+            "3.11": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.12": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.13": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.14": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.15": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            }
+          },
+          "compatibilityAfter": {
+            "3.11": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.12": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.13": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.14": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            },
+            "3.15": {
+              "status": "OUT",
+              "reasons": [
+                "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+              ]
+            }
+          },
+          "compatibilityChanges": [],
+          "findingsBefore": {
+            "BROWSER-COMPAT-XRANGE": 1,
+            "BROWSER-PY2-PRINT": 1
+          },
+          "findingsAfter": {
+            "BROWSER-PY2-PRINT": 1
+          },
+          "changes": [
+            {
+              "area": "public_signatures",
+              "detail": "no public function/class/type signature changes detected"
+            },
+            {
+              "area": "ast_structure",
+              "detail": "nodes 19 → 19; functions 0 → 0; classes 0 → 0; type aliases 0 → 0"
+            },
+            {
+              "area": "rules",
+              "detail": "before: {\"BROWSER-COMPAT-XRANGE\":1,\"BROWSER-PY2-PRINT\":1}; after: {\"BROWSER-PY2-PRINT\":1}"
+            }
+          ],
+          "conflicts": [],
+          "provenance": {
+            "file": "proj-1.0/notebook.ipynb",
+            "appliedRules": [
+              "BROWSER-COMPAT-XRANGE"
+            ],
+            "editCount": 1
+          }
+        },
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {
+          "notebookCells": 2,
+          "codeCells": 1,
+          "kernel": "python3",
+          "language": "python"
+        }
+      },
+      {
+        "path": "proj-1.0/pkg/requirements-dev.txt",
+        "category": "packaging",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "manifest",
+        "failureReason": null,
+        "bytes": 10,
+        "sourceBytes": 10,
+        "lines": 1,
+        "metrics": {
+          "bytes": 10,
+          "lines": 1,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 9
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": []
+        },
+        "differential": null,
+        "dependencies": [
+          {
+            "name": "pytest",
+            "spec": "pytest>=8",
+            "source": "requirements"
+          }
+        ],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_00.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 28,
+        "sourceBytes": 28,
+        "lines": 2,
+        "metrics": {
+          "bytes": 28,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 16
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_01.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 28,
+        "sourceBytes": 28,
+        "lines": 2,
+        "metrics": {
+          "bytes": 28,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 16
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_02.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 28,
+        "sourceBytes": 28,
+        "lines": 2,
+        "metrics": {
+          "bytes": 28,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 16
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_03.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 28,
+        "sourceBytes": 28,
+        "lines": 2,
+        "metrics": {
+          "bytes": 28,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 16
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_04.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 28,
+        "sourceBytes": 28,
+        "lines": 2,
+        "metrics": {
+          "bytes": 28,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 16
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_05.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 28,
+        "sourceBytes": 28,
+        "lines": 2,
+        "metrics": {
+          "bytes": 28,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 16
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_06.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 28,
+        "sourceBytes": 28,
+        "lines": 2,
+        "metrics": {
+          "bytes": 28,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 16
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_07.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 28,
+        "sourceBytes": 28,
+        "lines": 2,
+        "metrics": {
+          "bytes": 28,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 16
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_08.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 28,
+        "sourceBytes": 28,
+        "lines": 2,
+        "metrics": {
+          "bytes": 28,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 16
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_09.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 28,
+        "sourceBytes": 28,
+        "lines": 2,
+        "metrics": {
+          "bytes": 28,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 16
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_10.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_11.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_12.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_13.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_14.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_15.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_16.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_17.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_18.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_19.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_20.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_21.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_22.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_23.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_24.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_25.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_26.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_27.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_28.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "proj-1.0/pkg/gen/mod_29.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 30,
+        "sourceBytes": 30,
+        "lines": 2,
+        "metrics": {
+          "bytes": 30,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 17
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      }
+    ],
+    "findings": [
+      {
+        "id": "UTF001",
+        "rule": "UTF001",
+        "title": "Add explicit encoding to text open()",
+        "family": "UTF-8",
+        "spec": "Python docs: open() default encoding is locale-dependent (UTF-8 mode default from 3.15)",
+        "spec_url": "https://docs.python.org/3/library/functions.html#open",
+        "kind": "candidate",
+        "risk": "LOW",
+        "group": "compatibility",
+        "impact_area": "Compatibility",
+        "detection": "ast",
+        "min_required_python": null,
+        "transform_min_python": null,
+        "validation": [
+          "tests"
+        ],
+        "limitations": "Only calls named open() are detected; openers wrapped in helpers or opened with **kwargs are skipped. Binary modes are excluded.",
+        "line": 5,
+        "column": 12,
+        "from": 70,
+        "to": 86,
+        "symbol": "open",
+        "current": "open('data.txt')",
+        "suggested": "Pass encoding='utf-8' explicitly for text-mode open().",
+        "detail": "Text-mode open() without explicit encoding depends on the locale (3.15 switches to UTF-8 mode by default; explicit is still safer).",
+        "symbol_info": {
+          "call": "open('data.txt')"
+        },
+        "edits": [
+          {
+            "start": 85,
+            "end": 85,
+            "replacement": ", encoding='utf-8'"
+          }
+        ],
+        "transformation": "insert encoding='utf-8'",
+        "path": "proj-1.0/pkg/mod.py",
+        "key": "proj-1.0/pkg/mod.py#UTF001#5#12#0",
+        "change_before": "    return open('data.txt').read()\r",
+        "change_after": "    return open('data.txt', encoding='utf-8').read()\r",
+        "change_line": 5
+      },
+      {
+        "id": "ALLOC001",
+        "rule": "ALLOC001",
+        "title": "Mutable default argument",
+        "family": "Immutable/Allocation",
+        "spec": "Python FAQ: mutable default arguments are shared across calls",
+        "spec_url": "https://docs.python.org/3/faq/programming.html#why-are-default-values-shared-between-objects",
+        "kind": "review",
+        "risk": "MEDIUM",
+        "group": "reliability",
+        "impact_area": "Reliability",
+        "detection": "ast",
+        "min_required_python": null,
+        "transform_min_python": null,
+        "validation": [
+          "tests",
+          "semantic_review"
+        ],
+        "limitations": "Only literal [], {}, set(), list(), dict() defaults in function parameters are detected.",
+        "line": 4,
+        "column": 16,
+        "from": 52,
+        "to": 53,
+        "symbol": "items",
+        "current": "=",
+        "suggested": "Use a default of None and create the mutable object inside the function.",
+        "detail": "Default value [] is created once and shared across calls.",
+        "symbol_info": null,
+        "edits": [],
+        "path": "proj-1.0/pkg/mod.py",
+        "key": "proj-1.0/pkg/mod.py#ALLOC001#4#16#1"
+      },
+      {
+        "id": "BROWSER-COMPAT-XRANGE",
+        "rule": "BROWSER-COMPAT-XRANGE",
+        "title": "Legacy xrange() name (Python 2 builtin)",
+        "family": "Legacy",
+        "spec": "Python 3 porting: range is lazy",
+        "spec_url": "https://docs.python.org/3/whatsnew/3.0.html#views-and-iterators-instead-of-lists",
+        "kind": "candidate",
+        "risk": "LOW",
+        "group": "compatibility",
+        "impact_area": "Compatibility",
+        "detection": "ast",
+        "min_required_python": null,
+        "transform_min_python": null,
+        "validation": [
+          "tests",
+          "semantic_review"
+        ],
+        "limitations": "Assumes xrange is the Python 2 builtin, not a project-defined symbol.",
+        "line": 2,
+        "column": 10,
+        "from": 26,
+        "to": 32,
+        "symbol": "xrange",
+        "current": "xrange",
+        "suggested": "Replace xrange with range (both lazy in Python 3).",
+        "detail": "Python 2 builtin; Python 3 range() is lazy.",
+        "symbol_info": null,
+        "edits": [
+          {
+            "start": 26,
+            "end": 32,
+            "replacement": "range"
+          }
+        ],
+        "transformation": "xrange -> range",
+        "path": "proj-1.0/pkg/legacy.py",
+        "key": "proj-1.0/pkg/legacy.py#BROWSER-COMPAT-XRANGE#2#10#0",
+        "change_before": "for i in xrange(2):\r",
+        "change_after": "for i in range(2):\r",
+        "change_line": 2
+      },
+      {
+        "id": "BROWSER-PY2-PRINT",
+        "rule": "BROWSER-PY2-PRINT",
+        "title": "Python 2 print statement (syntax error in Python 3)",
+        "family": "Legacy",
+        "spec": "Python 3 porting: print function",
+        "spec_url": "https://docs.python.org/3/whatsnew/3.0.html#print-is-a-function",
+        "kind": "blocker",
+        "risk": "HIGH",
+        "group": "compatibility",
+        "impact_area": "Compatibility",
+        "detection": "lexical",
+        "min_required_python": null,
+        "transform_min_python": null,
+        "validation": [
+          "semantic_review"
+        ],
+        "limitations": "Lexical heuristic (string/comment-aware); no AST available for Python 2 statement syntax.",
+        "line": 1,
+        "column": 1,
+        "from": 0,
+        "to": 7,
+        "symbol": null,
+        "current": "print old_style",
+        "suggested": "Rewrite as a print() function call.",
+        "detail": "",
+        "symbol_info": null,
+        "edits": [],
+        "path": "proj-1.0/pkg/legacy.py",
+        "key": "proj-1.0/pkg/legacy.py#BROWSER-PY2-PRINT#1#1#1"
+      },
+      {
+        "id": "BROWSER-COMPAT-XRANGE",
+        "rule": "BROWSER-COMPAT-XRANGE",
+        "title": "Legacy xrange() name (Python 2 builtin)",
+        "family": "Legacy",
+        "spec": "Python 3 porting: range is lazy",
+        "spec_url": "https://docs.python.org/3/whatsnew/3.0.html#views-and-iterators-instead-of-lists",
+        "kind": "candidate",
+        "risk": "LOW",
+        "group": "compatibility",
+        "impact_area": "Compatibility",
+        "detection": "ast",
+        "min_required_python": null,
+        "transform_min_python": null,
+        "validation": [
+          "tests",
+          "semantic_review"
+        ],
+        "limitations": "Assumes xrange is the Python 2 builtin, not a project-defined symbol.",
+        "line": 3,
+        "column": 10,
+        "from": 47,
+        "to": 53,
+        "symbol": "xrange",
+        "current": "xrange",
+        "suggested": "Replace xrange with range (both lazy in Python 3).",
+        "detail": "Python 2 builtin; Python 3 range() is lazy.",
+        "symbol_info": null,
+        "edits": [
+          {
+            "start": 47,
+            "end": 53,
+            "replacement": "range"
+          }
+        ],
+        "transformation": "xrange -> range",
+        "path": "proj-1.0/notebook.ipynb",
+        "key": "proj-1.0/notebook.ipynb#BROWSER-COMPAT-XRANGE#3#10#0",
+        "change_before": "for i in xrange(2):",
+        "change_after": "for i in range(2):",
+        "change_line": 3
+      },
+      {
+        "id": "BROWSER-PY2-PRINT",
+        "rule": "BROWSER-PY2-PRINT",
+        "title": "Python 2 print statement (syntax error in Python 3)",
+        "family": "Legacy",
+        "spec": "Python 3 porting: print function",
+        "spec_url": "https://docs.python.org/3/whatsnew/3.0.html#print-is-a-function",
+        "kind": "blocker",
+        "risk": "HIGH",
+        "group": "compatibility",
+        "impact_area": "Compatibility",
+        "detection": "lexical",
+        "min_required_python": null,
+        "transform_min_python": null,
+        "validation": [
+          "semantic_review"
+        ],
+        "limitations": "Lexical heuristic (string/comment-aware); no AST available for Python 2 statement syntax.",
+        "line": 2,
+        "column": 1,
+        "from": 26,
+        "to": 33,
+        "symbol": null,
+        "current": "print hello",
+        "suggested": "Rewrite as a print() function call.",
+        "detail": "",
+        "symbol_info": null,
+        "edits": [],
+        "path": "proj-1.0/notebook.ipynb",
+        "key": "proj-1.0/notebook.ipynb#BROWSER-PY2-PRINT#2#1#1"
+      }
+    ],
+    "rules": [
+      {
+        "rule": "BROWSER-COMPAT-XRANGE",
+        "id": "BROWSER-COMPAT-XRANGE",
+        "title": "Legacy xrange() name (Python 2 builtin)",
+        "family": "Legacy",
+        "kind": "candidate",
+        "risk": "LOW",
+        "group": "compatibility",
+        "impact_area": "Compatibility",
+        "spec_url": "https://docs.python.org/3/whatsnew/3.0.html#views-and-iterators-instead-of-lists",
+        "detection": "ast",
+        "count": 2
+      },
+      {
+        "rule": "BROWSER-PY2-PRINT",
+        "id": "BROWSER-PY2-PRINT",
+        "title": "Python 2 print statement (syntax error in Python 3)",
+        "family": "Legacy",
+        "kind": "blocker",
+        "risk": "HIGH",
+        "group": "compatibility",
+        "impact_area": "Compatibility",
+        "spec_url": "https://docs.python.org/3/whatsnew/3.0.html#print-is-a-function",
+        "detection": "lexical",
+        "count": 2
+      },
+      {
+        "rule": "ALLOC001",
+        "id": "ALLOC001",
+        "title": "Mutable default argument",
+        "family": "Immutable/Allocation",
+        "kind": "review",
+        "risk": "MEDIUM",
+        "group": "reliability",
+        "impact_area": "Reliability",
+        "spec_url": "https://docs.python.org/3/faq/programming.html#why-are-default-values-shared-between-objects",
+        "detection": "ast",
+        "count": 1
+      },
+      {
+        "rule": "UTF001",
+        "id": "UTF001",
+        "title": "Add explicit encoding to text open()",
+        "family": "UTF-8",
+        "kind": "candidate",
+        "risk": "LOW",
+        "group": "compatibility",
+        "impact_area": "Compatibility",
+        "spec_url": "https://docs.python.org/3/library/functions.html#open",
+        "detection": "ast",
+        "count": 1
+      }
+    ],
+    "candidates": [
+      {
+        "path": "proj-1.0/pkg/mod.py",
+        "line": 5,
+        "rule": "UTF001",
+        "before": "    return open('data.txt').read()\r",
+        "after": "    return open('data.txt', encoding='utf-8').read()\r",
+        "findingKey": "proj-1.0/pkg/mod.py#UTF001#5#12#0"
+      },
+      {
+        "path": "proj-1.0/pkg/legacy.py",
+        "line": 2,
+        "rule": "BROWSER-COMPAT-XRANGE",
+        "before": "for i in xrange(2):\r",
+        "after": "for i in range(2):\r",
+        "findingKey": "proj-1.0/pkg/legacy.py#BROWSER-COMPAT-XRANGE#2#10#0"
+      },
+      {
+        "path": "proj-1.0/notebook.ipynb",
+        "line": 3,
+        "rule": "BROWSER-COMPAT-XRANGE",
+        "before": "for i in xrange(2):",
+        "after": "for i in range(2):",
+        "findingKey": "proj-1.0/notebook.ipynb#BROWSER-COMPAT-XRANGE#3#10#0"
+      }
+    ],
+    "blocked": [
+      {
+        "id": "BROWSER-PY2-PRINT",
+        "rule": "BROWSER-PY2-PRINT",
+        "title": "Python 2 print statement (syntax error in Python 3)",
+        "family": "Legacy",
+        "spec": "Python 3 porting: print function",
+        "spec_url": "https://docs.python.org/3/whatsnew/3.0.html#print-is-a-function",
+        "kind": "blocker",
+        "risk": "HIGH",
+        "group": "compatibility",
+        "impact_area": "Compatibility",
+        "detection": "lexical",
+        "min_required_python": null,
+        "transform_min_python": null,
+        "validation": [
+          "semantic_review"
+        ],
+        "limitations": "Lexical heuristic (string/comment-aware); no AST available for Python 2 statement syntax.",
+        "line": 1,
+        "column": 1,
+        "from": 0,
+        "to": 7,
+        "symbol": null,
+        "current": "print old_style",
+        "suggested": "Rewrite as a print() function call.",
+        "detail": "",
+        "symbol_info": null,
+        "edits": [],
+        "path": "proj-1.0/pkg/legacy.py",
+        "key": "proj-1.0/pkg/legacy.py#BROWSER-PY2-PRINT#1#1#1"
+      },
+      {
+        "id": "BROWSER-PY2-PRINT",
+        "rule": "BROWSER-PY2-PRINT",
+        "title": "Python 2 print statement (syntax error in Python 3)",
+        "family": "Legacy",
+        "spec": "Python 3 porting: print function",
+        "spec_url": "https://docs.python.org/3/whatsnew/3.0.html#print-is-a-function",
+        "kind": "blocker",
+        "risk": "HIGH",
+        "group": "compatibility",
+        "impact_area": "Compatibility",
+        "detection": "lexical",
+        "min_required_python": null,
+        "transform_min_python": null,
+        "validation": [
+          "semantic_review"
+        ],
+        "limitations": "Lexical heuristic (string/comment-aware); no AST available for Python 2 statement syntax.",
+        "line": 2,
+        "column": 1,
+        "from": 26,
+        "to": 33,
+        "symbol": null,
+        "current": "print hello",
+        "suggested": "Rewrite as a print() function call.",
+        "detail": "",
+        "symbol_info": null,
+        "edits": [],
+        "path": "proj-1.0/notebook.ipynb",
+        "key": "proj-1.0/notebook.ipynb#BROWSER-PY2-PRINT#2#1#1"
+      }
+    ],
+    "dependencies": [
+      {
+        "name": "attrs",
+        "spec": "attrs>=23",
+        "source": "pyproject.toml dependencies",
+        "path": "proj-1.0/pyproject.toml"
+      },
+      {
+        "name": "click",
+        "spec": "click",
+        "source": "pyproject.toml dependencies",
+        "path": "proj-1.0/pyproject.toml"
+      },
+      {
+        "name": "requests",
+        "spec": "requests>=2.31",
+        "source": "requirements",
+        "path": "proj-1.0/requirements.txt"
+      },
+      {
+        "name": "numpy",
+        "spec": "numpy==2.0",
+        "source": "requirements",
+        "path": "proj-1.0/requirements.txt"
+      },
+      {
+        "name": "tomli",
+        "spec": "tomli",
+        "source": "setup.cfg install_requires",
+        "path": "proj-1.0/setup.cfg"
+      },
+      {
+        "name": "pyyaml",
+        "spec": "pyyaml",
+        "source": "setup.cfg install_requires",
+        "path": "proj-1.0/setup.cfg"
+      },
+      {
+        "name": "pytest",
+        "spec": "pytest>=8",
+        "source": "requirements",
+        "path": "proj-1.0/pkg/requirements-dev.txt"
+      }
+    ],
+    "importsSummary": [
+      {
+        "module": "os",
+        "count": 1
+      },
+      {
+        "module": "pkg",
+        "count": 1
+      }
+    ],
+    "dsm": {
+      "nodes": [
+        "__init__",
+        "mod",
+        "helper",
+        "legacy",
+        "stub.pyi",
+        "notebook.ipynb",
+        "mod_00",
+        "mod_01",
+        "mod_02",
+        "mod_03",
+        "mod_04",
+        "mod_05",
+        "mod_06",
+        "mod_07",
+        "mod_08",
+        "mod_09",
+        "mod_10",
+        "mod_11",
+        "mod_12",
+        "mod_13",
+        "mod_14",
+        "mod_15",
+        "mod_16",
+        "mod_17",
+        "mod_18",
+        "mod_19",
+        "mod_20",
+        "mod_21",
+        "mod_22",
+        "mod_23",
+        "mod_24",
+        "mod_25",
+        "mod_26",
+        "mod_27",
+        "mod_28",
+        "mod_29"
+      ],
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "edges": [],
+      "outDegree": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inDegree": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topologicalOrder": [
+        "__init__",
+        "helper",
+        "legacy",
+        "mod",
+        "mod_00",
+        "mod_01",
+        "mod_02",
+        "mod_03",
+        "mod_04",
+        "mod_05",
+        "mod_06",
+        "mod_07",
+        "mod_08",
+        "mod_09",
+        "mod_10",
+        "mod_11",
+        "mod_12",
+        "mod_13",
+        "mod_14",
+        "mod_15",
+        "mod_16",
+        "mod_17",
+        "mod_18",
+        "mod_19",
+        "mod_20",
+        "mod_21",
+        "mod_22",
+        "mod_23",
+        "mod_24",
+        "mod_25",
+        "mod_26",
+        "mod_27",
+        "mod_28",
+        "mod_29",
+        "notebook.ipynb",
+        "stub.pyi"
+      ],
+      "cyclicModules": [],
+      "reachability": [
+        {
+          "module": "__init__",
+          "reaches": 0
+        },
+        {
+          "module": "mod",
+          "reaches": 0
+        },
+        {
+          "module": "helper",
+          "reaches": 0
+        },
+        {
+          "module": "legacy",
+          "reaches": 0
+        },
+        {
+          "module": "stub.pyi",
+          "reaches": 0
+        },
+        {
+          "module": "notebook.ipynb",
+          "reaches": 0
+        },
+        {
+          "module": "mod_00",
+          "reaches": 0
+        },
+        {
+          "module": "mod_01",
+          "reaches": 0
+        },
+        {
+          "module": "mod_02",
+          "reaches": 0
+        },
+        {
+          "module": "mod_03",
+          "reaches": 0
+        },
+        {
+          "module": "mod_04",
+          "reaches": 0
+        },
+        {
+          "module": "mod_05",
+          "reaches": 0
+        },
+        {
+          "module": "mod_06",
+          "reaches": 0
+        },
+        {
+          "module": "mod_07",
+          "reaches": 0
+        },
+        {
+          "module": "mod_08",
+          "reaches": 0
+        },
+        {
+          "module": "mod_09",
+          "reaches": 0
+        },
+        {
+          "module": "mod_10",
+          "reaches": 0
+        },
+        {
+          "module": "mod_11",
+          "reaches": 0
+        },
+        {
+          "module": "mod_12",
+          "reaches": 0
+        },
+        {
+          "module": "mod_13",
+          "reaches": 0
+        },
+        {
+          "module": "mod_14",
+          "reaches": 0
+        },
+        {
+          "module": "mod_15",
+          "reaches": 0
+        },
+        {
+          "module": "mod_16",
+          "reaches": 0
+        },
+        {
+          "module": "mod_17",
+          "reaches": 0
+        },
+        {
+          "module": "mod_18",
+          "reaches": 0
+        },
+        {
+          "module": "mod_19",
+          "reaches": 0
+        },
+        {
+          "module": "mod_20",
+          "reaches": 0
+        },
+        {
+          "module": "mod_21",
+          "reaches": 0
+        },
+        {
+          "module": "mod_22",
+          "reaches": 0
+        },
+        {
+          "module": "mod_23",
+          "reaches": 0
+        },
+        {
+          "module": "mod_24",
+          "reaches": 0
+        },
+        {
+          "module": "mod_25",
+          "reaches": 0
+        },
+        {
+          "module": "mod_26",
+          "reaches": 0
+        },
+        {
+          "module": "mod_27",
+          "reaches": 0
+        },
+        {
+          "module": "mod_28",
+          "reaches": 0
+        },
+        {
+          "module": "mod_29",
+          "reaches": 0
+        }
+      ]
+    },
+    "compatibility": {
+      "schema_version": "1.0",
+      "policy_source": "https://devguide.python.org/versions/",
+      "policy_fetched_at": "2026-12-17",
+      "target": "3.15",
+      "stable_matrix": [
+        "3.11",
+        "3.12",
+        "3.13",
+        "3.14",
+        "3.15"
+      ],
+      "rows": [
+        {
+          "version": "3.11",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "security",
+            "status_label": "Security-only",
+            "first_release": "2022-10-24",
+            "eol": "2027-10",
+            "pep": "PEP 664",
+            "note": "Security fixes only."
+          },
+          "status": "OUT",
+          "action": "OUT",
+          "headsUp": false,
+          "blockers": [
+            {
+              "type": "legacy-syntax",
+              "rule": "BROWSER-PY2-PRINT",
+              "file": "proj-1.0/pkg/legacy.py",
+              "line": 1,
+              "message": "Python 2 print statement (syntax error in Python 3) — not valid in Python 3",
+              "method": "lexical heuristic"
+            },
+            {
+              "type": "legacy-syntax",
+              "rule": "BROWSER-PY2-PRINT",
+              "file": "proj-1.0/notebook.ipynb",
+              "line": 2,
+              "message": "Python 2 print statement (syntax error in Python 3) — not valid in Python 3",
+              "method": "lexical heuristic"
+            },
+            {
+              "type": "declared",
+              "rule": "REQUIRES-PYTHON",
+              "file": "proj-1.0/pyproject.toml",
+              "line": 1,
+              "message": "Declared requires-python '>=3.13' excludes Python 3.11",
+              "method": "declared manifest"
+            }
+          ],
+          "declaredExcluded": [
+            {
+              "path": "proj-1.0/pyproject.toml",
+              "spec": ">=3.13"
+            }
+          ],
+          "declaredSatisfied": [],
+          "reviewItems": [
+            {
+              "rule": "ALLOC001",
+              "path": "proj-1.0/pkg/mod.py",
+              "line": 4,
+              "title": "Mutable default argument",
+              "kind": "review",
+              "risk": "MEDIUM",
+              "impact_area": "Reliability"
+            }
+          ],
+          "opportunities": [
+            {
+              "rule": "UTF001",
+              "path": "proj-1.0/pkg/mod.py",
+              "line": 5,
+              "title": "Add explicit encoding to text open()",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            },
+            {
+              "rule": "BROWSER-COMPAT-XRANGE",
+              "path": "proj-1.0/pkg/legacy.py",
+              "line": 2,
+              "title": "Legacy xrange() name (Python 2 builtin)",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            },
+            {
+              "rule": "BROWSER-COMPAT-XRANGE",
+              "path": "proj-1.0/notebook.ipynb",
+              "line": 3,
+              "title": "Legacy xrange() name (Python 2 builtin)",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            }
+          ],
+          "uncertainty": [],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 36,
+            "filesDiscovered": 48,
+            "coverageComplete": true,
+            "dispositions": {
+              "total": 48,
+              "analyzed": 41,
+              "ignored": 6,
+              "metadataOnly": 1,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "security_exclusion": {
+                  "label": "Security exclusion (credentials / private keys / env files)",
+                  "count": 1,
+                  "bytes": 35
+                },
+                "irrelevant_asset": {
+                  "label": "Irrelevant project asset",
+                  "count": 2,
+                  "bytes": 60
+                },
+                "virtual_environment": {
+                  "label": "Virtual environment",
+                  "count": 1,
+                  "bytes": 19
+                },
+                "cache": {
+                  "label": "Cache directory",
+                  "count": 1,
+                  "bytes": 10
+                },
+                "unsupported_format": {
+                  "label": "Unsupported format",
+                  "count": 1,
+                  "bytes": 10
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": false
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.12",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "security",
+            "status_label": "Security-only",
+            "first_release": "2023-10-02",
+            "eol": "2028-10",
+            "pep": "PEP 693",
+            "note": "Security fixes only."
+          },
+          "status": "OUT",
+          "action": "OUT",
+          "headsUp": false,
+          "blockers": [
+            {
+              "type": "legacy-syntax",
+              "rule": "BROWSER-PY2-PRINT",
+              "file": "proj-1.0/pkg/legacy.py",
+              "line": 1,
+              "message": "Python 2 print statement (syntax error in Python 3) — not valid in Python 3",
+              "method": "lexical heuristic"
+            },
+            {
+              "type": "legacy-syntax",
+              "rule": "BROWSER-PY2-PRINT",
+              "file": "proj-1.0/notebook.ipynb",
+              "line": 2,
+              "message": "Python 2 print statement (syntax error in Python 3) — not valid in Python 3",
+              "method": "lexical heuristic"
+            },
+            {
+              "type": "declared",
+              "rule": "REQUIRES-PYTHON",
+              "file": "proj-1.0/pyproject.toml",
+              "line": 1,
+              "message": "Declared requires-python '>=3.13' excludes Python 3.12",
+              "method": "declared manifest"
+            }
+          ],
+          "declaredExcluded": [
+            {
+              "path": "proj-1.0/pyproject.toml",
+              "spec": ">=3.13"
+            }
+          ],
+          "declaredSatisfied": [],
+          "reviewItems": [
+            {
+              "rule": "ALLOC001",
+              "path": "proj-1.0/pkg/mod.py",
+              "line": 4,
+              "title": "Mutable default argument",
+              "kind": "review",
+              "risk": "MEDIUM",
+              "impact_area": "Reliability"
+            }
+          ],
+          "opportunities": [
+            {
+              "rule": "UTF001",
+              "path": "proj-1.0/pkg/mod.py",
+              "line": 5,
+              "title": "Add explicit encoding to text open()",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            },
+            {
+              "rule": "BROWSER-COMPAT-XRANGE",
+              "path": "proj-1.0/pkg/legacy.py",
+              "line": 2,
+              "title": "Legacy xrange() name (Python 2 builtin)",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            },
+            {
+              "rule": "BROWSER-COMPAT-XRANGE",
+              "path": "proj-1.0/notebook.ipynb",
+              "line": 3,
+              "title": "Legacy xrange() name (Python 2 builtin)",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            }
+          ],
+          "uncertainty": [],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 36,
+            "filesDiscovered": 48,
+            "coverageComplete": true,
+            "dispositions": {
+              "total": 48,
+              "analyzed": 41,
+              "ignored": 6,
+              "metadataOnly": 1,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "security_exclusion": {
+                  "label": "Security exclusion (credentials / private keys / env files)",
+                  "count": 1,
+                  "bytes": 35
+                },
+                "irrelevant_asset": {
+                  "label": "Irrelevant project asset",
+                  "count": 2,
+                  "bytes": 60
+                },
+                "virtual_environment": {
+                  "label": "Virtual environment",
+                  "count": 1,
+                  "bytes": 19
+                },
+                "cache": {
+                  "label": "Cache directory",
+                  "count": 1,
+                  "bytes": 10
+                },
+                "unsupported_format": {
+                  "label": "Unsupported format",
+                  "count": 1,
+                  "bytes": 10
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": false
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.13",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "security",
+            "status_label": "Security-only",
+            "first_release": "2024-10-07",
+            "eol": "2029-10",
+            "pep": "PEP 719",
+            "note": "Security fixes only."
+          },
+          "status": "OUT",
+          "action": "OUT",
+          "headsUp": false,
+          "blockers": [
+            {
+              "type": "legacy-syntax",
+              "rule": "BROWSER-PY2-PRINT",
+              "file": "proj-1.0/pkg/legacy.py",
+              "line": 1,
+              "message": "Python 2 print statement (syntax error in Python 3) — not valid in Python 3",
+              "method": "lexical heuristic"
+            },
+            {
+              "type": "legacy-syntax",
+              "rule": "BROWSER-PY2-PRINT",
+              "file": "proj-1.0/notebook.ipynb",
+              "line": 2,
+              "message": "Python 2 print statement (syntax error in Python 3) — not valid in Python 3",
+              "method": "lexical heuristic"
+            }
+          ],
+          "declaredExcluded": [],
+          "declaredSatisfied": [
+            {
+              "path": "proj-1.0/pyproject.toml",
+              "spec": ">=3.13"
+            }
+          ],
+          "reviewItems": [
+            {
+              "rule": "ALLOC001",
+              "path": "proj-1.0/pkg/mod.py",
+              "line": 4,
+              "title": "Mutable default argument",
+              "kind": "review",
+              "risk": "MEDIUM",
+              "impact_area": "Reliability"
+            }
+          ],
+          "opportunities": [
+            {
+              "rule": "UTF001",
+              "path": "proj-1.0/pkg/mod.py",
+              "line": 5,
+              "title": "Add explicit encoding to text open()",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            },
+            {
+              "rule": "BROWSER-COMPAT-XRANGE",
+              "path": "proj-1.0/pkg/legacy.py",
+              "line": 2,
+              "title": "Legacy xrange() name (Python 2 builtin)",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            },
+            {
+              "rule": "BROWSER-COMPAT-XRANGE",
+              "path": "proj-1.0/notebook.ipynb",
+              "line": 3,
+              "title": "Legacy xrange() name (Python 2 builtin)",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            }
+          ],
+          "uncertainty": [],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 36,
+            "filesDiscovered": 48,
+            "coverageComplete": true,
+            "dispositions": {
+              "total": 48,
+              "analyzed": 41,
+              "ignored": 6,
+              "metadataOnly": 1,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "security_exclusion": {
+                  "label": "Security exclusion (credentials / private keys / env files)",
+                  "count": 1,
+                  "bytes": 35
+                },
+                "irrelevant_asset": {
+                  "label": "Irrelevant project asset",
+                  "count": 2,
+                  "bytes": 60
+                },
+                "virtual_environment": {
+                  "label": "Virtual environment",
+                  "count": 1,
+                  "bytes": 19
+                },
+                "cache": {
+                  "label": "Cache directory",
+                  "count": 1,
+                  "bytes": 10
+                },
+                "unsupported_format": {
+                  "label": "Unsupported format",
+                  "count": 1,
+                  "bytes": 10
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": false
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.14",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "bugfix",
+            "status_label": "Stable (bugfix)",
+            "first_release": "2025-10-07",
+            "eol": "2030-10",
+            "pep": "PEP 745",
+            "note": "Stable release; bug and security fixes."
+          },
+          "status": "OUT",
+          "action": "OUT",
+          "headsUp": false,
+          "blockers": [
+            {
+              "type": "legacy-syntax",
+              "rule": "BROWSER-PY2-PRINT",
+              "file": "proj-1.0/pkg/legacy.py",
+              "line": 1,
+              "message": "Python 2 print statement (syntax error in Python 3) — not valid in Python 3",
+              "method": "lexical heuristic"
+            },
+            {
+              "type": "legacy-syntax",
+              "rule": "BROWSER-PY2-PRINT",
+              "file": "proj-1.0/notebook.ipynb",
+              "line": 2,
+              "message": "Python 2 print statement (syntax error in Python 3) — not valid in Python 3",
+              "method": "lexical heuristic"
+            }
+          ],
+          "declaredExcluded": [],
+          "declaredSatisfied": [
+            {
+              "path": "proj-1.0/pyproject.toml",
+              "spec": ">=3.13"
+            }
+          ],
+          "reviewItems": [
+            {
+              "rule": "ALLOC001",
+              "path": "proj-1.0/pkg/mod.py",
+              "line": 4,
+              "title": "Mutable default argument",
+              "kind": "review",
+              "risk": "MEDIUM",
+              "impact_area": "Reliability"
+            }
+          ],
+          "opportunities": [
+            {
+              "rule": "UTF001",
+              "path": "proj-1.0/pkg/mod.py",
+              "line": 5,
+              "title": "Add explicit encoding to text open()",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            },
+            {
+              "rule": "BROWSER-COMPAT-XRANGE",
+              "path": "proj-1.0/pkg/legacy.py",
+              "line": 2,
+              "title": "Legacy xrange() name (Python 2 builtin)",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            },
+            {
+              "rule": "BROWSER-COMPAT-XRANGE",
+              "path": "proj-1.0/notebook.ipynb",
+              "line": 3,
+              "title": "Legacy xrange() name (Python 2 builtin)",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            }
+          ],
+          "uncertainty": [],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 36,
+            "filesDiscovered": 48,
+            "coverageComplete": true,
+            "dispositions": {
+              "total": 48,
+              "analyzed": 41,
+              "ignored": 6,
+              "metadataOnly": 1,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "security_exclusion": {
+                  "label": "Security exclusion (credentials / private keys / env files)",
+                  "count": 1,
+                  "bytes": 35
+                },
+                "irrelevant_asset": {
+                  "label": "Irrelevant project asset",
+                  "count": 2,
+                  "bytes": 60
+                },
+                "virtual_environment": {
+                  "label": "Virtual environment",
+                  "count": 1,
+                  "bytes": 19
+                },
+                "cache": {
+                  "label": "Cache directory",
+                  "count": 1,
+                  "bytes": 10
+                },
+                "unsupported_format": {
+                  "label": "Unsupported format",
+                  "count": 1,
+                  "bytes": 10
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": false
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.15",
+          "target": true,
+          "experimental": false,
+          "lifecycle": {
+            "status": "bugfix",
+            "status_label": "Stable (bugfix) · TARGET",
+            "first_release": "2026-10-09",
+            "eol": "2031-10",
+            "pep": "PEP 790",
+            "note": "Current stable release and 3lowball target."
+          },
+          "status": "OUT",
+          "action": "OUT",
+          "headsUp": false,
+          "blockers": [
+            {
+              "type": "legacy-syntax",
+              "rule": "BROWSER-PY2-PRINT",
+              "file": "proj-1.0/pkg/legacy.py",
+              "line": 1,
+              "message": "Python 2 print statement (syntax error in Python 3) — not valid in Python 3",
+              "method": "lexical heuristic"
+            },
+            {
+              "type": "legacy-syntax",
+              "rule": "BROWSER-PY2-PRINT",
+              "file": "proj-1.0/notebook.ipynb",
+              "line": 2,
+              "message": "Python 2 print statement (syntax error in Python 3) — not valid in Python 3",
+              "method": "lexical heuristic"
+            }
+          ],
+          "declaredExcluded": [],
+          "declaredSatisfied": [
+            {
+              "path": "proj-1.0/pyproject.toml",
+              "spec": ">=3.13"
+            }
+          ],
+          "reviewItems": [
+            {
+              "rule": "ALLOC001",
+              "path": "proj-1.0/pkg/mod.py",
+              "line": 4,
+              "title": "Mutable default argument",
+              "kind": "review",
+              "risk": "MEDIUM",
+              "impact_area": "Reliability"
+            }
+          ],
+          "opportunities": [
+            {
+              "rule": "UTF001",
+              "path": "proj-1.0/pkg/mod.py",
+              "line": 5,
+              "title": "Add explicit encoding to text open()",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            },
+            {
+              "rule": "BROWSER-COMPAT-XRANGE",
+              "path": "proj-1.0/pkg/legacy.py",
+              "line": 2,
+              "title": "Legacy xrange() name (Python 2 builtin)",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            },
+            {
+              "rule": "BROWSER-COMPAT-XRANGE",
+              "path": "proj-1.0/notebook.ipynb",
+              "line": 3,
+              "title": "Legacy xrange() name (Python 2 builtin)",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            }
+          ],
+          "uncertainty": [],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 36,
+            "filesDiscovered": 48,
+            "coverageComplete": true,
+            "dispositions": {
+              "total": 48,
+              "analyzed": 41,
+              "ignored": 6,
+              "metadataOnly": 1,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "security_exclusion": {
+                  "label": "Security exclusion (credentials / private keys / env files)",
+                  "count": 1,
+                  "bytes": 35
+                },
+                "irrelevant_asset": {
+                  "label": "Irrelevant project asset",
+                  "count": 2,
+                  "bytes": 60
+                },
+                "virtual_environment": {
+                  "label": "Virtual environment",
+                  "count": 1,
+                  "bytes": 19
+                },
+                "cache": {
+                  "label": "Cache directory",
+                  "count": 1,
+                  "bytes": 10
+                },
+                "unsupported_format": {
+                  "label": "Unsupported format",
+                  "count": 1,
+                  "bytes": 10
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": false
+            }
+          },
+          "targetFeatures": [
+            {
+              "id": "pep810",
+              "label": "PEP 810 — explicit lazy imports (`lazy import`) and `__lazy_modules__` compatibility mechanism",
+              "spec_url": "https://peps.python.org/pep-0810/"
+            },
+            {
+              "id": "pep686",
+              "label": "PEP 686 — UTF-8 mode enabled by default",
+              "spec_url": "https://peps.python.org/pep-0686/"
+            }
+          ],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ],
+          "nextSteps": [
+            "Fix blocker BROWSER-PY2-PRINT at proj-1.0/pkg/legacy.py:1 — Python 2 print statement (syntax error in Python 3) — not valid in Python 3.",
+            "Fix blocker BROWSER-PY2-PRINT at proj-1.0/notebook.ipynb:2 — Python 2 print statement (syntax error in Python 3) — not valid in Python 3.",
+            "Review 4 modernization checklist item(s) applicable to this evaluation.",
+            "Target-specific capabilities available: PEP810, PEP686.",
+            "Validate runtime compatibility and performance with the full Fuse (Core) before claiming runtime compatibility or RAISE."
+          ],
+          "evidenceLimitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        }
+      ],
+      "declared": [
+        {
+          "file": "proj-1.0/pyproject.toml",
+          "spec": ">=3.13",
+          "known": true,
+          "results": {
+            "3.11": false,
+            "3.12": false,
+            "3.13": true,
+            "3.14": true,
+            "3.15": true
+          }
+        }
+      ],
+      "coverageComplete": true,
+      "analyzedFiles": 36
+    },
+    "lazySummary": {
+      "entries": [
+        {
+          "path": "proj-1.0/pkg/mod.py",
+          "module": "os",
+          "line": 1,
+          "column": 1,
+          "kind": "eager",
+          "usage": "side_effect_or_unused",
+          "status": "review",
+          "note": "Imported name is never referenced outside the import: it may exist for side effects/registration or be unused. Not auto-transformed."
+        },
+        {
+          "path": "proj-1.0/pkg/mod.py",
+          "module": "pkg",
+          "line": 2,
+          "column": 1,
+          "kind": "eager",
+          "usage": "side_effect_or_unused",
+          "status": "review",
+          "note": "Imported name is never referenced outside the import: it may exist for side effects/registration or be unused. Not auto-transformed."
+        }
+      ],
+      "dynamicImports": [],
+      "lazyModules": [],
+      "candidateCount": 0,
+      "proposedCount": 0,
+      "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default"
+    },
+    "differentials": [
+      {
+        "status": "candidate_generated",
+        "file": "proj-1.0/pkg/mod.py",
+        "label": "STATIC DIFFERENTIAL ANALYSIS — compares original and candidate text without executing code; NOT functional regression testing",
+        "originalHash": "ebdd967897a15469be826c3108ea14bdca0743a1898376664672c80f4b9a2448",
+        "candidateHash": "7247df9d8d3b6b59687456592dc26c3ef21dc5f696e5a1c12469536403df9231",
+        "syntax": {
+          "original": {
+            "ok": true,
+            "required": "3.0",
+            "features": []
+          },
+          "candidate": {
+            "ok": true,
+            "required": "3.0",
+            "features": []
+          }
+        },
+        "summary": {
+          "original": {
+            "nodeCount": 37,
+            "functions": [
+              "build"
+            ],
+            "classes": [],
+            "typeAliases": [],
+            "imports": 2
+          },
+          "candidate": {
+            "nodeCount": 41,
+            "functions": [
+              "build"
+            ],
+            "classes": [],
+            "typeAliases": [],
+            "imports": 2
+          }
+        },
+        "compatibilityBefore": {
+          "3.11": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.12": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.13": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.14": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.15": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          }
+        },
+        "compatibilityAfter": {
+          "3.11": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.12": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.13": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.14": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.15": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          }
+        },
+        "compatibilityChanges": [],
+        "findingsBefore": {
+          "UTF001": 1,
+          "ALLOC001": 1
+        },
+        "findingsAfter": {
+          "ALLOC001": 1
+        },
+        "changes": [
+          {
+            "area": "public_signatures",
+            "detail": "no public function/class/type signature changes detected"
+          },
+          {
+            "area": "ast_structure",
+            "detail": "nodes 37 → 41; functions 1 → 1; classes 0 → 0; type aliases 0 → 0"
+          },
+          {
+            "area": "rules",
+            "detail": "before: {\"UTF001\":1,\"ALLOC001\":1}; after: {\"ALLOC001\":1}"
+          }
+        ],
+        "conflicts": [],
+        "provenance": {
+          "file": "proj-1.0/pkg/mod.py",
+          "appliedRules": [
+            "UTF001"
+          ],
+          "editCount": 1
+        }
+      },
+      {
+        "status": "candidate_generated",
+        "file": "proj-1.0/pkg/legacy.py",
+        "label": "STATIC DIFFERENTIAL ANALYSIS — compares original and candidate text without executing code; NOT functional regression testing",
+        "originalHash": "ca490f9c2c3b6644c346cbeebe922b19a695f69909b7a49942459f9fd886451f",
+        "candidateHash": "efd8d4ce2a7ca2062e4ec52df675198bd11b87df3f814fa3b2b1ab6546415f59",
+        "syntax": {
+          "original": {
+            "ok": true,
+            "required": "3.0",
+            "features": []
+          },
+          "candidate": {
+            "ok": true,
+            "required": "3.0",
+            "features": []
+          }
+        },
+        "summary": {
+          "original": {
+            "nodeCount": 18,
+            "functions": [],
+            "classes": [],
+            "typeAliases": [],
+            "imports": 0
+          },
+          "candidate": {
+            "nodeCount": 18,
+            "functions": [],
+            "classes": [],
+            "typeAliases": [],
+            "imports": 0
+          }
+        },
+        "compatibilityBefore": {
+          "3.11": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.12": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.13": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.14": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.15": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          }
+        },
+        "compatibilityAfter": {
+          "3.11": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.12": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.13": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.14": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.15": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          }
+        },
+        "compatibilityChanges": [],
+        "findingsBefore": {
+          "BROWSER-COMPAT-XRANGE": 1,
+          "BROWSER-PY2-PRINT": 1
+        },
+        "findingsAfter": {
+          "BROWSER-PY2-PRINT": 1
+        },
+        "changes": [
+          {
+            "area": "public_signatures",
+            "detail": "no public function/class/type signature changes detected"
+          },
+          {
+            "area": "ast_structure",
+            "detail": "nodes 18 → 18; functions 0 → 0; classes 0 → 0; type aliases 0 → 0"
+          },
+          {
+            "area": "rules",
+            "detail": "before: {\"BROWSER-COMPAT-XRANGE\":1,\"BROWSER-PY2-PRINT\":1}; after: {\"BROWSER-PY2-PRINT\":1}"
+          }
+        ],
+        "conflicts": [],
+        "provenance": {
+          "file": "proj-1.0/pkg/legacy.py",
+          "appliedRules": [
+            "BROWSER-COMPAT-XRANGE"
+          ],
+          "editCount": 1
+        }
+      },
+      {
+        "status": "candidate_generated",
+        "file": "proj-1.0/notebook.ipynb",
+        "label": "STATIC DIFFERENTIAL ANALYSIS — compares original and candidate text without executing code; NOT functional regression testing",
+        "originalHash": "3b9e1a74daf41fec6a25c77083479fc0b0743bcfcc2efec13a5d7a3796bea607",
+        "candidateHash": "3e142781398a212f540684cd141e6a7d8b4fdd392fd7365e07c896a75450906f",
+        "syntax": {
+          "original": {
+            "ok": true,
+            "required": "3.0",
+            "features": []
+          },
+          "candidate": {
+            "ok": true,
+            "required": "3.0",
+            "features": []
+          }
+        },
+        "summary": {
+          "original": {
+            "nodeCount": 19,
+            "functions": [],
+            "classes": [],
+            "typeAliases": [],
+            "imports": 0
+          },
+          "candidate": {
+            "nodeCount": 19,
+            "functions": [],
+            "classes": [],
+            "typeAliases": [],
+            "imports": 0
+          }
+        },
+        "compatibilityBefore": {
+          "3.11": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.12": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.13": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.14": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.15": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          }
+        },
+        "compatibilityAfter": {
+          "3.11": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.12": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.13": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.14": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          },
+          "3.15": {
+            "status": "OUT",
+            "reasons": [
+              "BROWSER-PY2-PRINT Python 2 syntax (unsupported in Python 3)"
+            ]
+          }
+        },
+        "compatibilityChanges": [],
+        "findingsBefore": {
+          "BROWSER-COMPAT-XRANGE": 1,
+          "BROWSER-PY2-PRINT": 1
+        },
+        "findingsAfter": {
+          "BROWSER-PY2-PRINT": 1
+        },
+        "changes": [
+          {
+            "area": "public_signatures",
+            "detail": "no public function/class/type signature changes detected"
+          },
+          {
+            "area": "ast_structure",
+            "detail": "nodes 19 → 19; functions 0 → 0; classes 0 → 0; type aliases 0 → 0"
+          },
+          {
+            "area": "rules",
+            "detail": "before: {\"BROWSER-COMPAT-XRANGE\":1,\"BROWSER-PY2-PRINT\":1}; after: {\"BROWSER-PY2-PRINT\":1}"
+          }
+        ],
+        "conflicts": [],
+        "provenance": {
+          "file": "proj-1.0/notebook.ipynb",
+          "appliedRules": [
+            "BROWSER-COMPAT-XRANGE"
+          ],
+          "editCount": 1
+        }
+      }
+    ],
+    "warnings": [],
+    "evidence_class": "LOCAL_STATIC_PRE_SCREEN",
+    "score": null,
+    "selected": []
+  }
+}

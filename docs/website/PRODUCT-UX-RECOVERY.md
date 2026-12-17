@@ -180,3 +180,114 @@ style-src 'self' preserved); no external fonts/CDNs/tracking.
 - Browser storage (IndexedDB) is local per-browser, not a backup.
 - PT/ES i18n partial (navigation/hero buttons; body English fallback).
 - Lighthouse lab measurements vary on this host (Performance below the 90 target in throttled lab runs).
+
+
+---
+
+## H64–H79 — Drill Bit First (implementation record)
+
+Date: 2026-12-17. Frontend-only (Cloudflare Worker, D1/KV/R2/Queues, billing and imported-code
+non-execution boundaries untouched; US$ 0/month; product makes zero Worker requests).
+
+### Implemented (completed, locally verified)
+
+- **H64 baseline audit**: `docs/website/H64-BASELINE-AUDIT.md`,
+  `artifacts/website/functional-tests/h64-baseline.json`, baseline screenshots (gitignored)
+  `artifacts/website/screenshots/h64-baseline/`. Audit confirmed the old site was lexical-only,
+  with the drill illustration and embedded Fuse (3.13/3.14/3.15/3.16-preview).
+- **H65 two modules**: homepage `#arena` is Drill Bit (default); `#fuse` is a separate page with
+  module switch; primary nav and all legacy routes/anchors preserved; importer untouched in
+  capability and re-verified.
+- **H66 inventory/coverage**: every discovered file is in exactly one disposition
+  (analyzed / ignored / metadata_only / failed / pending; sum == total); 8 ignored reasons
+  (`security_exclusion`, `virtual_environment`, `cache`, `generated_artifact`, `unsupported_format`,
+  `size_limit`, `user_exclusion`, `irrelevant_asset`); expandable reason/file breakdown; percentages
+  share the explicit denominator of total discovered files; total vs analyzed size, measured
+  duration; coverage ≠ progress; parse/read failures counted separately.
+- **H67/H68 version matrix & opponents**: stable matrix 3.11, 3.12, 3.13, 3.14, 3.15 (TARGET) from
+  devguide lifecycle (fetched 2026-12-17, cached locally); 3.16 excluded by default and only shown
+  via explicit experimental toggle isolated as UNTESTED experimental; per-version independent
+  evaluation of syntax/API/removed-API/declared `requires-python`; actions CHECK / ! / OUT / UNTESTED
+  / HEADS UP (target-only, all other stable versions OUT with complete coverage) / ALL IN
+  (user-selected strategy) / RAISE only from OEP evidence; selectable pixel opponents with full
+  detail panel (lifecycle, verdict, blockers with source locations, rules, target features,
+  declared restrictions, next steps, evidence limitations).
+- **H69 parser + rules**: vendored `@lezer/python@1.1.22` ESM bundle (90,002 bytes, SHA-256
+  `0f6d0b8a627a9d02c9a3798949c2c22b4a010c0064ec48b9c6725d63ed85e747`; bundled @lezer/lr 1.4.14,
+  @lezer/common 1.5.7, @lezer/highlight 1.2.5; MIT; no WASM/eval/CSP change). Same-length
+  preprocessors: PEP 810 lazy imports (validated against local CPython 3.15.0), PEP 750 t-strings
+  (strict code-only mask), and Lezer grammar-gap recovery (bare yield, with-as tuple, match-case
+  fallback with warning). Versioned registry `2026-12-17.drillbit.1`: 34 rules (14 candidate,
+  10 review, 10 blocker) with spec refs, mechanisms, limitations and validation requirements.
+- **H70 checklist**: grouped findings, filters (All/Safe candidates/Review required/Compatibility
+  blockers/Experimental opportunities), per-finding details with rule id, spec link, file:line:col,
+  symbol, current/suggested, min Python, impact area, risk, required validation, limitations and
+  candidate diff; selection + downloadable Markdown modernization plan; patches only for
+  transform-capable rules; original files never modified.
+- **H71 lazy import intelligence**: classifications eager / explicit lazy / `__lazy_modules__`
+  listed / function-deferred / optional-conditional / side-effect-or-unused / dynamic unresolved;
+  three proposed strategies (explicit `lazy import`, compatibility-preserving `__lazy_modules__`
+  list ignored by older interpreters, function-level deferral); explicit whole-module execution and
+  side-effect warnings; proposals bounded to ≤2 diffs per production file; test/example/docs/
+  benchmark paths classified only; side-effect imports never auto-transformed.
+- **H72 static differential analysis**: original vs candidate text without execution (syntax
+  features/required version, AST summary, imports, signatures, rules before/after, compatibility
+  changes, conflicts, SHA-256 hashes, provenance), labelled not functional regression testing;
+  overlapping edits produce conflict status and no combined candidate.
+- **H73/H74 Fuse Preview**: static compatibility matrix, sparse observed import graph + DSM,
+  transformation applicability, conflicts, experiment requirements (5 environments, capabilities,
+  workloads), planning budget labelled as estimate, observed vs inferred separation; exact required
+  statement “Performance model not available — runtime evidence required.”; no fabricated numeric
+  performance gains; checklist uses potential-impact wording.
+- **H75 Precision Engine**: original concentric-ring SVG with four-color suits replacing the drill
+  illustration; rings animate only while real analysis events occur; real processed/total progress
+  and counters; reduced-motion respected; no artificial delay.
+- **H76 persistence v2**: sanitized IndexedDB v2 record includes alias, GitHub revision/commit,
+  summary, dispositions, findings metadata, selected checklist items, compatibility results, rule
+  registry version, differential summaries and reports; open/resume review/export plan/delete/clear/
+  export/restore; sanitized — no raw source, excerpts, candidate diff text or import statements;
+  storage errors visible; browser storage explicitly not a backup.
+- **H77 tiers**: Drill Bit Free · Fuse Preview Free · Fuse Professional from US$ 250 · Fuse ALL IN
+  from US$ 750, presented as contracted experimental services subject to scope/availability; no
+  checkout/payment; free features unrestricted.
+
+### Verification (local)
+
+- Node tests: `node --test tests/importer.test.mjs tests/browser-analysis.test.mjs
+  tests/diagnostic-engine.test.mjs tests/drillbit-engine.test.mjs tests/viewer.test.mjs` →
+  **35/35 PASS** (14 Drill Bit engine tests incl. CPython 3.15 lazy-import oracle check).
+- Playwright H79 local: **114/114 PASS** against `http://127.0.0.1:8741/` (0 console errors);
+  evidence `artifacts/website/functional-tests/h79/h79-results.json`; screenshots in gitignored
+  `artifacts/website/screenshots/h79/` (submission, progress, coverage, interpreter details,
+  checklist, candidate diff, Fuse Preview, saved reports, mobile).
+- H78 controlled fixture mapping: `docs/website/H78-VERIFICATION.md`.
+- Local public-repo pre-qualification (2026-12-17, local preview): freebsd/pytoport COMPLETE
+  (8 files, 4 analyzed, no blockers, `!` opportunities); pallets/click COMPLETE (179 files,
+  107 analyzed, 0 failed, `!` opportunities, no blockers; PEP 701/t-string/LONG false positives
+  found and fixed during audit); Textualize/rich PARTIAL (553 files, 240 analyzed due to GitHub
+  cap, 0 failed, `!` opportunities); controlled lazy fixture 3.11–3.14 OUT syntax / 3.15 HEADS UP.
+- Fixes found during public-repo audit: strict code-only mask for t-string preprocessor
+  (escaped `\t"` no longer false positive); PEP 701 detector accounts for nested format-spec braces;
+  Lezer recovery shims remove false parse failures for bare `yield` and `with ... as (tuple)`;
+  match-case pattern fallback recovery; definition names excluded from legacy-name rules;
+  role-based lazy-import classification.
+
+### Production qualification (H79)
+
+See `artifacts/website/functional-tests/h79-published/` and
+`artifacts/website/functional-tests/h79-public-repos-production/summary.json` added after
+deployment; Lighthouse reports in `artifacts/website/lighthouse/h79-published/` (gitignored).
+
+### Remaining limitations (honest)
+
+- Browser analysis is static only; runtime regression testing, dependency installation,
+  benchmarking and confirmed performance gains require the full Fuse (Core).
+- Lezer 1.1.22 grammar gaps are bridged by documented recovery shims; match-case patterns reached
+  through fallback recovery are not analyzed internally; syntax checks are not CPython compile
+  validation.
+- Package metadata parsing is best-effort; `requires-python` evaluation is major.minor only;
+  legacy-name rules are name-based heuristics.
+- GitHub public import is unauthenticated (rate limits, 240-file / 6 MiB caps); large repos are
+  PARTIAL with explicit `size_limit` ignored reasons.
+- History storage is per-browser IndexedDB, sanitized, not a backup; public evidence publishing and
+  OEP export remain unavailable; PT/ES i18n partial for new surfaces.

@@ -1,0 +1,579 @@
+{
+  "base": "http://127.0.0.1:8741/",
+  "ranAt": "2026-12-17T16:42:00.201Z",
+  "total": 114,
+  "passed": 114,
+  "failed": 0,
+  "results": [
+    {
+      "name": "root is Drill Bit product homepage",
+      "ok": true,
+      "detail": "3lowball Arena — Drill Bit: Submit. Analyze. Modernize."
+    },
+    {
+      "name": "module switch present: Drill Bit (default) + Fuse",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "primary nav preserved (Arena History Catalog About Documentation)",
+      "ok": true,
+      "detail": "Arena,History,Catalog,About,Documentation"
+    },
+    {
+      "name": "old low-quality drill illustration removed; Precision Engine present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "homepage no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "name": "route #fuse renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "route #history renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "route #about renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "route #technology renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "route #research renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "route #funding renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy route #dashboard preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy route #cpu-league preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy route #gpu-league preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy route #compatibility-league preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy route #catalog preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy route #inspector preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy route #calculator preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy route #methodology preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy route #submission-guide preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy route #docs preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy route #analysis preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zero console errors on homepage/routes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "homepage makes only same-origin requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "clean fixture: COMPLETE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "clean fixture: inventory shows 1 files · 100.0% analyzed denominator note",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "clean fixture: Opportunities 0 / rules 0 / blockers 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "clean fixture: all five stable versions CHECK (3.15 target; no 3.16 by default)",
+      "ok": true,
+      "detail": "{\"3.11\":\"CHECK\",\"3.12\":\"CHECK\",\"3.13\":\"CHECK\",\"3.14\":\"CHECK\",\"3.15\":\"CHECK\"}"
+    },
+    {
+      "name": "3.16 excluded from stable matrix by default",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "clean fixture: zero console errors, local-only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "lazy315: report mentions PEP 810 / lazy import",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "lazy315: 3.11–3.14 OUT (syntax requires 3.15)",
+      "ok": true,
+      "detail": "{\"3.11\":\"OUT\",\"3.12\":\"OUT\",\"3.13\":\"OUT\",\"3.14\":\"OUT\",\"3.15\":\"HEADS UP\"}"
+    },
+    {
+      "name": "lazy315: 3.15 TARGET passes static syntax check → HEADS UP (only target eligible)",
+      "ok": true,
+      "detail": "HEADS UP"
+    },
+    {
+      "name": "lazy315: selecting 3.11 shows lifecycle, blocker with file:line, evidence limitations, next steps",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3.15 detail lists target-specific features (PEP 810, PEP 686)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "lazy315: zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "lazycompat: __lazy_modules__ recorded and classified (no LAZY001 candidate)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "lazycompat: compatibility-preserving candidate parses on all five → CHECK",
+      "ok": true,
+      "detail": "{\"3.11\":\"CHECK\",\"3.12\":\"CHECK\",\"3.13\":\"CHECK\",\"3.14\":\"CHECK\",\"3.15\":\"CHECK\"}"
+    },
+    {
+      "name": "lazy classification: init_used.py",
+      "ok": true,
+      "detail": "Used at module top level"
+    },
+    {
+      "name": "lazy classification: side_effect_mod.py",
+      "ok": true,
+      "detail": "Side effect / unused"
+    },
+    {
+      "name": "side-effect import: classified in Lazy Import Intelligence (Side effect / unused) without auto-transform or checklist item",
+      "ok": true,
+      "detail": "checklistItem=false"
+    },
+    {
+      "name": "lazy classification: optional_dep.py",
+      "ok": true,
+      "detail": "Optional/conditional"
+    },
+    {
+      "name": "lazy classification: dynamic_import.py",
+      "ok": true,
+      "detail": "Unresolved dynamic imports"
+    },
+    {
+      "name": "dynamic import uncertainty: verdicts are ! (not CHECK)",
+      "ok": true,
+      "detail": "{\"3.11\":\"!\",\"3.12\":\"!\",\"3.13\":\"!\",\"3.14\":\"!\",\"3.15\":\"!\"}"
+    },
+    {
+      "name": "function-only eager import (single scope): LAZY001 with explicit lazy + __lazy_modules__ + function-level options and candidate diff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "lazy intelligence: notes explain whole-module execution / side effects",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "lazy table distinguishes eager import used only in functions (candidate)",
+      "ok": true,
+      "detail": "3.11 | Security-only | ! | 0 | 0 / 1 | 3.12 | Security-only | ! | 0 | 0 / 1 | 3.13 | Security-only | ! | 0 | 0 / 1 | 3.14 | Stable (bugfix) | ! | 0 | 0 / 1 | 3."
+    },
+    {
+      "name": "lazy fixtures zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "removed APIs: LEG001/LEG002/LEG003/LEG004/DEP001 shown with file:line",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "removed APIs: 3.11 review (!) for scheduled removals, 3.12+ OUT",
+      "ok": true,
+      "detail": "{\"3.11\":\"!\",\"3.12\":\"OUT\",\"3.13\":\"OUT\",\"3.14\":\"OUT\",\"3.15\":\"OUT\"}"
+    },
+    {
+      "name": "3.12 detail lists blockers with source locations (imp, distutils, assertEquals)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "requires fixture: COMPLETE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "requires-python >=3.13,<3.15: OUT 3.11/3.12/3.15, CHECK 3.13/3.14",
+      "ok": true,
+      "detail": "{\"3.11\":\"OUT\",\"3.12\":\"OUT\",\"3.13\":\"CHECK\",\"3.14\":\"CHECK\",\"3.15\":\"OUT\"}"
+    },
+    {
+      "name": "seat detail shows declared dependency restriction from pyproject.toml",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "malformed source: file disposition failed (parse_error), PARTIAL warning state",
+      "ok": true,
+      "detail": "PARTIAL"
+    },
+    {
+      "name": "malformed source: insufficient analysis → UNTESTED for every version (never CHECK)",
+      "ok": true,
+      "detail": "{\"3.11\":\"UNTESTED\",\"3.12\":\"UNTESTED\",\"3.13\":\"UNTESTED\",\"3.14\":\"UNTESTED\",\"3.15\":\"UNTESTED\"}"
+    },
+    {
+      "name": "mixed project: COMPLETE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inventory invariant: analyzed + ignored + metadataOnly + failed + pending = total",
+      "ok": true,
+      "detail": "{\"total\":15,\"a\":6,\"i\":8,\"m\":1,\"f\":0,\"p\":0}"
+    },
+    {
+      "name": "every discovered file has exactly one disposition in inventory",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ignored reasons present: security, venv, cache, generated, unsupported, irrelevant",
+      "ok": true,
+      "detail": "cache,generated_artifact,irrelevant_asset,security_exclusion,unsupported_format,virtual_environment"
+    },
+    {
+      "name": "security-excluded files never analyzed/read (.env, keys/id_rsa absent from analyzed files)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "metadata-only compiled extension recognised",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inventory UI expandable categories and reason breakdown visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "disposition percentages sum to ~100% (shared denominator)",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "name": "zero console errors & local-only (files never transmitted)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overlapping candidates: differential reports conflict (no combined candidate)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Fuse Preview lists potential transformation conflicts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no-opportunity project: explicit 'no applicable modernization items' & no differential generated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no-opportunity project: CHECK across all five stable versions",
+      "ok": true,
+      "detail": "{\"3.11\":\"CHECK\",\"3.12\":\"CHECK\",\"3.13\":\"CHECK\",\"3.14\":\"CHECK\",\"3.15\":\"CHECK\"}"
+    },
+    {
+      "name": "checklist: grouped items with rule ids (ITER001, COL001, COL002, UTF002)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "checklist: filter controls present (safe/review/blocker/experimental)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "filter 'Safe candidates' shows only low-risk candidates",
+      "ok": true,
+      "detail": "ITER001 Use generator expression with any()/all() | COL001 Membership directly on dict instead of dict.keys() | COL002 R"
+    },
+    {
+      "name": "selecting findings updates checklist count and enables plan export",
+      "ok": true,
+      "detail": "2/4 selected"
+    },
+    {
+      "name": "modernization plan export contains selected findings, locations, validation and disclaimer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "finding detail shows rule, spec link, location, suggested, validation, limitations, candidate diff, impact label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patch candidates exported only for transform-capable rules (static suggestion disclaimer)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no fabricated performance numbers (no % faster/improvement/reduction claims)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no RAISE in static flow (seats never RAISE without OEP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "checklist flow zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "oversized file: size_limit ignore reason, partial coverage flagged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "large project: Precision Engine active while analyzing with real counters",
+      "ok": true,
+      "detail": "{\"phase\":\"Evaluating modernization rules\",\"active\":\"true\",\"num\":\"0\",\"state\":\"ANALYZING\"}"
+    },
+    {
+      "name": "large project: cancel → CANCELLED, results hidden, retry enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "large-ish project: measured duration, coverage stats sum invariant, 40 analyzed",
+      "ok": true,
+      "detail": "duration=2094ms"
+    },
+    {
+      "name": "large project zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Fuse default seats: exactly five stable observers (3.11–3.15)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "experimental toggle adds isolated 3.16 labelled EXPERIMENTAL (UNTESTED)",
+      "ok": true,
+      "detail": "{\"exists\":true,\"sub\":\"EXPERIMENTAL\",\"action\":\"UNTESTED\"}"
+    },
+    {
+      "name": "ALL IN is a user-selected strategy (badge ALL IN, selects checklist items, not a compatibility claim)",
+      "ok": true,
+      "detail": "seat=ALL IN checklistBefore=0/1 selected"
+    },
+    {
+      "name": "OEP import: evaluated locally with score recompute and integrity class E2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Fuse seat detail shows OEP evidence block (INCONCLUSIVE, not RAISE)",
+      "ok": true,
+      "detail": "CPython 3.15 · TARGET      ALL INStable (bugfix) · TARGET     Lifecycle: Stable (bugfix) · TARGET · first release 2026-1"
+    },
+    {
+      "name": "Fuse Preview: compatibility matrix, dependency graph/DSM, applicability, experiment plan, budget, performance model unavailable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Fuse Preview: observed vs inferred relationships separated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "product levels: Drill Bit Free · Fuse Preview Free · Fuse Professional from US$250 · Fuse ALL IN from US$750, services caveat, no checkout",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Fuse page zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "history save works (sanitized v2 record)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "history persists after browser refresh and shows project/revision/registry metadata",
+      "ok": true,
+      "detail": "mod.py2026-12-17T16:41:41.258Z · COMPLETE · v2 report · 4 finding(s) · selected 1 · registry 2026-12-17.drillbit.1OpenDe"
+    },
+    {
+      "name": "reopened report restores selected checklist items (resume review)",
+      "ok": true,
+      "detail": "{\"checked\":1,\"count\":\"1/4 selected\"}"
+    },
+    {
+      "name": "reopened report renders inventory/checklist from sanitized summary (no source/candidate diff text)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "history export is format v2 and sanitized (no source/excerpts/candidate diff text)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "selection changes made while reviewing history persist across refresh",
+      "ok": true,
+      "detail": "checked=2"
+    },
+    {
+      "name": "history flow zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile 390: homepage no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "name": "mobile 390: submission completes, results no horizontal overflow",
+      "ok": true,
+      "detail": "{\"st\":\"COMPLETE\",\"sw\":390,\"cw\":390}"
+    },
+    {
+      "name": "mobile zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: Enter on Select files opens picker and selects",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: SUBMIT PROJECT reachable via Tab",
+      "ok": true,
+      "detail": "submit-project"
+    },
+    {
+      "name": "keyboard: submission completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GitHub import: repo queued (existing feature preserved)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GitHub import: repository analyzed with commit revision provenance",
+      "ok": true,
+      "detail": "COMPLETE files=6 commit=621e4974ca"
+    },
+    {
+      "name": "GitHub import: only api.github.com / raw.githubusercontent.com contacted, no credentials",
+      "ok": true,
+      "detail": "api.github.com,raw.githubusercontent.com"
+    },
+    {
+      "name": "ZIP import preserved (deflated archive analyzed; dispositions include ignored/metadata)",
+      "ok": true,
+      "detail": "total=48 files=42"
+    },
+    {
+      "name": "Web Worker failure: falls back to main thread with visible warning and completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Cloudflare unavailable: full pipeline works and product makes zero Worker requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "imported Python content is never executed (file parsed only, no side effects/errors)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no private source transmitted: local flows make zero POST and zero external requests",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

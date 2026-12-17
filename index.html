@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CMR6LfKo+1RT7FfI0+cHVjofAPdHN2f0yKRTOMFyXdg='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://3lowball-arena-api.everton-win32.workers.dev https://api.github.com https://raw.githubusercontent.com; worker-src 'self'; object-src 'none'; base-uri 'self'">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="3lowball Arena — submit a Python project for local-first static pre-screening, Forge and Fuse visualizations, evidence inspection and export. Nothing is uploaded, nothing is executed.">
+  <meta name="description" content="3lowball Arena — Drill Bit: free static modernization report for Python projects (3.11–3.15), explainable checklist, static differential analysis and Fuse Preview. Nothing is uploaded, nothing is executed.">
   <meta name="theme-color" content="#10151E">
   <link rel="canonical" href="https://graomelo.github.io/3lowball-arena/">
   <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://graomelo.github.io/3lowball-arena/">
   <meta property="og:image" content="https://graomelo.github.io/3lowball-arena/assets/brand/og.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <title>3lowball Arena — Submit. Analyze. Visualize. Export.</title>
+  <title>3lowball Arena — Drill Bit: Submit. Analyze. Modernize.</title>
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/landing.css">
@@ -58,11 +58,15 @@
 
   <section id="page-arena" class="page product-page" aria-labelledby="arena-hero-title">
     <div class="product-wrap">
+      <nav class="module-switch" aria-label="Product modules">
+        <a href="#arena" class="module-tab active" data-module="drillbit" aria-current="page"><span class="module-name">DRILL BIT</span><span class="module-sub">&Oslash; 3.15 mm &middot; Static Engineering &middot; Free</span></a>
+        <a href="#fuse" class="module-tab" data-module="fuse"><span class="module-name">FUSE</span><span class="module-sub">3.15 A &middot; Experimental Engineering &middot; Preview + Professional</span></a>
+      </nav>
       <div class="submit-hero">
         <div class="submit-intro">
-          <p class="eyebrow">&#9827; &#9830; &#9829; &#9824; &middot; The lowest valid state wins</p>
+          <p class="eyebrow">&#9827; &#9830; &#9829; &#9824; &middot; DRILL BIT &middot; STATIC ENGINEERING &middot; FREE</p>
           <h1 id="arena-hero-title" class="submit-title"><span data-i18n="hero_submit_1">Submit a Python project.</span><br><span class="accent" data-i18n="hero_submit_2">See the evidence.</span></h1>
-          <p class="submit-sub" data-i18n="submit_sub">Local-first static pre-screen of Python projects, type stubs, notebooks and packaging files. Nothing is uploaded. Nothing is executed.</p>
+          <p class="submit-sub" data-i18n="submit_sub">Drill Bit is the free browser module for Python modernization: static compatibility, explainable findings and an actionable checklist. Nothing is uploaded. Nothing is executed. No install required.</p>
         </div>
         <form id="submit-form" class="submit-card" novalidate>
           <div id="dropzone" class="dropzone" aria-label="Project drop area">
@@ -113,73 +117,52 @@
         <p id="run-message" class="muted small" role="status" aria-live="polite"></p>
       </section>
 
-    <section id="forge-section" class="product-section" aria-labelledby="forge-title">
+    <section id="precision-section" class="product-section" aria-labelledby="precision-title">
       <div class="section-head">
-        <p class="eyebrow">Drill Bit Forge</p>
-        <h2 id="forge-title">Precision before transformation.</h2>
+        <p class="eyebrow">DRILL BIT &middot; PRECISION ENGINE</p>
+        <h2 id="precision-title">Static engineering, honestly measured.</h2>
       </div>
-      <div class="forge-layout">
-        <div class="forge-stage" id="forge-stage" data-state="idle" data-tool="manual">
-          <div class="forge-tools" role="list" aria-label="Drill tool tier (selected automatically from effort)">
-            <span class="tool-chip" data-tool="manual" role="listitem">Manual</span>
-            <span class="tool-chip" data-tool="portable" role="listitem">Portable</span>
-            <span class="tool-chip" data-tool="industrial" role="listitem">Industrial</span>
-            <span class="tool-chip" data-tool="infernal" role="listitem">Infernal</span>
-          </div>
-          <div class="forge-visual" aria-hidden="true">
-            <svg class="forge-svg" viewBox="0 0 160 160" width="160" height="160">
-              <rect x="78" y="0" width="4" height="34" fill="#19212D"/>
-              <rect x="58" y="34" width="44" height="28" rx="5" fill="#19212D" stroke="#3776AB" stroke-width="3"/>
-              <rect x="76" y="62" width="8" height="46" fill="#3776AB" class="forge-shaft"/>
-              <rect x="76" y="108" width="8" height="0" fill="#FFD343" class="forge-shaft-fill" id="forge-shaft-fill"/>
-              <path d="M76 108 L84 108 L86 126 L80 146 L74 126 Z" fill="#D1D5DB" class="forge-bit"/>
-              <rect x="40" y="150" width="80" height="6" rx="3" fill="#19212D" stroke="#2A3648"/>
+      <div class="precision-layout">
+        <div class="precision-stage" id="precision-stage" data-phase="idle" data-active="false">
+          <div class="precision-instrument">
+            <svg viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Precision engine progress indicator">
+              <circle cx="100" cy="100" r="94" class="ring-track"/>
+              <circle cx="100" cy="100" r="94" class="ring-progress" id="precision-progress-ring"/>
+              <g class="ring-rotor r1"><circle cx="100" cy="100" r="78" class="ring-dash"/></g>
+              <g class="ring-rotor r2"><circle cx="100" cy="100" r="62" class="ring-dash2"/></g>
+              <g class="ring-ticks">
+                <text x="100" y="20" text-anchor="middle" class="tick clubs">&#9827;</text>
+                <text x="182" y="105" text-anchor="middle" class="tick diamonds">&#9830;</text>
+                <text x="100" y="190" text-anchor="middle" class="tick hearts">&#9829;</text>
+                <text x="18" y="105" text-anchor="middle" class="tick spades">&#9824;</text>
+              </g>
             </svg>
+            <div class="precision-center"><span id="precision-center-num">0</span><span id="precision-center-den">/ 0</span></div>
           </div>
-          <p class="forge-state" id="forge-state-label" data-state="idle">Idle</p>
-          <div class="forge-heat" aria-hidden="true"><div class="forge-heat-fill" id="forge-heat-fill"></div></div>
-          <p class="muted small" id="forge-tier-note">Tool tier is chosen automatically from transformation effort: Manual ≤3 · Portable 4–9 · Industrial 10–20 · Infernal &gt;20 effort points.</p>
+          <p class="precision-phase" id="precision-phase" data-phase="idle">Idle</p>
+          <p class="precision-sub" id="precision-sub">Awaiting project submission.</p>
+          <div class="precision-metrics">
+            <span><b id="precision-files">0</b> files analyzed</span><span><b id="precision-rules">0</b> rules fired</span><span><b id="precision-blockers">0</b> blockers</span>
+          </div>
         </div>
-        <div class="forge-findings">
-          <h3 class="h-small">Rule findings</h3>
-          <ul id="forge-findings-list" class="forge-list"><li class="muted">Submit a project to start the forge.</li></ul>
+        <div class="precision-findings">
+          <h3 class="h-small">Live rule findings</h3>
+          <ul id="precision-findings-list" class="forge-list"><li class="muted">Submit a project to begin the Drill Bit analysis.</li></ul>
+          <p class="muted small">Rings animate only while real analysis events are occurring. No synthetic progress, no artificial delay.</p>
         </div>
       </div>
     </section>
 
-    <section id="fuse-section" class="product-section" aria-labelledby="fuse-title">
-      <div class="section-head">
-        <p class="eyebrow">Fuse Arena</p>
-        <h2 id="fuse-title">Four streets. Honest verdicts.</h2>
-      </div>
-      <div class="fuse-streets" role="tablist" aria-label="Experimental streets">
-        <button type="button" class="street-btn clubs" role="tab" aria-selected="true" data-street="clubs">♣ Clubs · Pre-flop</button>
-        <button type="button" class="street-btn diamonds" role="tab" aria-selected="false" data-street="diamonds">♦ Diamonds · Flop</button>
-        <button type="button" class="street-btn hearts" role="tab" aria-selected="false" data-street="hearts">♥ Hearts · Turn</button>
-        <button type="button" class="street-btn spades" role="tab" aria-selected="false" data-street="spades">♠ Spades · River</button>
-      </div>
-      <div class="poker-table" id="poker-table" role="group" aria-label="Interpreter opponents"></div>
-      <div id="fuse-verdict" class="verdict-panel" aria-live="polite">
-        <p class="muted">Select an opponent seat to inspect its classification and reason. Static pre-screen never yields RAISE — runtime evidence is required.</p>
-      </div>
-      <div class="fuse-legend" aria-label="Action model and classifications">
-        <p class="small"><strong>Actions:</strong> CHECK · OUT · RAISE · HEADS UP · FOLD · DROP IT · ALL IN &nbsp;|&nbsp; <strong>Classifications:</strong> static compatibility candidate · runtime compatibility · validated compatibility · untested · blocked · incompatible</p>
-      </div>
-      <div class="fuse-oep">
-        <label for="oep-import" class="small"><strong>Import local OEP evidence (optional):</strong> evaluate a packet exported by the Core CLI/TUI in this Arena.</label>
-        <input type="file" id="oep-import" accept=".json,application/json">
-        <p id="fuse-oep-status" class="muted small" role="status" aria-live="polite">No OEP evidence imported. Scores are recomputed locally; competitive scores are never assigned without required evidence.</p>
-      </div>
-    </section>
 
     <section id="results-section" class="product-section" hidden aria-labelledby="results-title">
       <div class="section-head">
         <p class="eyebrow">Report</p>
-        <h2 id="results-title">Analysis report</h2>
+        <h2 id="results-title">Drill Bit report</h2>
       </div>
       <div class="results-actions" role="group" aria-label="Report actions">
         <button type="button" class="btn primary" id="download-report">Download report</button>
         <button type="button" class="btn ghost" id="download-patches" disabled>Download patch candidates</button>
+        <button type="button" class="btn ghost" id="download-plan" disabled>Export modernization plan</button>
         <button type="button" class="btn ghost" id="save-history">Save to History</button>
         <button type="button" class="btn ghost" id="new-analysis">Start another analysis</button>
       </div>
@@ -201,6 +184,51 @@
     </div>
   </section>
 
+
+
+  <section id="page-fuse" class="page product-page" hidden aria-labelledby="fuse-page-title">
+    <div class="product-wrap">
+      <nav class="module-switch" aria-label="Product modules">
+        <a href="#arena" class="module-tab" data-module="drillbit"><span class="module-name">DRILL BIT</span><span class="module-sub">&Oslash; 3.15 mm &middot; Static Engineering &middot; Free</span></a>
+        <a href="#fuse" class="module-tab active" data-module="fuse" aria-current="page"><span class="module-name">FUSE</span><span class="module-sub">3.15 A &middot; Experimental Engineering &middot; Preview + Professional</span></a>
+      </nav>
+      <div class="fuse-head">
+        <p class="eyebrow">FUSE &middot; 3.15 A &middot; EXPERIMENTAL ENGINEERING</p>
+        <h1 id="fuse-page-title" class="page-title">Fuse Arena <span class="badge b-planned" id="fuse-tier-badge">PREVIEW + PROFESSIONAL</span></h1>
+        <p class="lede">Static compatibility matrix, dependency DSM and experimental plan derived from your Drill Bit analysis. Runtime regression, benchmarking and confirmed improvements require the full Fuse (Core) &mdash; nothing is executed in the browser.</p>
+        <p class="small muted" id="fuse-source-note">Run a Drill Bit analysis to populate the Fuse Preview from your project.</p>
+      </div>
+      <section id="fuse-arena" class="product-section" aria-labelledby="fuse-title">
+        <div class="section-head"><p class="eyebrow">INTERPRETER TABLE</p><h2 id="fuse-title">Explainable interpreter opponents</h2></div>
+        <p class="small muted">Stable matrix: Python 3.11&ndash;3.15 &middot; Python 3.15 is the target. Experimental versions are excluded by default and isolated from stable results.</p>
+        <div class="poker-table" id="poker-table" role="group" aria-label="Interpreter opponents"></div>
+        <label class="experimental-toggle small" id="experimental-wrap"><input type="checkbox" id="include-experimental"> Include experimental Python 3.16 (in development &mdash; isolated from the stable matrix)</label>
+        <div id="fuse-verdict" class="verdict-panel" aria-live="polite"><p class="muted">Select an interpreter seat to inspect its lifecycle, verdict, blockers, opportunities and evidence limitations. Static analysis alone never yields RAISE.</p></div>
+        <p class="muted small fuse-legend"><strong>Actions:</strong> CHECK = no detected static incompatibility in analyzed scope &middot; <b>!</b> = review required / opportunity / uncertainty &middot; OUT = identified static incompatibility &middot; ALL IN = user-selected deep migration strategy &middot; UNTESTED = insufficient analysis &middot; HEADS UP = only the target remains eligible with sufficient evidence &middot; RAISE = confirmed improvement under Fuse/OEP evidence requirements only.</p>
+        <div class="fuse-oep">
+          <label for="oep-import" class="small"><strong>Import local OEP evidence (optional):</strong> evaluate a packet exported by the Core CLI/TUI.</label>
+          <input type="file" id="oep-import" accept=".json,application/json">
+          <p id="fuse-oep-status" class="muted small" role="status" aria-live="polite">No OEP evidence imported. Scores are recomputed locally; competitive scores are never assigned without required evidence.</p>
+        </div>
+      </section>
+      <section id="fuse-preview" class="product-section" aria-labelledby="fuse-preview-title">
+        <p class="eyebrow">FUSE PREVIEW &mdash; FREE</p>
+        <h2 id="fuse-preview-title">Experimental plan (static)</h2>
+        <div id="fuse-preview-body"><p class="muted">No Drill Bit analysis yet. Submit a project in the <a class="text-link" href="#arena">Arena</a> to build the preview.</p></div>
+      </section>
+      <section id="fuse-services" class="product-section" aria-labelledby="fuse-services-title">
+        <p class="eyebrow">PRODUCT LEVELS &amp; SERVICES</p>
+        <h2 id="fuse-services-title">Drill Bit free. Fuse Preview free. Professional validation optional.</h2>
+        <div class="tier-grid">
+          <div class="tier-card"><h3>Drill Bit</h3><p class="tier-price">Free</p><p>Browser-based modernization diagnosis, compatibility findings and interactive checklist.</p></div>
+          <div class="tier-card"><h3>Fuse Preview</h3><p class="tier-price">Free</p><p>Static differential analysis, dependency DSM and experimental plan.</p></div>
+          <div class="tier-card"><h3>Fuse Professional</h3><p class="tier-price">from US$ 250</p><p>Contracted experimental validation: multi-version regression testing, profiling, benchmarks and optimization assessment.</p></div>
+          <div class="tier-card"><h3>Fuse ALL IN</h3><p class="tier-price">from US$ 750</p><p>Deep migration strategy, experimental optimization and Minimal Valid Patch.</p></div>
+        </div>
+        <p class="muted small">Experimental service pricing suggested for contracted services, subject to execution capacity, availability and agreed scope &mdash; it is not an automated commercial product. No checkout or payment processing exists on this website. Drill Bit and Fuse Preview remain free.</p>
+      </section>
+    </div>
+  </section>
 
   <section id="page-history" class="page" hidden aria-labelledby="history-title">
     <div class="product-wrap">

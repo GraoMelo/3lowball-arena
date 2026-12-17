@@ -1,0 +1,1489 @@
+{
+  "format": "3lowball-arena-report/2",
+  "generator": "3lowball Arena — Drill Bit (browser local static pre-screen)",
+  "disclaimer": "Static analysis only. Not OEP evidence; no competitive Lowball Score; no confirmed performance gains. Runtime validation pending Fuse.",
+  "report": {
+    "format": "3lowball-arena-report/2",
+    "id": "bdeda697-2272-45e7-9dbd-33b018032aed",
+    "timestamp": "2026-12-17T16:41:21.995Z",
+    "alias": "folder:mixed",
+    "source": "folder",
+    "state": "COMPLETE",
+    "revision": null,
+    "provenance": {
+      "source": "folder",
+      "revision": null,
+      "parser": "@lezer/python@1.1.22",
+      "preprocessors": "PEP 810 lazy import / PEP 750 t-strings (same-length, validated against CPython 3.15.0 locally)",
+      "registry_version": "2026-12-17.drillbit.1",
+      "versions_source": "https://devguide.python.org/versions/",
+      "versions_fetched_at": "2026-12-17"
+    },
+    "summary": {
+      "discovered": 15,
+      "analyzed": 6,
+      "ignored": 8,
+      "metadataOnly": 1,
+      "failed": 0,
+      "pending": 0,
+      "lines": 12,
+      "totalProjectBytes": 633,
+      "analyzedSourceBytes": 477,
+      "durationMs": 133,
+      "rulesTriggered": 1,
+      "candidateCount": 1,
+      "reviewCount": 0,
+      "blockerCount": 0,
+      "requiresReviewCount": 0,
+      "opportunitiesCount": 1,
+      "limitsHit": false,
+      "ignoredByReason": {
+        "security_exclusion": {
+          "label": "Security exclusion (credentials / private keys / env files)",
+          "count": 2,
+          "bytes": 41
+        },
+        "unsupported_format": {
+          "label": "Unsupported format",
+          "count": 1,
+          "bytes": 10
+        },
+        "irrelevant_asset": {
+          "label": "Irrelevant project asset",
+          "count": 2,
+          "bytes": 68
+        },
+        "cache": {
+          "label": "Cache directory",
+          "count": 1,
+          "bytes": 4
+        },
+        "generated_artifact": {
+          "label": "Generated artifact",
+          "count": 1,
+          "bytes": 11
+        },
+        "virtual_environment": {
+          "label": "Virtual environment",
+          "count": 1,
+          "bytes": 13
+        }
+      }
+    },
+    "dispositions": {
+      "total": 15,
+      "analyzed": 6,
+      "ignored": 8,
+      "metadataOnly": 1,
+      "failed": 0,
+      "pending": 0,
+      "ignoredByReason": {
+        "security_exclusion": {
+          "label": "Security exclusion (credentials / private keys / env files)",
+          "count": 2,
+          "bytes": 41
+        },
+        "unsupported_format": {
+          "label": "Unsupported format",
+          "count": 1,
+          "bytes": 10
+        },
+        "irrelevant_asset": {
+          "label": "Irrelevant project asset",
+          "count": 2,
+          "bytes": 68
+        },
+        "cache": {
+          "label": "Cache directory",
+          "count": 1,
+          "bytes": 4
+        },
+        "generated_artifact": {
+          "label": "Generated artifact",
+          "count": 1,
+          "bytes": 11
+        },
+        "virtual_environment": {
+          "label": "Virtual environment",
+          "count": 1,
+          "bytes": 13
+        }
+      },
+      "failedFiles": []
+    },
+    "inventory": [
+      {
+        "path": "mixed/.env",
+        "disposition": "ignored",
+        "reasonCode": "security_exclusion",
+        "reason": "credential/private/env file excluded by default (never read)",
+        "size": 19,
+        "category": "ignored"
+      },
+      {
+        "path": "mixed/data.csv",
+        "disposition": "ignored",
+        "reasonCode": "unsupported_format",
+        "reason": "unsupported file format",
+        "size": 10,
+        "category": "ignored"
+      },
+      {
+        "path": "mixed/Dockerfile",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 23,
+        "category": "config",
+        "failureReason": null
+      },
+      {
+        "path": "mixed/notebook.ipynb",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 286,
+        "category": "notebook",
+        "failureReason": null
+      },
+      {
+        "path": "mixed/pyproject.toml",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 84,
+        "category": "packaging",
+        "failureReason": null
+      },
+      {
+        "path": "mixed/README.md",
+        "disposition": "ignored",
+        "reasonCode": "irrelevant_asset",
+        "reason": "documentation/media/text asset excluded as irrelevant",
+        "size": 17,
+        "category": "ignored"
+      },
+      {
+        "path": "mixed/requirements.txt",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 16,
+        "category": "packaging",
+        "failureReason": null
+      },
+      {
+        "path": "mixed/__pycache__/cached.pyc",
+        "disposition": "ignored",
+        "reasonCode": "cache",
+        "reason": "cache directory excluded by default",
+        "size": 4,
+        "category": "ignored"
+      },
+      {
+        "path": "mixed/lib/ext.so",
+        "disposition": "metadata_only",
+        "reasonCode": null,
+        "reason": "compiled extension (metadata only, never loaded)",
+        "size": 9,
+        "category": "compiled"
+      },
+      {
+        "path": "mixed/keys/id_rsa",
+        "disposition": "ignored",
+        "reasonCode": "security_exclusion",
+        "reason": "credential/private/env file excluded by default (never read)",
+        "size": 22,
+        "category": "ignored"
+      },
+      {
+        "path": "mixed/dist/generated.py",
+        "disposition": "ignored",
+        "reasonCode": "generated_artifact",
+        "reason": "build/generated directory excluded by default",
+        "size": 11,
+        "category": "ignored"
+      },
+      {
+        "path": "mixed/assets/logo.png",
+        "disposition": "ignored",
+        "reasonCode": "irrelevant_asset",
+        "reason": "documentation/media/text asset excluded as irrelevant",
+        "size": 51,
+        "category": "ignored"
+      },
+      {
+        "path": "mixed/app/main.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 55,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "mixed/app/__init__.py",
+        "disposition": "analyzed",
+        "reasonCode": null,
+        "reason": null,
+        "size": 13,
+        "category": "python",
+        "failureReason": null
+      },
+      {
+        "path": "mixed/.venv/lib/python3.15/site-packages/venvmod.py",
+        "disposition": "ignored",
+        "reasonCode": "virtual_environment",
+        "reason": "virtual environment directory excluded by default",
+        "size": 13,
+        "category": "ignored"
+      }
+    ],
+    "files": [
+      {
+        "path": "mixed/lib/ext.so",
+        "category": "compiled",
+        "ok": true,
+        "metadataOnly": true,
+        "status": "metadata",
+        "bytes": 9,
+        "lines": null,
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "analyzeKind": "compiled",
+        "differential": null,
+        "lazyAnalysis": null
+      },
+      {
+        "path": "mixed/Dockerfile",
+        "category": "config",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "manifest",
+        "failureReason": null,
+        "bytes": 23,
+        "sourceBytes": 23,
+        "lines": 1,
+        "metrics": {
+          "bytes": 23,
+          "lines": 1,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 21
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": []
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "mixed/notebook.ipynb",
+        "category": "notebook",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "notebook",
+        "failureReason": null,
+        "bytes": 286,
+        "sourceBytes": 286,
+        "lines": 3,
+        "metrics": {
+          "bytes": 37,
+          "lines": 3,
+          "blank": 1,
+          "commentLike": 1,
+          "leadingTab": 0,
+          "maxLineLength": 25
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {
+          "notebookCells": 2,
+          "codeCells": 1,
+          "kernel": "python3",
+          "language": "python"
+        }
+      },
+      {
+        "path": "mixed/pyproject.toml",
+        "category": "packaging",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "manifest",
+        "failureReason": null,
+        "bytes": 84,
+        "sourceBytes": 84,
+        "lines": 4,
+        "metrics": {
+          "bytes": 84,
+          "lines": 4,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 27
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": []
+        },
+        "differential": null,
+        "dependencies": [
+          {
+            "name": "click",
+            "spec": "click>=8",
+            "source": "pyproject.toml dependencies"
+          }
+        ],
+        "requiresPython": ">=3.11",
+        "extra": {
+          "project": "mixed"
+        }
+      },
+      {
+        "path": "mixed/requirements.txt",
+        "category": "packaging",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "manifest",
+        "failureReason": null,
+        "bytes": 16,
+        "sourceBytes": 16,
+        "lines": 1,
+        "metrics": {
+          "bytes": 16,
+          "lines": 1,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 14
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": []
+        },
+        "differential": null,
+        "dependencies": [
+          {
+            "name": "requests",
+            "spec": "requests>=2.31",
+            "source": "requirements"
+          }
+        ],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "mixed/app/main.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 55,
+        "sourceBytes": 55,
+        "lines": 2,
+        "metrics": {
+          "bytes": 55,
+          "lines": 2,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 28
+        },
+        "findings": [
+          {
+            "id": "UTF001",
+            "rule": "UTF001",
+            "title": "Add explicit encoding to text open()",
+            "family": "UTF-8",
+            "spec": "Python docs: open() default encoding is locale-dependent (UTF-8 mode default from 3.15)",
+            "spec_url": "https://docs.python.org/3/library/functions.html#open",
+            "kind": "candidate",
+            "risk": "LOW",
+            "group": "compatibility",
+            "impact_area": "Compatibility",
+            "detection": "ast",
+            "min_required_python": null,
+            "transform_min_python": null,
+            "validation": [
+              "tests"
+            ],
+            "limitations": "Only calls named open() are detected; openers wrapped in helpers or opened with **kwargs are skipped. Binary modes are excluded.",
+            "line": 2,
+            "column": 12,
+            "from": 36,
+            "to": 46,
+            "symbol": "open",
+            "current": "open(path)",
+            "suggested": "Pass encoding='utf-8' explicitly for text-mode open().",
+            "detail": "Text-mode open() without explicit encoding depends on the locale (3.15 switches to UTF-8 mode by default; explicit is still safer).",
+            "symbol_info": {
+              "call": "open(path)"
+            },
+            "edits": [
+              {
+                "start": 45,
+                "end": 45,
+                "replacement": ", encoding='utf-8'"
+              }
+            ],
+            "transformation": "insert encoding='utf-8'",
+            "path": "mixed/app/main.py",
+            "key": "mixed/app/main.py#UTF001#2#12#0",
+            "change_before": "    return open(path).read()\r",
+            "change_after": "    return open(path, encoding='utf-8').read()\r",
+            "change_line": 2
+          }
+        ],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": {
+          "status": "candidate_generated",
+          "file": "mixed/app/main.py",
+          "label": "STATIC DIFFERENTIAL ANALYSIS — compares original and candidate text without executing code; NOT functional regression testing",
+          "originalHash": "b82bf7a3af28627eee549024672330e76d637232cab2ff0d5fe679abc416fdac",
+          "candidateHash": "dfd2d0531ed102c8bcef761da21cf92520922afe120c69646770a2d4f39d12b5",
+          "syntax": {
+            "original": {
+              "ok": true,
+              "required": "3.0",
+              "features": []
+            },
+            "candidate": {
+              "ok": true,
+              "required": "3.0",
+              "features": []
+            }
+          },
+          "summary": {
+            "original": {
+              "nodeCount": 27,
+              "functions": [
+                "load"
+              ],
+              "classes": [],
+              "typeAliases": [],
+              "imports": 0
+            },
+            "candidate": {
+              "nodeCount": 31,
+              "functions": [
+                "load"
+              ],
+              "classes": [],
+              "typeAliases": [],
+              "imports": 0
+            }
+          },
+          "compatibilityBefore": {
+            "3.11": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.12": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.13": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.14": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.15": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            }
+          },
+          "compatibilityAfter": {
+            "3.11": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.12": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.13": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.14": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            },
+            "3.15": {
+              "status": "COMPATIBLE_STATIC",
+              "reasons": []
+            }
+          },
+          "compatibilityChanges": [],
+          "findingsBefore": {
+            "UTF001": 1
+          },
+          "findingsAfter": {},
+          "changes": [
+            {
+              "area": "public_signatures",
+              "detail": "no public function/class/type signature changes detected"
+            },
+            {
+              "area": "ast_structure",
+              "detail": "nodes 27 → 31; functions 1 → 1; classes 0 → 0; type aliases 0 → 0"
+            },
+            {
+              "area": "rules",
+              "detail": "before: {\"UTF001\":1}; after: {}"
+            }
+          ],
+          "conflicts": [],
+          "provenance": {
+            "file": "mixed/app/main.py",
+            "appliedRules": [
+              "UTF001"
+            ],
+            "editCount": 1
+          }
+        },
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      },
+      {
+        "path": "mixed/app/__init__.py",
+        "category": "python",
+        "ok": true,
+        "metadataOnly": false,
+        "status": "analyzed",
+        "analyzeKind": "python",
+        "failureReason": null,
+        "bytes": 13,
+        "sourceBytes": 13,
+        "lines": 1,
+        "metrics": {
+          "bytes": 13,
+          "lines": 1,
+          "blank": 0,
+          "commentLike": 0,
+          "leadingTab": 0,
+          "maxLineLength": 11
+        },
+        "findings": [],
+        "imports": [],
+        "features": [],
+        "parse": {
+          "ok": true,
+          "errors": [],
+          "parser": {
+            "name": "@lezer/python",
+            "version": "1.1.22",
+            "bundled": [
+              "@lezer/lr 1.4.14",
+              "@lezer/common 1.5.7",
+              "@lezer/highlight 1.2.5"
+            ],
+            "license": "MIT",
+            "grammar_note": "Lezer error-tolerant Python grammar 1.1.22. Same-length span-preserving preprocessors: PEP 810 lazy import/from, PEP 750 t-strings (strict code-only mask prevents escape false positives), bare-yield recovery, with-as tuple recovery, and match-case pattern recovery when an initial parse fails. Validated against CPython 3.15.0 locally for lazy imports/t-strings. Not a CPython compile oracle; match-case patterns handled by fallback recovery are not analyzed internally."
+          }
+        },
+        "lazyAnalysis": {
+          "entries": [],
+          "dynamicImports": [],
+          "lazyModules": [],
+          "candidateCount": 0,
+          "proposedCount": 0,
+          "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default; additional single-scope candidates stay classified with proposed=false"
+        },
+        "differential": null,
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {}
+      }
+    ],
+    "findings": [
+      {
+        "id": "UTF001",
+        "rule": "UTF001",
+        "title": "Add explicit encoding to text open()",
+        "family": "UTF-8",
+        "spec": "Python docs: open() default encoding is locale-dependent (UTF-8 mode default from 3.15)",
+        "spec_url": "https://docs.python.org/3/library/functions.html#open",
+        "kind": "candidate",
+        "risk": "LOW",
+        "group": "compatibility",
+        "impact_area": "Compatibility",
+        "detection": "ast",
+        "min_required_python": null,
+        "transform_min_python": null,
+        "validation": [
+          "tests"
+        ],
+        "limitations": "Only calls named open() are detected; openers wrapped in helpers or opened with **kwargs are skipped. Binary modes are excluded.",
+        "line": 2,
+        "column": 12,
+        "from": 36,
+        "to": 46,
+        "symbol": "open",
+        "current": "open(path)",
+        "suggested": "Pass encoding='utf-8' explicitly for text-mode open().",
+        "detail": "Text-mode open() without explicit encoding depends on the locale (3.15 switches to UTF-8 mode by default; explicit is still safer).",
+        "symbol_info": {
+          "call": "open(path)"
+        },
+        "edits": [
+          {
+            "start": 45,
+            "end": 45,
+            "replacement": ", encoding='utf-8'"
+          }
+        ],
+        "transformation": "insert encoding='utf-8'",
+        "path": "mixed/app/main.py",
+        "key": "mixed/app/main.py#UTF001#2#12#0",
+        "change_before": "    return open(path).read()\r",
+        "change_after": "    return open(path, encoding='utf-8').read()\r",
+        "change_line": 2
+      }
+    ],
+    "rules": [
+      {
+        "rule": "UTF001",
+        "id": "UTF001",
+        "title": "Add explicit encoding to text open()",
+        "family": "UTF-8",
+        "kind": "candidate",
+        "risk": "LOW",
+        "group": "compatibility",
+        "impact_area": "Compatibility",
+        "spec_url": "https://docs.python.org/3/library/functions.html#open",
+        "detection": "ast",
+        "count": 1
+      }
+    ],
+    "candidates": [
+      {
+        "path": "mixed/app/main.py",
+        "line": 2,
+        "rule": "UTF001",
+        "before": "    return open(path).read()\r",
+        "after": "    return open(path, encoding='utf-8').read()\r",
+        "findingKey": "mixed/app/main.py#UTF001#2#12#0"
+      }
+    ],
+    "blocked": [],
+    "dependencies": [
+      {
+        "name": "click",
+        "spec": "click>=8",
+        "source": "pyproject.toml dependencies",
+        "path": "mixed/pyproject.toml"
+      },
+      {
+        "name": "requests",
+        "spec": "requests>=2.31",
+        "source": "requirements",
+        "path": "mixed/requirements.txt"
+      }
+    ],
+    "importsSummary": [],
+    "dsm": {
+      "nodes": [
+        "notebook.ipynb",
+        "main",
+        "__init__"
+      ],
+      "matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "edges": [],
+      "outDegree": [
+        0,
+        0,
+        0
+      ],
+      "inDegree": [
+        0,
+        0,
+        0
+      ],
+      "topologicalOrder": [
+        "__init__",
+        "main",
+        "notebook.ipynb"
+      ],
+      "cyclicModules": [],
+      "reachability": [
+        {
+          "module": "notebook.ipynb",
+          "reaches": 0
+        },
+        {
+          "module": "main",
+          "reaches": 0
+        },
+        {
+          "module": "__init__",
+          "reaches": 0
+        }
+      ]
+    },
+    "compatibility": {
+      "schema_version": "1.0",
+      "policy_source": "https://devguide.python.org/versions/",
+      "policy_fetched_at": "2026-12-17",
+      "target": "3.15",
+      "stable_matrix": [
+        "3.11",
+        "3.12",
+        "3.13",
+        "3.14",
+        "3.15"
+      ],
+      "rows": [
+        {
+          "version": "3.11",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "security",
+            "status_label": "Security-only",
+            "first_release": "2022-10-24",
+            "eol": "2027-10",
+            "pep": "PEP 664",
+            "note": "Security fixes only."
+          },
+          "status": "!",
+          "action": "!",
+          "headsUp": false,
+          "blockers": [],
+          "declaredExcluded": [],
+          "declaredSatisfied": [
+            {
+              "path": "mixed/pyproject.toml",
+              "spec": ">=3.11"
+            }
+          ],
+          "reviewItems": [],
+          "opportunities": [
+            {
+              "rule": "UTF001",
+              "path": "mixed/app/main.py",
+              "line": 2,
+              "title": "Add explicit encoding to text open()",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            }
+          ],
+          "uncertainty": [],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 3,
+            "filesDiscovered": 15,
+            "coverageComplete": true,
+            "dispositions": {
+              "total": 15,
+              "analyzed": 6,
+              "ignored": 8,
+              "metadataOnly": 1,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "security_exclusion": {
+                  "label": "Security exclusion (credentials / private keys / env files)",
+                  "count": 2,
+                  "bytes": 41
+                },
+                "unsupported_format": {
+                  "label": "Unsupported format",
+                  "count": 1,
+                  "bytes": 10
+                },
+                "irrelevant_asset": {
+                  "label": "Irrelevant project asset",
+                  "count": 2,
+                  "bytes": 68
+                },
+                "cache": {
+                  "label": "Cache directory",
+                  "count": 1,
+                  "bytes": 4
+                },
+                "generated_artifact": {
+                  "label": "Generated artifact",
+                  "count": 1,
+                  "bytes": 11
+                },
+                "virtual_environment": {
+                  "label": "Virtual environment",
+                  "count": 1,
+                  "bytes": 13
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": false
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.12",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "security",
+            "status_label": "Security-only",
+            "first_release": "2023-10-02",
+            "eol": "2028-10",
+            "pep": "PEP 693",
+            "note": "Security fixes only."
+          },
+          "status": "!",
+          "action": "!",
+          "headsUp": false,
+          "blockers": [],
+          "declaredExcluded": [],
+          "declaredSatisfied": [
+            {
+              "path": "mixed/pyproject.toml",
+              "spec": ">=3.11"
+            }
+          ],
+          "reviewItems": [],
+          "opportunities": [
+            {
+              "rule": "UTF001",
+              "path": "mixed/app/main.py",
+              "line": 2,
+              "title": "Add explicit encoding to text open()",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            }
+          ],
+          "uncertainty": [],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 3,
+            "filesDiscovered": 15,
+            "coverageComplete": true,
+            "dispositions": {
+              "total": 15,
+              "analyzed": 6,
+              "ignored": 8,
+              "metadataOnly": 1,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "security_exclusion": {
+                  "label": "Security exclusion (credentials / private keys / env files)",
+                  "count": 2,
+                  "bytes": 41
+                },
+                "unsupported_format": {
+                  "label": "Unsupported format",
+                  "count": 1,
+                  "bytes": 10
+                },
+                "irrelevant_asset": {
+                  "label": "Irrelevant project asset",
+                  "count": 2,
+                  "bytes": 68
+                },
+                "cache": {
+                  "label": "Cache directory",
+                  "count": 1,
+                  "bytes": 4
+                },
+                "generated_artifact": {
+                  "label": "Generated artifact",
+                  "count": 1,
+                  "bytes": 11
+                },
+                "virtual_environment": {
+                  "label": "Virtual environment",
+                  "count": 1,
+                  "bytes": 13
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": false
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.13",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "security",
+            "status_label": "Security-only",
+            "first_release": "2024-10-07",
+            "eol": "2029-10",
+            "pep": "PEP 719",
+            "note": "Security fixes only."
+          },
+          "status": "!",
+          "action": "!",
+          "headsUp": false,
+          "blockers": [],
+          "declaredExcluded": [],
+          "declaredSatisfied": [
+            {
+              "path": "mixed/pyproject.toml",
+              "spec": ">=3.11"
+            }
+          ],
+          "reviewItems": [],
+          "opportunities": [
+            {
+              "rule": "UTF001",
+              "path": "mixed/app/main.py",
+              "line": 2,
+              "title": "Add explicit encoding to text open()",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            }
+          ],
+          "uncertainty": [],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 3,
+            "filesDiscovered": 15,
+            "coverageComplete": true,
+            "dispositions": {
+              "total": 15,
+              "analyzed": 6,
+              "ignored": 8,
+              "metadataOnly": 1,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "security_exclusion": {
+                  "label": "Security exclusion (credentials / private keys / env files)",
+                  "count": 2,
+                  "bytes": 41
+                },
+                "unsupported_format": {
+                  "label": "Unsupported format",
+                  "count": 1,
+                  "bytes": 10
+                },
+                "irrelevant_asset": {
+                  "label": "Irrelevant project asset",
+                  "count": 2,
+                  "bytes": 68
+                },
+                "cache": {
+                  "label": "Cache directory",
+                  "count": 1,
+                  "bytes": 4
+                },
+                "generated_artifact": {
+                  "label": "Generated artifact",
+                  "count": 1,
+                  "bytes": 11
+                },
+                "virtual_environment": {
+                  "label": "Virtual environment",
+                  "count": 1,
+                  "bytes": 13
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": false
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.14",
+          "target": false,
+          "experimental": false,
+          "lifecycle": {
+            "status": "bugfix",
+            "status_label": "Stable (bugfix)",
+            "first_release": "2025-10-07",
+            "eol": "2030-10",
+            "pep": "PEP 745",
+            "note": "Stable release; bug and security fixes."
+          },
+          "status": "!",
+          "action": "!",
+          "headsUp": false,
+          "blockers": [],
+          "declaredExcluded": [],
+          "declaredSatisfied": [
+            {
+              "path": "mixed/pyproject.toml",
+              "spec": ">=3.11"
+            }
+          ],
+          "reviewItems": [],
+          "opportunities": [
+            {
+              "rule": "UTF001",
+              "path": "mixed/app/main.py",
+              "line": 2,
+              "title": "Add explicit encoding to text open()",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            }
+          ],
+          "uncertainty": [],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 3,
+            "filesDiscovered": 15,
+            "coverageComplete": true,
+            "dispositions": {
+              "total": 15,
+              "analyzed": 6,
+              "ignored": 8,
+              "metadataOnly": 1,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "security_exclusion": {
+                  "label": "Security exclusion (credentials / private keys / env files)",
+                  "count": 2,
+                  "bytes": 41
+                },
+                "unsupported_format": {
+                  "label": "Unsupported format",
+                  "count": 1,
+                  "bytes": 10
+                },
+                "irrelevant_asset": {
+                  "label": "Irrelevant project asset",
+                  "count": 2,
+                  "bytes": 68
+                },
+                "cache": {
+                  "label": "Cache directory",
+                  "count": 1,
+                  "bytes": 4
+                },
+                "generated_artifact": {
+                  "label": "Generated artifact",
+                  "count": 1,
+                  "bytes": 11
+                },
+                "virtual_environment": {
+                  "label": "Virtual environment",
+                  "count": 1,
+                  "bytes": 13
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": false
+            }
+          },
+          "targetFeatures": [],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        },
+        {
+          "version": "3.15",
+          "target": true,
+          "experimental": false,
+          "lifecycle": {
+            "status": "bugfix",
+            "status_label": "Stable (bugfix) · TARGET",
+            "first_release": "2026-10-09",
+            "eol": "2031-10",
+            "pep": "PEP 790",
+            "note": "Current stable release and 3lowball target."
+          },
+          "status": "!",
+          "action": "!",
+          "headsUp": false,
+          "blockers": [],
+          "declaredExcluded": [],
+          "declaredSatisfied": [
+            {
+              "path": "mixed/pyproject.toml",
+              "spec": ">=3.11"
+            }
+          ],
+          "reviewItems": [],
+          "opportunities": [
+            {
+              "rule": "UTF001",
+              "path": "mixed/app/main.py",
+              "line": 2,
+              "title": "Add explicit encoding to text open()",
+              "kind": "candidate",
+              "risk": "LOW",
+              "impact_area": "Compatibility"
+            }
+          ],
+          "uncertainty": [],
+          "dynamicImports": [],
+          "scope": {
+            "filesAnalyzed": 3,
+            "filesDiscovered": 15,
+            "coverageComplete": true,
+            "dispositions": {
+              "total": 15,
+              "analyzed": 6,
+              "ignored": 8,
+              "metadataOnly": 1,
+              "failed": 0,
+              "pending": 0,
+              "ignoredByReason": {
+                "security_exclusion": {
+                  "label": "Security exclusion (credentials / private keys / env files)",
+                  "count": 2,
+                  "bytes": 41
+                },
+                "unsupported_format": {
+                  "label": "Unsupported format",
+                  "count": 1,
+                  "bytes": 10
+                },
+                "irrelevant_asset": {
+                  "label": "Irrelevant project asset",
+                  "count": 2,
+                  "bytes": 68
+                },
+                "cache": {
+                  "label": "Cache directory",
+                  "count": 1,
+                  "bytes": 4
+                },
+                "generated_artifact": {
+                  "label": "Generated artifact",
+                  "count": 1,
+                  "bytes": 11
+                },
+                "virtual_environment": {
+                  "label": "Virtual environment",
+                  "count": 1,
+                  "bytes": 13
+                }
+              },
+              "failedFiles": [],
+              "limitsHit": false
+            }
+          },
+          "targetFeatures": [
+            {
+              "id": "pep810",
+              "label": "PEP 810 — explicit lazy imports (`lazy import`) and `__lazy_modules__` compatibility mechanism",
+              "spec_url": "https://peps.python.org/pep-0810/"
+            },
+            {
+              "id": "pep686",
+              "label": "PEP 686 — UTF-8 mode enabled by default",
+              "spec_url": "https://peps.python.org/pep-0686/"
+            }
+          ],
+          "limitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ],
+          "nextSteps": [
+            "Review 1 modernization checklist item(s) applicable to this evaluation.",
+            "Target-specific capabilities available: PEP810, PEP686.",
+            "Validate runtime compatibility and performance with the full Fuse (Core) before claiming runtime compatibility or RAISE."
+          ],
+          "evidenceLimitations": [
+            "Static analysis only: Lezer 1.1.22 grammar + PEP 810/PEP 750 preprocessors; syntax checks are not CPython compile validation.",
+            "Runtime compatibility is UNTESTED in the browser; runtime evidence requires the full Fuse (Core)."
+          ]
+        }
+      ],
+      "declared": [
+        {
+          "file": "mixed/pyproject.toml",
+          "spec": ">=3.11",
+          "known": true,
+          "results": {
+            "3.11": true,
+            "3.12": true,
+            "3.13": true,
+            "3.14": true,
+            "3.15": true
+          }
+        }
+      ],
+      "coverageComplete": true,
+      "analyzedFiles": 3
+    },
+    "lazySummary": {
+      "entries": [],
+      "dynamicImports": [],
+      "lazyModules": [],
+      "candidateCount": 0,
+      "proposedCount": 0,
+      "proposalPolicy": "up to 2 candidate diffs per production file; test/example/docs/benchmark paths are classified in the table but no checklist diff is proposed by default"
+    },
+    "differentials": [
+      {
+        "status": "candidate_generated",
+        "file": "mixed/app/main.py",
+        "label": "STATIC DIFFERENTIAL ANALYSIS — compares original and candidate text without executing code; NOT functional regression testing",
+        "originalHash": "b82bf7a3af28627eee549024672330e76d637232cab2ff0d5fe679abc416fdac",
+        "candidateHash": "dfd2d0531ed102c8bcef761da21cf92520922afe120c69646770a2d4f39d12b5",
+        "syntax": {
+          "original": {
+            "ok": true,
+            "required": "3.0",
+            "features": []
+          },
+          "candidate": {
+            "ok": true,
+            "required": "3.0",
+            "features": []
+          }
+        },
+        "summary": {
+          "original": {
+            "nodeCount": 27,
+            "functions": [
+              "load"
+            ],
+            "classes": [],
+            "typeAliases": [],
+            "imports": 0
+          },
+          "candidate": {
+            "nodeCount": 31,
+            "functions": [
+              "load"
+            ],
+            "classes": [],
+            "typeAliases": [],
+            "imports": 0
+          }
+        },
+        "compatibilityBefore": {
+          "3.11": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.12": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.13": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.14": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.15": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          }
+        },
+        "compatibilityAfter": {
+          "3.11": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.12": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.13": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.14": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          },
+          "3.15": {
+            "status": "COMPATIBLE_STATIC",
+            "reasons": []
+          }
+        },
+        "compatibilityChanges": [],
+        "findingsBefore": {
+          "UTF001": 1
+        },
+        "findingsAfter": {},
+        "changes": [
+          {
+            "area": "public_signatures",
+            "detail": "no public function/class/type signature changes detected"
+          },
+          {
+            "area": "ast_structure",
+            "detail": "nodes 27 → 31; functions 1 → 1; classes 0 → 0; type aliases 0 → 0"
+          },
+          {
+            "area": "rules",
+            "detail": "before: {\"UTF001\":1}; after: {}"
+          }
+        ],
+        "conflicts": [],
+        "provenance": {
+          "file": "mixed/app/main.py",
+          "appliedRules": [
+            "UTF001"
+          ],
+          "editCount": 1
+        }
+      }
+    ],
+    "warnings": [],
+    "evidence_class": "LOCAL_STATIC_PRE_SCREEN",
+    "score": null,
+    "selected": []
+  }
+}

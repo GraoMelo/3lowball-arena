@@ -1,48 +1,55 @@
-# FEATURE-STATUS.md — 3lowball Arena: available / blocked / planned (2026-12-17, H50–H63)
+# FEATURE-STATUS.md — 3lowball Arena: available / blocked / planned (2026-12-17, H64–H79)
 
-Verified by Node tests (20 pass + viewer parity) and Playwright H62 suite (101/101 local checks;
-re-run against production after deployment). The product works entirely client-side with no API.
+Verified locally by Node tests **35/35 PASS** (`node --test tests/importer.test.mjs
+tests/browser-analysis.test.mjs tests/diagnostic-engine.test.mjs tests/drillbit-engine.test.mjs
+tests/viewer.test.mjs`) and Playwright **H79 local 114/114 PASS**. Production qualification results
+are recorded in `docs/website/PRODUCT-UX-RECOVERY.md`. The product works entirely client-side with
+zero Worker/Cloudflare requests and US$ 0/month infrastructure.
 
 ## Available (working, verified in a real browser)
+
 | Feature | Where | What is really implemented |
 |---|---|---|
-| Product homepage (root URL) | `/` → `#arena` | Wordmark, four-color identity, drag-drop, Select files / Select folder / Import ZIP, GitHub URL import, SUBMIT PROJECT, privacy line; no account/wizard/infra controls |
-| Submission lifecycle | homepage run panel | IDLE→SELECTED→IMPORTING→PREPARING→ANALYZING→COMPARING→GENERATING_REPORT→COMPLETE/PARTIAL/BLOCKED/ERROR/CANCELLED; real counters, elapsed, determinate (processed/total) or indeterminate bar, Cancel, Retry; auto-scroll feedback |
-| Import — local | files, folder, drag-drop | Classification of `.py .pyw .pyi .ipynb .pyx .pxd`, packaging manifests, configs, metadata-only compiled extensions; excluded credentials/venvs/caches never read; limits 240 files / 256 KiB file / 6 MiB total; import summary lists skipped+excluded |
-| Import — archives | ZIP (stored/deflate), `.tar.gz/.tgz` | Safe-path validation, malformed/encrypted/ZIP64 rejection, decompression limits (24 MiB archive, 32 MiB expanded, 1500 entries) |
-| Import — GitHub | public repo URL | api.github.com repo/commit/tree + raw.githubusercontent.com files (fallback contents API), no credentials, bounded size/count, rate-limit → BLOCKED + ZIP alternative, private repos unsupported; verified with pypa/sampleproject |
-| Static pre-screen + candidates | Web Worker `project-worker.mjs` (+ main-thread fallback) | String/comment-aware rules (Py2 print/except/raise/<>/backticks, has_key, wildcard import, mutable default, open() without encoding, legacy xrange/unicode/basestring/long/iteritems/iterkeys/itervalues) with candidate textual edits; notebook code cells; **pre-screen only — NOT Core Drill Bit AST engine** |
-| Sparse DSM | results/comparing | Import-graph adjacency, Kahn topological order, cycles, Warshall reachability |
-| Drill Bit Forge | homepage Forge section | 4 tool tiers auto-selected by effort points; 9 states driven by real events; pixel-art drill; shaft = real progress; heat = findings; live findings list |
-| Fuse Arena | homepage Fuse section | 4 pixel-art opponents (3.13/3.14/3.15/3.16-preview), 4 streets, action model CHECK/OUT/RAISE/HEADS UP/FOLD/DROP IT/ALL IN; classifications; RAISE only from OEP evidence, never static |
-| Results report | results section | Overview, structure, files, capabilities/compatibility, dependencies+requires-python, rules, candidates, blocked, skipped/excluded/warnings, estimated opportunities (not confirmed), evidence class LOCAL_STATIC_PRE_SCREEN, optional collapsed technical details |
-| Exports | results actions | Download report JSON; download `.patch` candidates (clearly static suggestions); history export/restore |
-| Evidence Inspector (legacy view) + OEP import in Fuse | `#inspector`, Fuse | Structural OEP validation, SPEC-004 score recompute, WebCrypto JCS SHA-256 + Ed25519 verify, local inspection report |
-| History | `#history` | IndexedDB sanitized summaries (no source/excerpts/patches), open, delete, export, restore, clear all, storage note |
-| Institutional pages | `#about #technology #research #funding` | Preserved institutional content; all legacy anchors work |
-| Legacy Arena views | `#dashboard #cpu-league #gpu-league #compatibility-league #catalog #inspector #calculator #methodology #submission-guide #docs #analysis` | Preserved; `#diagnostic` aliases legacy analysis without infra UI |
+| Two product modules | homepage `#arena` (Drill Bit default) + `#fuse` page | Module switch; Drill Bit free static engineering; Fuse experimental engineering (Preview free + Professional services presentation); primary nav and all legacy anchors/routes preserved |
+| Drill Bit submission | homepage | Drag-drop, Select files / folder / ZIP / TAR.GZ, GitHub public URL, SUBMIT PROJECT, privacy line; state machine IDLE→SELECTED→IMPORTING→PREPARING→ANALYZING→COMPARING→GENERATING_REPORT→COMPLETE/PARTIAL/BLOCKED/ERROR/CANCELLED with real counters, elapsed, cancel, retry |
+| Importer (preserved + refined) | `assets/js/importer.mjs` | Same safe ZIP/TAR.GZ/GitHub readers; limits: 240 files / 256 KiB per file / 6 MiB total (GitHub 240 files / 6 MiB); classification with **exclusive dispositions** and 8 ignore reasons (security exclusion, virtual environment, cache, generated artifact, unsupported format, size limit, user exclusion, irrelevant asset); excluded/security files never read |
+| Real parser + AST | `assets/vendor/lezer/python-parser.mjs` (v1.1.22 MIT) + `assets/js/python-parser.mjs` | Locally vendored `@lezer/python@1.1.22` ESM bundle (90 KB, no WASM/eval, CSP unchanged); same-length preprocessors for PEP 810 lazy imports, PEP 750 t-strings, and Lezer grammar-gap recovery (bare yield, with-as tuple, match-case fallback); records parser/preprocessor/limitations metadata |
+| Versioned rule registry + engine | `assets/js/rule-registry.mjs`, `assets/js/drillbit-engine.mjs` | Registry `2026-12-17.drillbit.1`: **34 rules** (14 candidate, 10 review, 10 blocker) aligned with Core catalog snapshot `2026-12-16.bundled.1`; AST rules for UTF001/002, IMP001/002, ITER001/002, STR001, GEN001, COL001/002, BUI001/002, LEG001–004, ALLOC001, DEP001, LAZY001, PKG001 and AST legacy-name rules; labelled lexical heuristic fallbacks for Python 2 syntax blockers |
+| Version policy + compatibility matrix | `assets/js/python-versions.mjs`, `assets/js/compatibility.mjs` | Stable matrix **Python 3.11, 3.12, 3.13, 3.14, 3.15 (TARGET)** with lifecycle from devguide (fetched 2026-12-17); 3.16 excluded by default and isolated behind an explicit experimental toggle (shown UNTESTED experimental); independent per-version status CHECK / `!` / OUT / UNTESTED, HEADS UP only for target when all other stable versions are OUT with complete coverage; PEP 810/686 target features; declared `requires-python` and dependency restriction evaluation; RAISE only from OEP evidence |
+| Inventory + coverage report | Drill Bit results | Every discovered file in exactly one disposition (analyzed / ignored / metadata-only / failed / pending); percentages with explicit denominator; expandable reasons and file lists; analyzed vs total size, measured duration, lines scanned; failed parse/read reported separately; coverage ≠ progress |
+| Precision Engine (H75) | homepage `#precision-section` | Original concentric SVG rings with four-color suits; 8 real phases; progress ring + counters driven only by real processed/total events; rings animate only during real analysis (`data-active`); reduced-motion respected; old drill illustration removed |
+| Modernization checklist (H70) | Drill Bit results | Grouped by compatibility/startup/CPU/memory/dependency/reliability/maintainability; filters All / Safe candidates / Review required / Compatibility blockers / Experimental opportunities; each finding shows rule id, title, spec link, file:line:column, symbol, current, suggested, min required Python, impact area (potential impact wording), risk, validation, limitations, optional candidate diff; selection persists to history; **Export modernization plan** (Markdown) from selected items; original files never modified |
+| Lazy Import Intelligence (H71) | Drill Bit results | Classifies eager / explicit lazy / `__lazy_modules__` listed / function-deferred / optional-conditional / side-effect-or-unused / dynamic unresolved; explains PEP 810 and compatibility-preserving `__lazy_modules__` (older interpreters ignore it) and whole-module execution; proposes explicit `lazy import` diff, `__lazy_modules__` list, function-level deferral; bounded policy (≤2 diffs per production file; test/example/docs/benchmark paths classified only); side-effect imports never auto-transformed |
+| Static Differential Analysis (H72) | Drill Bit results | Original vs generated candidate without execution: syntax features/required version, AST summary, imports, function/class/type signatures, rules before/after, compatibility before/after, conflicts (overlapping edits produce no combined candidate), SHA-256 hashes and provenance; explicitly labelled not functional regression testing; candidate text not stored in history |
+| Fuse Arena (H68) | `#fuse` | Five stable pixel opponents 3.11–3.15 (3.15 TARGET) with selectable detail panel: lifecycle, verdict/action, analyzed scope, blockers with file:line/method, applicable rules, target features, declared restrictions, next steps, evidence limitations; actions CHECK / `!` / OUT / UNTESTED / HEADS UP / ALL IN (user-selected strategy selecting checklist items) / RAISE only via OEP evidence; experimental 3.16 isolated toggle |
+| Fuse Preview (H73/H74) | `#fuse` | Static compatibility matrix, sparse observed module dependency graph + DSM, transformation applicability + conflicts, experiment requirements (5 environments, capabilities, suggested workloads), planning budget (labeled estimate) and mandatory “Performance model not available — runtime evidence required.”; observed vs inferred relationships separated; no fabricated numeric performance gains |
+| OEP import + evidence inspector | `#fuse` + legacy `#inspector` | Unchanged local verification/recompute (SPEC-004); sample packet evaluates INCONCLUSIVE/E2; no competitive score without required evidence |
+| Persistence v2 (H76) | `#history` | IndexedDB sanitized report: alias, GitHub revision/commit, summary, dispositions, findings metadata, selected checklist items (resume review), compatibility results, rule registry version, differential summaries, reports; open/resume/re-export plan/delete/clear/export/restore; storage errors visible; no raw source/excerpts/candidate diff text; browser storage explicitly not a backup |
+| Service tiers (H77) | `#fuse` | Drill Bit Free · Fuse Preview Free · Fuse Professional from US$ 250 · Fuse ALL IN from US$ 750 presented as contracted experimental services subject to scope/availability; no checkout/payment; free features unrestricted |
+| Exports | results actions | JSON report, `.patch` candidate suggestions only for transform-capable rules, Markdown modernization plan for selected items; history export/restore |
+| Institutional + legacy views | nav + legacy hashes | All existing routes (`#dashboard … #analysis`, `#diagnostic`) preserved; SEO/a11y/reduced motion/i18n hooks preserved |
 
 ## Blocked / disabled (by design or not provisioned)
+
 | Item | State | Reason |
 |---|---|---|
-| Public evidence publishing | **UNAVAILABLE** (button disabled + badge + note) | Backend public submissions disabled; no operator token exposed |
-| OEP evidence export from browser run | **UNAVAILABLE** (disabled + note) | Requires Core runtime run; static pre-screen is not eligible |
-| Competitive Lowball Score from static analysis | **NOT ASSIGNED** | SPEC-004 requires required evidence; no score shown without packet |
-| Fuse runtime experiments / confirmed performance | **NOT IN BROWSER** | Requires Core CLI/TUI runs; browser shows documented release facts labelled as such |
-| Worker remote reads/validation, public reports | **BLOCKED** (503 `local_only` / 403) | Unchanged: no budget snapshot, no D1/SUBMIT_TOKEN; product does not call the Worker |
-| Python execution (browser/server) | **NEVER** | `python_execution:false`; imported content only parsed as text |
-| Private GitHub repositories | **NOT SUPPORTED** | Public API only; ZIP alternative offered |
-| D1 / KV / R2 / Queues | **NOT PROVISIONED** | Per operator instruction |
-| PT/ES full translations | **PARTIAL** | Navigation/hero/buttons + institutional headings; body English fallback |
-| Complete WCAG 2.2 AA certification | **NOT CLAIMED** | Automated + manual checks only |
-| Field Core Web Vitals | **NOT AVAILABLE** | No analytics/tracking; lab measurements only |
+| Runtime compatibility / regression testing / confirmed performance gain | **NOT IN BROWSER** | Requires full Fuse (Core) execution; Fuse Preview states no performance model |
+| Dependency install / execution / publish | **NEVER / UNAVAILABLE** | Imported content is only parsed as text; public evidence publishing and OEP export buttons remain disabled |
+| Competitive Lowball Score from static run | **NOT ASSIGNED** | SPEC-004 evidence requirements not met by static pre-screen |
+| RAISE from static analysis | **NEVER** | RAISE can only come from imported OEP evidence |
+| Private GitHub repositories | **NOT SUPPORTED** | Public GitHub API only; ZIP fallback available |
+| Cloudflare Worker remote reads/validation | **UNCHANGED** | Product makes zero Worker calls; Worker not modified; D1/KV/R2/Queues/billing untouched |
+| Checkout / payment for Fuse Professional / ALL IN | **NOT IMPLEMENTED** | Presentation only; services are optional contracted experimental work |
 
-## Planned
-- Optional operator-defined budget snapshot for temporary cloud-read windows (never fabricated).
-- D1-backed public reports after operator retention policy + review.
-- Richer browser-side rules aligned with the Core catalog; full TOML/YAML dependency parsers.
-- Complete PT/ES translations; PNG social image.
+## Known limitations
 
-## Reliability rule
-No local feature depends on the Cloudflare Worker: with all Worker requests blocked the full pipeline
-passes (Playwright case 14) and the product makes zero Worker requests.
+- Lezer 1.1.22 grammar gaps are handled by documented recovery shims; match-case patterns reached
+  via fallback recovery are not analyzed internally; parser is not a CPython compile oracle.
+- Package metadata/manifest parsing is best-effort (regex-based, not full TOML/YAML parsers).
+- GitHub public API unauthenticated: rate limits, 240-file/6 MiB caps; large repos are PARTIAL with
+  explicit `size_limit` ignored reasons.
+- Legacy-name rules are name-based heuristics; `requires-python` evaluation is major.minor only.
+- Lazy import proposals are bounded (≤2 per production file) and require semantic review.
+- History is per-browser sanitized IndexedDB, not a backup; exporting history is recommended.
+- PT/ES i18n partial (new H64–H79 surfaces are English with fallback).
+- Lighthouse lab measurements vary on this host; measured results are reported as-is.

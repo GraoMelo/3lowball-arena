@@ -110,3 +110,11 @@ footer.site-footer a{color:var(--text)}
 
 #diagnostic label{display:block;margin:.7rem 0 .25rem;font-weight:600}
 #diagnostic input[type=url],#diagnostic input[type=text],#diagnostic input:not([type]){width:min(480px,100%);padding:.45rem;border-radius:.35rem;border:1px solid var(--border2);background:#10151E;color:var(--text);font:inherit}
+
+.risk-high{color:#FF8A93}.risk-med{color:#FFD343}.risk-low{color:#5BD598}
+.badge{font-family:ui-monospace,Consolas,monospace;font-size:.72rem;font-weight:700;border-radius:2rem;padding:.15rem .55rem;border:1px solid currentColor;white-space:nowrap}
+progress{width:100%;height:6px;border-radius:3px;background:#10151E;border:1px solid var(--border2);margin:.6rem 0}
+progress::-webkit-progress-bar{background:#10151E}
+progress::-webkit-progress-value{background:var(--py-blue);border-radius:3px}
+
+.candidate-pre{max-height:6rem;white-space:pre-wrap}

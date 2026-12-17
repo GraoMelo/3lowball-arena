@@ -28,6 +28,7 @@
   <script type="module" src="assets/js/demo.js"></script>
   <script type="module" src="assets/js/i18n.js"></script>
   <script type="module" src="assets/js/diagnostic.js"></script>
+  <script type="module" src="assets/js/analysis.js"></script>
 </head>
 <body>
   <div id="progress" aria-hidden="true"></div>
@@ -311,7 +312,7 @@
   </div>
   <div id="arena" hidden>
     <nav class="arena-nav" aria-label="Arena views">
-      <a data-nav href="#dashboard">Dashboard</a><a data-nav href="#cpu-league">CPU League</a><a data-nav href="#gpu-league">GPU League</a><a data-nav href="#compatibility-league">Compatibility</a><a data-nav href="#catalog">Optimization Catalog</a><a data-nav href="#inspector">Evidence Inspector</a><a data-nav href="#calculator">Score Calculator</a><a data-nav href="#methodology">Methodology</a><a data-nav href="#submission-guide">Submission Guide</a><a data-nav href="#docs">Documentation</a><a data-nav href="#diagnostic">Local Diagnostic</a><a href="#home">← Back to site</a>
+      <a data-nav href="#dashboard">Dashboard</a><a data-nav href="#cpu-league">CPU League</a><a data-nav href="#gpu-league">GPU League</a><a data-nav href="#compatibility-league">Compatibility</a><a data-nav href="#catalog">Optimization Catalog</a><a data-nav href="#inspector">Evidence Inspector</a><a data-nav href="#calculator">Score Calculator</a><a data-nav href="#methodology">Methodology</a><a data-nav href="#submission-guide">Submission Guide</a><a data-nav href="#docs">Documentation</a><a data-nav href="#diagnostic">Local Diagnostic</a><a data-nav href="#analysis">Static Analysis</a><a href="#home">← Back to site</a>
     </nav>
     <section id="dashboard" class="view" aria-labelledby="dashboard-title">
       <h1 id="dashboard-title">Arena Lite</h1>
@@ -497,6 +498,29 @@
       <p id="diag-status" role="status" aria-live="polite">No run started.</p>
       <pre id="diag-results" class="code-block" aria-label="Diagnostic results">No results yet.</pre>
       <p class="muted">Bounds: ≤32 files · ≤64KiB/file · ≤512KiB total · 3-minute expiry · ≤18 requests/60s in online mode (rate cushion). Filenames appear in the export — don't share it if names reveal private material.</p>
+    </section>
+
+    <section id="analysis" class="view" hidden aria-labelledby="analysis-title">
+      <h1 id="analysis-title">Browser Static Analysis <span class="tag-demo">LOCAL ONLY</span></h1>
+      <p>Lexical pre-screen of <strong>local</strong> <code>.py</code> files, computed in a Web Worker on your device.
+      <strong>It does not execute Python, does not contact any server, and does not produce a 3lowball score.</strong> It is a
+      <strong>pre-screen only</strong>: findings are textual suggestions that the Core Drill Bit engine must validate
+      dynamically before any verdict.</p>
+      <p class="muted" data-i18n="analysis_taxonomy">Taxonomy: browser inventory &lt; Core Drill Bit static analysis &lt; Fuse experimental validation &lt; OEP evidence validation &lt; confirmed SPEC-004 performance score.</p>
+      <fieldset>
+        <legend data-i18n="analysis_legend">Local files</legend>
+        <label for="analysis-files" data-i18n="analysis_files_label">Python files</label>
+        <input type="file" id="analysis-files" accept=".py,text/x-python" multiple>
+        <p class="muted" data-i18n="analysis_bounds">Bounds: ≤32 files · ≤64KiB/file · ≤512KiB total · Web Worker on-device · nothing leaves your machine.</p>
+        <p><button type="button" class="primary" id="analysis-run" data-i18n="analysis_run">Analyze files locally</button> <button type="button" id="analysis-cancel" disabled data-i18n="analysis_cancel">Cancel</button></p>
+        <progress id="analysis-progress" max="100" value="0"></progress>
+      </fieldset>
+      <div id="analysis-results"></div>
+      <p>
+        <button type="button" id="analysis-download" disabled data-i18n="analysis_download">Download analysis JSON (no source code)</button>
+      </p>
+      <p id="analysis-status" role="status" aria-live="polite" data-i18n="analysis_status">No run started.</p>
+      <p class="muted" data-i18n="analysis_export">Filenames and findings appear in the export; source code never does.</p>
     </section>
   </div></main>
 

@@ -4,7 +4,7 @@ import { computeScore } from "./scoring.js";
 const SECTIONS = [
   "dashboard", "cpu-league", "gpu-league", "compatibility-league", "catalog",
   "inspector", "calculator", "methodology", "submission-guide", "docs",
-  "diagnostic", // appended: digit shortcuts 1–9/0 mappings unchanged
+  "diagnostic", "analysis", // appended: digit shortcuts 1–9/0 mappings unchanged
 ];
 
 function showSection(id) {

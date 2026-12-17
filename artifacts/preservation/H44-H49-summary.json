@@ -1,0 +1,94 @@
+{
+  "harness": "H44-H49",
+  "vault_location": "<HOME>/Python7/3lowball-vault (local, outside the public repository; override with LOWBALL_VAULT)",
+  "runs": [
+    {
+      "harness": "H44",
+      "status": "PASS"
+    },
+    {
+      "harness": "H45",
+      "status": "PASS"
+    },
+    {
+      "harness": "H46",
+      "status": "PASS"
+    },
+    {
+      "harness": "H47",
+      "status": "FAIL"
+    },
+    {
+      "harness": "H48",
+      "status": "FAIL"
+    }
+  ],
+  "evidence_files": 52,
+  "evidence_bytes": 337829,
+  "repositories": {
+    "arena": {
+      "bytes": 104718
+    },
+    "core": {
+      "bytes": 789744
+    }
+  },
+  "releases": {
+    "v0.5.0-rc.1": {
+      "files": 38,
+      "bytes": 627389,
+      "sums_ok": 2,
+      "sums_total": 2
+    },
+    "v0.7.0-rc.1": {
+      "files": 31,
+      "bytes": 491381,
+      "sums_ok": 2,
+      "sums_total": 2
+    }
+  },
+  "integrity": {
+    "checked_files": 123,
+    "issues": 1
+  },
+  "restore_drill": {
+    "status": "FAIL",
+    "checks": [
+      {
+        "name": "restore arena repo from bundle (git clone)",
+        "ok": true
+      },
+      {
+        "name": "restored arena HEAD matches backup",
+        "ok": true
+      },
+      {
+        "name": "restored arena evidence files match H44 manifest",
+        "ok": false
+      },
+      {
+        "name": "restored arena: node tests/viewer.test.mjs",
+        "ok": true
+      },
+      {
+        "name": "restored arena: node --test browser-analysis + diagnostic-engine",
+        "ok": true
+      },
+      {
+        "name": "restore core repo from bundle (git clone)",
+        "ok": true
+      },
+      {
+        "name": "restored core HEAD matches backup",
+        "ok": true
+      },
+      {
+        "name": "restored core contains spec, LICENSE and src/lowball",
+        "ok": true
+      }
+    ]
+  },
+  "commands": [
+    "node preservation/H49-run-all.mjs"
+  ]
+}

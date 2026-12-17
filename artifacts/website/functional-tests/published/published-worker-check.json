@@ -1,0 +1,44 @@
+{
+  "ranAt": "2026-12-17T14:31:04.937Z",
+  "pageOrigin": "https://graomelo.github.io",
+  "worker": "https://3lowball-arena-api.everton-win32.workers.dev",
+  "checks": [
+    {
+      "name": "published page at graomelo.github.io with #diagnostic visible",
+      "ok": true,
+      "detail": "{\"origin\":\"https://graomelo.github.io\",\"diagVisible\":true}"
+    },
+    {
+      "name": "prefilled trusted Worker origin in frontend",
+      "ok": true,
+      "detail": "https://3lowball-arena-api.everton-win32.workers.dev"
+    },
+    {
+      "name": "cross-origin fetch /health from published origin succeeds through CORS",
+      "ok": true,
+      "detail": "{\"status\":200,\"health\":{\"status\":\"ok\",\"version\":\"1.0.0\",\"environment\":\"production\"}}"
+    },
+    {
+      "name": "cross-origin fetch /capabilities: python_execution=false, budget_status=local_only",
+      "ok": true,
+      "detail": "{\"status\":200,\"budget_status\":\"local_only\",\"github_public_reads\":false,\"python_execution\":false}"
+    },
+    {
+      "name": "UI 'Check API status' reports live Worker from published origin",
+      "ok": true,
+      "detail": "API reachable: version 1.0.0 · production · budget_status=local_only · github_public_reads=false · report_validation=false · report_submission=false · python_execution=false. Local mode works without the API."
+    },
+    {
+      "name": "online mode fails closed gracefully (no compatible public reads in local_only)",
+      "ok": true,
+      "detail": "Run stopped: API does not offer compatible public reads. Use local mode if the API is unavailable."
+    },
+    {
+      "name": "zero unexpected console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 7,
+  "total": 7
+}

@@ -1,0 +1,142 @@
+{
+  "format": "arena-lite-static-analysis/1",
+  "limit_notice": "browser lexical pre-screen; Python not executed; not a score",
+  "files": [
+    {
+      "name": "legacy.py",
+      "bytes": 153,
+      "ok": true,
+      "analysis": {
+        "findings": [
+          {
+            "rule": "BROWSER-PY2-PRINT",
+            "title": "Python 2 print statement (syntax error in Py3)",
+            "kind": "detection",
+            "risk": "HIGH",
+            "line": 1,
+            "column": 1,
+            "excerpt": "print hello"
+          },
+          {
+            "rule": "BROWSER-PY2-EXCEPT",
+            "title": "except X, name: syntax (use 'except X as name:')",
+            "kind": "detection",
+            "risk": "HIGH",
+            "line": 6,
+            "column": 1,
+            "excerpt": "except ValueError, e:"
+          },
+          {
+            "rule": "BROWSER-PY2-RAISE",
+            "title": "raise X, msg syntax (removed in Py3)",
+            "kind": "detection",
+            "risk": "HIGH",
+            "line": 7,
+            "column": 5,
+            "excerpt": "raise RuntimeError, 'x'"
+          },
+          {
+            "rule": "BROWSER-MUTABLE-DEFAULT",
+            "title": "Mutable default argument (shared across calls)",
+            "kind": "detection",
+            "risk": "MEDIUM",
+            "line": 8,
+            "column": 1,
+            "excerpt": "def g(cache=[]):"
+          },
+          {
+            "rule": "BROWSER-COMPAT-XRANGE",
+            "title": "Legacy name 'xrange' (browser candidate → 'range')",
+            "kind": "candidate",
+            "risk": "LOW",
+            "line": 2,
+            "column": 10,
+            "excerpt": "for i in xrange(3):",
+            "suggestion": "xrange is lazy range in Py3; range() is lazy too — verify any len()/index assumptions."
+          },
+          {
+            "rule": "UTF001",
+            "title": "open() without encoding (locale-dependent default; Core Drill Bit candidate)",
+            "kind": "candidate",
+            "risk": "LOW",
+            "line": 9,
+            "column": 12,
+            "excerpt": "return open('a.txt').read()",
+            "suggestion": "add encoding='utf-8' for text mode"
+          }
+        ],
+        "imports": [],
+        "candidateText": "print hello\nfor i in range(3):\n    pass\ntry:\n    f()\nexcept ValueError, e:\n    raise RuntimeError, 'x'\ndef g(cache=[]):\n    return open('a.txt').read()\n",
+        "candidateEdits": [
+          {
+            "line": 2,
+            "before": "for i in xrange(3):",
+            "after": "for i in range(3):"
+          }
+        ]
+      }
+    },
+    {
+      "name": "app.py",
+      "bytes": 14,
+      "ok": true,
+      "analysis": {
+        "findings": [],
+        "imports": [
+          {
+            "module": "legacy",
+            "level": 0,
+            "line": 1
+          }
+        ],
+        "candidateText": null,
+        "candidateEdits": []
+      }
+    }
+  ],
+  "dsm": {
+    "nodes": [
+      "legacy",
+      "app"
+    ],
+    "matrix": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "edges": [
+      {
+        "from": "app",
+        "to": "legacy"
+      }
+    ],
+    "outDegree": [
+      0,
+      1
+    ],
+    "inDegree": [
+      1,
+      0
+    ],
+    "topologicalOrder": [
+      "legacy",
+      "app"
+    ],
+    "cyclicModules": [],
+    "reachability": [
+      {
+        "module": "legacy",
+        "reaches": 0
+      },
+      {
+        "module": "app",
+        "reaches": 1
+      }
+    ]
+  }
+}

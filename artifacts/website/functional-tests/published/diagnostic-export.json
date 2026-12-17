@@ -1,0 +1,25 @@
+{
+  "format": "arena-lite-static-inventory/1",
+  "mode": "local",
+  "benchmark_verified": false,
+  "provenance": {
+    "partial": false,
+    "skipped": 0
+  },
+  "summary": {
+    "files": 1,
+    "bytes": 14,
+    "lines": 1
+  },
+  "files": [
+    {
+      "name": "simple.py",
+      "bytes": 14,
+      "lines": 1,
+      "blank": 0,
+      "commentLike": 0,
+      "leadingTab": 0,
+      "maxLineLength": 13
+    }
+  ]
+}

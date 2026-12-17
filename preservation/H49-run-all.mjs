@@ -65,7 +65,6 @@ const summary = {
   vault_location: "<HOME>/Python7/3lowball-vault (local, outside the public repository; override with LOWBALL_VAULT)",
   runs: runs.map((r) => ({ harness: r.id, status: r.status })),
   evidence_files: h44.files, evidence_bytes: h44.total_bytes,
-  repositories: { arena: { bytes: h45m.arena.bytes }, core: { bytes: h45m.core.bytes } },
   releases: h46.releases,
   integrity: { checked_files: h48.checked_files, issues: h48.issues },
   restore_drill: { status: h47.status, checks: h47.checks.map((c) => ({ name: c.name, ok: c.ok })) },

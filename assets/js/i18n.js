@@ -24,6 +24,10 @@ const DICT = {
     analysis_status: "Nenhuma execução iniciada.",
     analysis_download: "Baixar análise JSON (sem código-fonte)",
     analysis_export: "Nomes de arquivos e descobertas aparecem na exportação; código-fonte nunca.",
+    nav_arena: "Arena", nav_history: "Histórico", nav_catalog: "Catálogo", nav_about: "Sobre", nav_docs: "Documentação",
+    hero_submit_1: "Envie um projeto Python.", hero_submit_2: "Veja a evidência.",
+    submit_sub: "Pré-triagem estática local de projetos Python, stubs de tipo, notebooks e arquivos de empacotamento. Nada é enviado. Nada é executado.",
+    pick_files: "Selecionar arquivos", pick_folder: "Selecionar pasta", import_zip: "Importar ZIP", github_import: "Importar repositório", submit_project: "ENVIAR PROJETO",
   },
   es: {
     nav_technology: "Tecnología", nav_evidence: "Evidencia", nav_demo: "Arena (Demo)", nav_funding: "Investigación & Financiación", nav_faq: "FAQ", nav_arena: "Explorar la Arena",
@@ -46,6 +50,10 @@ const DICT = {
     analysis_status: "Sin ejecución iniciada.",
     analysis_download: "Descargar análisis JSON (sin código fuente)",
     analysis_export: "Los nombres de archivo y hallazgos aparecen en la exportación; el código fuente nunca.",
+    nav_arena: "Arena", nav_history: "Historial", nav_catalog: "Catálogo", nav_about: "Acerca de", nav_docs: "Documentación",
+    hero_submit_1: "Envía un proyecto Python.", hero_submit_2: "Mira la evidencia.",
+    submit_sub: "Pre-triaje estático local de proyectos Python, stubs de tipo, notebooks y archivos de empaquetado. Nada se sube. Nada se ejecuta.",
+    pick_files: "Seleccionar archivos", pick_folder: "Seleccionar carpeta", import_zip: "Importar ZIP", github_import: "Importar repositorio", submit_project: "ENVIAR PROYECTO",
   },
 };
 function apply(lang) {

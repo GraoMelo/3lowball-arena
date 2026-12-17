@@ -1,0 +1,149 @@
+{
+  "format": "3lowball-arena-history/1",
+  "exported_at": "2026-12-17T14:55:30.158Z",
+  "reports": [
+    {
+      "format": "3lowball-arena-history-report/1",
+      "id": "556bb2f1-b55f-4796-a7a5-284b89751518",
+      "timestamp": "2026-12-17T14:55:27.618Z",
+      "alias": "local files",
+      "source": "files",
+      "state": "COMPLETE",
+      "summary": {
+        "discovered": 2,
+        "analyzed": 2,
+        "metadataOnly": 0,
+        "skipped": 0,
+        "excludedCount": 0,
+        "lines": 10,
+        "rulesTriggered": 6,
+        "candidates": 1,
+        "blocked": 4,
+        "errors": 0,
+        "limitsHit": false,
+        "elapsedMs": 121
+      },
+      "files": [
+        {
+          "path": "app.py",
+          "category": "python",
+          "ok": true,
+          "bytes": 15,
+          "lines": 1,
+          "rules": [],
+          "imports": [],
+          "dependencies": []
+        },
+        {
+          "path": "legacy.py",
+          "category": "python",
+          "ok": true,
+          "bytes": 162,
+          "lines": 9,
+          "rules": [
+            {
+              "rule": "BROWSER-PY2-PRINT",
+              "risk": "HIGH",
+              "kind": "detection"
+            },
+            {
+              "rule": "BROWSER-PY2-EXCEPT",
+              "risk": "HIGH",
+              "kind": "detection"
+            },
+            {
+              "rule": "BROWSER-PY2-RAISE",
+              "risk": "HIGH",
+              "kind": "detection"
+            },
+            {
+              "rule": "BROWSER-MUTABLE-DEFAULT",
+              "risk": "MEDIUM",
+              "kind": "detection"
+            },
+            {
+              "rule": "BROWSER-COMPAT-XRANGE",
+              "risk": "LOW",
+              "kind": "candidate"
+            },
+            {
+              "rule": "UTF001",
+              "risk": "LOW",
+              "kind": "candidate"
+            }
+          ],
+          "imports": [],
+          "dependencies": []
+        }
+      ],
+      "dsm": {
+        "nodes": [
+          "app",
+          "legacy"
+        ],
+        "edges": [],
+        "cyclicModules": [],
+        "topologicalOrder": [
+          "app",
+          "legacy"
+        ]
+      },
+      "rules": [
+        {
+          "rule": "BROWSER-COMPAT-XRANGE",
+          "risk": "LOW",
+          "kind": "candidate",
+          "title": "Legacy name 'xrange' (browser candidate → 'range')",
+          "count": 1
+        },
+        {
+          "rule": "BROWSER-MUTABLE-DEFAULT",
+          "risk": "MEDIUM",
+          "kind": "detection",
+          "title": "Mutable default argument (shared across calls)",
+          "count": 1
+        },
+        {
+          "rule": "BROWSER-PY2-EXCEPT",
+          "risk": "HIGH",
+          "kind": "detection",
+          "title": "except X, name: syntax (use 'except X as name:')",
+          "count": 1
+        },
+        {
+          "rule": "BROWSER-PY2-PRINT",
+          "risk": "HIGH",
+          "kind": "detection",
+          "title": "Python 2 print statement (syntax error in Py3)",
+          "count": 1
+        },
+        {
+          "rule": "BROWSER-PY2-RAISE",
+          "risk": "HIGH",
+          "kind": "detection",
+          "title": "raise X, msg syntax (removed in Py3)",
+          "count": 1
+        },
+        {
+          "rule": "UTF001",
+          "risk": "LOW",
+          "kind": "candidate",
+          "title": "open() without encoding (locale-dependent default; Core Drill Bit candidate)",
+          "count": 1
+        }
+      ],
+      "candidates": {
+        "count": 1,
+        "files": [
+          "legacy.py"
+        ]
+      },
+      "dependencies": [],
+      "warnings_count": 0,
+      "skipped": [],
+      "evidence_class": "LOCAL_STATIC_PRE_SCREEN",
+      "sanitized": true,
+      "note": "Sanitized summary: source code, excerpts and candidate patches are not stored in history."
+    }
+  ]
+}

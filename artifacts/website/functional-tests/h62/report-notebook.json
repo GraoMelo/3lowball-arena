@@ -1,0 +1,149 @@
+{
+  "format": "3lowball-arena-report/1",
+  "generator": "3lowball Arena (browser local pre-screen)",
+  "disclaimer": "Static pre-screen only. Not OEP evidence; no competitive Lowball Score. Nothing here is a confirmed performance improvement.",
+  "report": {
+    "format": "3lowball-arena-report/1",
+    "id": "322c3df0-5216-43c0-98b1-fc1559856f0d",
+    "timestamp": "2026-12-17T14:55:10.807Z",
+    "alias": "local files",
+    "source": "files",
+    "state": "COMPLETE",
+    "summary": {
+      "discovered": 1,
+      "analyzed": 1,
+      "metadataOnly": 0,
+      "skipped": 0,
+      "excludedCount": 0,
+      "lines": 5,
+      "rulesTriggered": 2,
+      "candidates": 1,
+      "blocked": 1,
+      "errors": 0,
+      "limitsHit": false,
+      "elapsedMs": 201
+    },
+    "files": [
+      {
+        "path": "notebook.ipynb",
+        "category": "notebook",
+        "ok": true,
+        "bytes": 366,
+        "lines": 5,
+        "findings": [
+          {
+            "rule": "BROWSER-PY2-PRINT",
+            "title": "Python 2 print statement (syntax error in Py3)",
+            "kind": "detection",
+            "risk": "HIGH",
+            "line": 2,
+            "column": 1,
+            "excerpt": "print hello"
+          },
+          {
+            "rule": "BROWSER-COMPAT-XRANGE",
+            "title": "Legacy name 'xrange' (browser candidate → 'range')",
+            "kind": "candidate",
+            "risk": "LOW",
+            "line": 3,
+            "column": 10,
+            "excerpt": "for i in xrange(2):",
+            "suggestion": "xrange is lazy range in Py3; range() is lazy too — verify any len()/index assumptions."
+          }
+        ],
+        "imports": [],
+        "candidateEdits": [
+          {
+            "line": 3,
+            "before": "for i in xrange(2):",
+            "after": "for i in range(2):",
+            "path": "notebook.ipynb",
+            "rule": "BROWSER-COMPAT-XRANGE"
+          }
+        ],
+        "dependencies": [],
+        "extra": {
+          "notebookCells": 2,
+          "codeCells": 1,
+          "kernel": "python3",
+          "language": "python"
+        },
+        "analyzeKind": "notebook"
+      }
+    ],
+    "dsm": {
+      "nodes": [
+        "notebook.ipynb"
+      ],
+      "matrix": [
+        [
+          0
+        ]
+      ],
+      "edges": [],
+      "outDegree": [
+        0
+      ],
+      "inDegree": [
+        0
+      ],
+      "topologicalOrder": [
+        "notebook.ipynb"
+      ],
+      "cyclicModules": [],
+      "reachability": [
+        {
+          "module": "notebook.ipynb",
+          "reaches": 0
+        }
+      ]
+    },
+    "rules": [
+      {
+        "rule": "BROWSER-COMPAT-XRANGE",
+        "risk": "LOW",
+        "kind": "candidate",
+        "title": "Legacy name 'xrange' (browser candidate → 'range')",
+        "count": 1
+      },
+      {
+        "rule": "BROWSER-PY2-PRINT",
+        "risk": "HIGH",
+        "kind": "detection",
+        "title": "Python 2 print statement (syntax error in Py3)",
+        "count": 1
+      }
+    ],
+    "candidates": [
+      {
+        "path": "notebook.ipynb",
+        "line": 3,
+        "before": "for i in xrange(2):",
+        "after": "for i in range(2):",
+        "rule": "BROWSER-COMPAT-XRANGE"
+      }
+    ],
+    "blocked": [
+      {
+        "path": "notebook.ipynb",
+        "line": 2,
+        "rule": "BROWSER-PY2-PRINT",
+        "title": "Python 2 print statement (syntax error in Py3)",
+        "risk": "HIGH",
+        "excerpt": "print hello"
+      }
+    ],
+    "skipped": [],
+    "excluded": [],
+    "warnings": [],
+    "dependencies": [],
+    "importsSummary": [],
+    "forge": {
+      "tier": "portable",
+      "effort": 4,
+      "finalState": "jammed"
+    },
+    "evidence_class": "LOCAL_STATIC_PRE_SCREEN",
+    "score": null
+  }
+}

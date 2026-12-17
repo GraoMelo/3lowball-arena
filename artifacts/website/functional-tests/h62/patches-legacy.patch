@@ -1,0 +1,10 @@
+# 3lowball candidate patch suggestions — STATIC ONLY
+# These textual suggestions are NOT applied automatically and require Core dynamic validation.
+# They do not establish a performance gain.
+
+--- a/legacy.py
++++ b/legacy.py
+@@ line 2 @@
+- for i in xrange(3):
++ for i in range(3):
+

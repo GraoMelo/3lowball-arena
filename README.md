@@ -44,32 +44,41 @@ The Evidence Inspector parses files **locally only** — nothing is transmitted,
 submitted code is never executed, and untrusted fields are rendered as text
 with a restrictive Content-Security-Policy.
 
-## Views added in the investor-ready release
+## Product homepage (H50–H63): SUBMIT → ANALYZE → VISUALIZE → EXPORT
 
-- `#analysis` — browser static pre-screen of local `.py` files (Web Workers) + sparse import-graph DSM;
-  pre-screen only, never executes Python, works with no API.
-- `#diagnostic` — lexical Python inventory in a Web Worker (local mode, no network) plus optional
-  Cloudflare Worker status check (`https://3lowball-arena-api.everton-win32.workers.dev`, budget
-  policy `local_only`; local mode never depends on it).
-- `#inspector` — local OEP packet validation, Lowball Score recompute, WebCrypto SHA-256/Ed25519
-  verification and local inspection report export.
+The root URL opens the Arena submission experience directly:
 
-Feature state (available / blocked / planned) is documented in `docs/website/FEATURE-STATUS.md`;
-Worker deployment in `docs/website/CLOUDFLARE-DEPLOY-REPORT.md`.
+- Drop a project folder, ZIP / tar.gz source distribution, or files — or paste a public GitHub
+  repository URL. Formats: `.py`, `.pyw`, `.pyi`, `.ipynb`, `.pyx`, `.pxd`, packaging and
+  dependency manifests (`pyproject.toml`, `setup.py`, `setup.cfg`, requirements, Pipfile,
+  `uv.lock`, `poetry.lock`, `package.json`), configs (JSON/YAML/TOML/INI, Dockerfile, Makefile,
+  tox/pytest) and metadata-only compiled extensions. `.env`, keys, `.git`, virtualenvs, caches and
+  generated artifacts are excluded by default and never read. Nothing is uploaded or executed.
+- Deterministic lifecycle: IDLE → SELECTED → IMPORTING → PREPARING → ANALYZING → COMPARING →
+  GENERATING_REPORT → COMPLETE / PARTIAL / BLOCKED / ERROR / CANCELLED, driven by real engine
+  events (Web Worker `project-worker.mjs`, main-thread fallback, work counts, elapsed time, cancel/retry).
+- Drill Bit Forge (four tool tiers, nine visual states, live rule findings), Fuse Arena
+  (pixel-art interpreter opponents, four streets, action model, local OEP evidence import),
+  results report (overview, files, dependencies, compatibility, rules, candidates, blocked,
+  skipped/excluded/warnings, optional technical details) with report/patch/OEP-aware exports.
+- IndexedDB History (`#history`): sanitized summaries only (never source code), open, delete,
+  export, restore, clear all.
+- Navigation: **Arena · History · Catalog · About · Documentation**. Institutional pages:
+  `#about`, `#technology`, `#research`, `#funding`. Legacy deep links (`#dashboard`,
+  `#cpu-league`, `#inspector`, `#calculator`, `#methodology`, `#submission-guide`, `#analysis`,
+  `#docs`, `#diagnostic`) and institutional anchors remain functional.
+- The public UX no longer exposes Worker origin inputs, API status checks, budget policy,
+  Cloudflare bindings, CORS or rate-limiter settings. The deployed Cloudflare Worker remains
+  unchanged and is **not required** by the product (browser-local only).
 
-Regression gates: `node tests/viewer.test.mjs`, `node --test tests/browser-analysis.test.mjs tests/diagnostic-engine.test.mjs`.
-
-## Institutional website + Arena (feature/investor-website)
-
-The root page is now the institutional 3lowball website ("Software evolves. Evidence
-matters.") with the full Arena Lite app preserved under its original hash routes
-(`#dashboard`, `#cpu-league`, …). Design/content/qualification docs live in `DESIGN.md`,
-`BRAND.md`, and `docs/website/` (architecture, investor overview, evidence sources,
-accessibility/performance/visual-regression reports). Local preview:
+Docs: `docs/website/PRODUCT-UX-RECOVERY.md` (H50 root cause + H51–H62), `docs/website/FEATURE-STATUS.md`,
+`docs/website/WEBSITE-ARCHITECTURE.md`, `docs/website/CLOUDFLARE-DEPLOY-REPORT.md`.
+Local preview:
 
 ```powershell
-python -m http.server 8734 --bind 127.0.0.1   # http://127.0.0.1:8734/
+python -m http.server 8740 --bind 127.0.0.1   # http://127.0.0.1:8740/
 node tests/viewer.test.mjs                    # scoring/viewer regression gate
+node --test tests/importer.test.mjs tests/browser-analysis.test.mjs tests/diagnostic-engine.test.mjs
 ```
 
 ## License

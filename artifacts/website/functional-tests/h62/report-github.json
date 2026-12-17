@@ -1,0 +1,324 @@
+{
+  "format": "3lowball-arena-report/1",
+  "generator": "3lowball Arena (browser local pre-screen)",
+  "disclaimer": "Static pre-screen only. Not OEP evidence; no competitive Lowball Score. Nothing here is a confirmed performance improvement.",
+  "report": {
+    "format": "3lowball-arena-report/1",
+    "id": "da281d75-f721-4dc1-8255-48c9fc086467",
+    "timestamp": "2026-12-17T14:55:05.899Z",
+    "alias": "github:pypa/sampleproject@621e4974ca",
+    "source": "github",
+    "state": "COMPLETE",
+    "summary": {
+      "discovered": 12,
+      "analyzed": 10,
+      "metadataOnly": 0,
+      "skipped": 2,
+      "excludedCount": 0,
+      "lines": 360,
+      "rulesTriggered": 0,
+      "candidates": 0,
+      "blocked": 0,
+      "errors": 0,
+      "limitsHit": false,
+      "elapsedMs": 3692
+    },
+    "files": [
+      {
+        "path": ".github/workflows/release.yml",
+        "category": "config",
+        "ok": true,
+        "bytes": 780,
+        "lines": 32,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {},
+        "analyzeKind": "manifest"
+      },
+      {
+        "path": ".github/workflows/test.yml",
+        "category": "config",
+        "ok": true,
+        "bytes": 761,
+        "lines": 28,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {},
+        "analyzeKind": "manifest"
+      },
+      {
+        "path": "LICENSE.txt",
+        "category": "config",
+        "ok": true,
+        "bytes": 1081,
+        "lines": 20,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {},
+        "analyzeKind": "manifest"
+      },
+      {
+        "path": "noxfile.py",
+        "category": "python",
+        "ok": true,
+        "bytes": 1463,
+        "lines": 53,
+        "findings": [],
+        "imports": [
+          {
+            "module": "os",
+            "level": 0,
+            "line": 13
+          },
+          {
+            "module": "nox",
+            "level": 0,
+            "line": 15
+          }
+        ],
+        "candidateEdits": [],
+        "dependencies": [],
+        "extra": {},
+        "analyzeKind": "python"
+      },
+      {
+        "path": "pyproject.toml",
+        "category": "packaging",
+        "ok": true,
+        "bytes": 6684,
+        "lines": 163,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [
+          {
+            "name": "peppercorn",
+            "spec": "peppercorn",
+            "source": "pyproject.toml dependencies"
+          }
+        ],
+        "requiresPython": ">=3.9",
+        "extra": {
+          "project": "sampleproject"
+        },
+        "analyzeKind": "manifest"
+      },
+      {
+        "path": "README.md",
+        "category": "config",
+        "ok": true,
+        "bytes": 1804,
+        "lines": 40,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {},
+        "analyzeKind": "manifest"
+      },
+      {
+        "path": "src/sample/__init__.py",
+        "category": "python",
+        "ok": true,
+        "bytes": 111,
+        "lines": 3,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [],
+        "extra": {},
+        "analyzeKind": "python"
+      },
+      {
+        "path": "src/sample/simple.py",
+        "category": "python",
+        "ok": true,
+        "bytes": 43,
+        "lines": 2,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [],
+        "extra": {},
+        "analyzeKind": "python"
+      },
+      {
+        "path": "tests/__init__.py",
+        "category": "python",
+        "ok": true,
+        "bytes": 99,
+        "lines": 2,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [],
+        "extra": {},
+        "analyzeKind": "python"
+      },
+      {
+        "path": "tests/test_simple.py",
+        "category": "python",
+        "ok": true,
+        "bytes": 417,
+        "lines": 17,
+        "findings": [],
+        "imports": [
+          {
+            "module": "unittest",
+            "level": 0,
+            "line": 5
+          }
+        ],
+        "candidateEdits": [],
+        "dependencies": [],
+        "extra": {},
+        "analyzeKind": "python"
+      }
+    ],
+    "dsm": {
+      "nodes": [
+        "noxfile",
+        "__init__",
+        "simple",
+        "__init__",
+        "test_simple"
+      ],
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "edges": [],
+      "outDegree": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inDegree": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topologicalOrder": [
+        "__init__",
+        "__init__",
+        "noxfile",
+        "simple",
+        "test_simple"
+      ],
+      "cyclicModules": [],
+      "reachability": [
+        {
+          "module": "noxfile",
+          "reaches": 0
+        },
+        {
+          "module": "__init__",
+          "reaches": 0
+        },
+        {
+          "module": "simple",
+          "reaches": 0
+        },
+        {
+          "module": "__init__",
+          "reaches": 0
+        },
+        {
+          "module": "test_simple",
+          "reaches": 0
+        }
+      ]
+    },
+    "rules": [],
+    "candidates": [],
+    "blocked": [],
+    "skipped": [
+      {
+        "path": ".gitignore",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": "src/sample/package_data.dat",
+        "reason": "unsupported file type"
+      }
+    ],
+    "excluded": [],
+    "warnings": [],
+    "dependencies": [
+      {
+        "name": "peppercorn",
+        "spec": "peppercorn",
+        "source": "pyproject.toml dependencies",
+        "path": "pyproject.toml"
+      }
+    ],
+    "importsSummary": [
+      {
+        "module": "nox",
+        "count": 1
+      },
+      {
+        "module": "os",
+        "count": 1
+      },
+      {
+        "module": "unittest",
+        "count": 1
+      }
+    ],
+    "forge": {
+      "tier": "manual",
+      "effort": 0,
+      "finalState": "precision-pass"
+    },
+    "evidence_class": "LOCAL_STATIC_PRE_SCREEN",
+    "score": null
+  }
+}

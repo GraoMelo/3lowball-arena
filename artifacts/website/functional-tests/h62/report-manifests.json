@@ -1,0 +1,161 @@
+{
+  "format": "3lowball-arena-report/1",
+  "generator": "3lowball Arena (browser local pre-screen)",
+  "disclaimer": "Static pre-screen only. Not OEP evidence; no competitive Lowball Score. Nothing here is a confirmed performance improvement.",
+  "report": {
+    "format": "3lowball-arena-report/1",
+    "id": "abe12f1e-4d8a-478f-958a-0b5f9993ae6f",
+    "timestamp": "2026-12-17T14:55:08.517Z",
+    "alias": "local files",
+    "source": "files",
+    "state": "COMPLETE",
+    "summary": {
+      "discovered": 3,
+      "analyzed": 3,
+      "metadataOnly": 0,
+      "skipped": 0,
+      "excludedCount": 0,
+      "lines": 18,
+      "rulesTriggered": 0,
+      "candidates": 0,
+      "blocked": 0,
+      "errors": 0,
+      "limitsHit": false,
+      "elapsedMs": 150
+    },
+    "files": [
+      {
+        "path": "pyproject.toml",
+        "category": "packaging",
+        "ok": true,
+        "bytes": 157,
+        "lines": 8,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [
+          {
+            "name": "attrs",
+            "spec": "attrs>=23",
+            "source": "pyproject.toml dependencies"
+          },
+          {
+            "name": "click",
+            "spec": "click",
+            "source": "pyproject.toml dependencies"
+          }
+        ],
+        "requiresPython": ">=3.13",
+        "extra": {
+          "project": "demo-project"
+        },
+        "analyzeKind": "manifest"
+      },
+      {
+        "path": "requirements.txt",
+        "category": "packaging",
+        "ok": true,
+        "bytes": 36,
+        "lines": 3,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [
+          {
+            "name": "requests",
+            "spec": "requests>=2.31",
+            "source": "requirements"
+          },
+          {
+            "name": "numpy",
+            "spec": "numpy==2.0",
+            "source": "requirements"
+          }
+        ],
+        "requiresPython": null,
+        "extra": {},
+        "analyzeKind": "manifest"
+      },
+      {
+        "path": "setup.cfg",
+        "category": "packaging",
+        "ok": true,
+        "bytes": 79,
+        "lines": 7,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [
+          {
+            "name": "tomli",
+            "spec": "tomli",
+            "source": "setup.cfg install_requires"
+          },
+          {
+            "name": "pyyaml",
+            "spec": "pyyaml",
+            "source": "setup.cfg install_requires"
+          }
+        ],
+        "requiresPython": null,
+        "extra": {
+          "project": "demo"
+        },
+        "analyzeKind": "manifest"
+      }
+    ],
+    "dsm": null,
+    "rules": [],
+    "candidates": [],
+    "blocked": [],
+    "skipped": [],
+    "excluded": [],
+    "warnings": [],
+    "dependencies": [
+      {
+        "name": "attrs",
+        "spec": "attrs>=23",
+        "source": "pyproject.toml dependencies",
+        "path": "pyproject.toml"
+      },
+      {
+        "name": "click",
+        "spec": "click",
+        "source": "pyproject.toml dependencies",
+        "path": "pyproject.toml"
+      },
+      {
+        "name": "requests",
+        "spec": "requests>=2.31",
+        "source": "requirements",
+        "path": "requirements.txt"
+      },
+      {
+        "name": "numpy",
+        "spec": "numpy==2.0",
+        "source": "requirements",
+        "path": "requirements.txt"
+      },
+      {
+        "name": "tomli",
+        "spec": "tomli",
+        "source": "setup.cfg install_requires",
+        "path": "setup.cfg"
+      },
+      {
+        "name": "pyyaml",
+        "spec": "pyyaml",
+        "source": "setup.cfg install_requires",
+        "path": "setup.cfg"
+      }
+    ],
+    "importsSummary": [],
+    "forge": {
+      "tier": "manual",
+      "effort": 0,
+      "finalState": "precision-pass"
+    },
+    "evidence_class": "LOCAL_STATIC_PRE_SCREEN",
+    "score": null
+  }
+}

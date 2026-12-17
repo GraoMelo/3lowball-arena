@@ -1,5 +1,12 @@
 # CLOUDFLARE-INTEGRATION.md — browser-first bundle analysis & integration
 
+> **Status update 2026-12-17 (H50–H63 product recovery):** the public UX no longer exposes any
+> Worker origin input, API status check, budget/CORS/rate-limit details or capability JSON; those
+> developer details live only in documentation. The product homepage analyzes projects entirely
+> client-side (Web Workers + local export) and makes **zero requests** to the Worker. The deployed
+> Worker, its allowlist, fail-closed budget policy and routes are unchanged. See
+> `PRODUCT-UX-RECOVERY.md`.
+>
 > **Status update 2026-12-17 (final round):** the Worker `3lowball-arena-api` **is deployed** at
 > `https://3lowball-arena-api.everton-win32.workers.dev` (version 1.0.0, production) with a scoped
 > API token, on Workers Free. Budget policy has no snapshot → `local_only` (protected routes 503).

@@ -1,4 +1,15 @@
-# WEBSITE-ARCHITECTURE.md (H36/H33)
+# WEBSITE-ARCHITECTURE.md (H36/H33; updated H50–H63)
+
+> **H50–H63 product architecture (current):** root URL = product homepage `#page-arena`
+> (SUBMIT → ANALYZE → VISUALIZE → EXPORT). Pages: `#page-history`, `#page-about`,
+> `#page-technology`, `#page-research`, `#page-funding`, plus legacy tool views inside `#arena`
+> (`#dashboard … #analysis`, `#diagnostic` alias). New modules: `assets/js/product.js`
+> (state machine, pipeline, Forge, Fuse, results, exports), `assets/js/importer.mjs`
+> (classification, ZIP/TAR.GZ, GitHub, manifests), `assets/js/project-worker.mjs` (Web Worker),
+> `assets/js/history.mjs` (IndexedDB), `assets/css/product.css`. `assets/js/main.js` is the router
+> (legacy leagues/calculator preserved). `diagnostic.js`/`analyzer.mjs` removed from public site
+> (infrastructure UX). CSP adds `api.github.com` and `raw.githubusercontent.com` to connect-src.
+> The deployed Worker is unchanged and not called by the product. See `PRODUCT-UX-RECOVERY.md`.
 
 Static GitHub Pages site, no build step, no backend/database/tracking/CDN.
 

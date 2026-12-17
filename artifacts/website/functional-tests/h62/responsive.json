@@ -1,0 +1,289 @@
+{
+  "base": "http://127.0.0.1:8740/",
+  "ranAt": "2026-12-17T14:52:56.211Z",
+  "total": 56,
+  "passed": 56,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "responsive 360x800: homepage no horizontal overflow",
+      "ok": true,
+      "detail": "360/360"
+    },
+    {
+      "name": "responsive 360x800: #about no horizontal overflow",
+      "ok": true,
+      "detail": "360/360"
+    },
+    {
+      "name": "responsive 360x800: #technology no horizontal overflow",
+      "ok": true,
+      "detail": "360/360"
+    },
+    {
+      "name": "responsive 360x800: #research no horizontal overflow",
+      "ok": true,
+      "detail": "360/360"
+    },
+    {
+      "name": "responsive 360x800: #funding no horizontal overflow",
+      "ok": true,
+      "detail": "360/360"
+    },
+    {
+      "name": "responsive 360x800: #history no horizontal overflow",
+      "ok": true,
+      "detail": "360/360"
+    },
+    {
+      "name": "responsive 360x800: #catalog no horizontal overflow",
+      "ok": true,
+      "detail": "360/360"
+    },
+    {
+      "name": "responsive 360x800: #docs no horizontal overflow",
+      "ok": true,
+      "detail": "360/360"
+    },
+    {
+      "name": "responsive 360x800: zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "responsive 390x844: homepage no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "name": "responsive 390x844: #about no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "name": "responsive 390x844: #technology no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "name": "responsive 390x844: #research no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "name": "responsive 390x844: #funding no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "name": "responsive 390x844: #history no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "name": "responsive 390x844: #catalog no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "name": "responsive 390x844: #docs no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "name": "responsive 390x844: zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "responsive 768x1024: homepage no horizontal overflow",
+      "ok": true,
+      "detail": "768/768"
+    },
+    {
+      "name": "responsive 768x1024: #about no horizontal overflow",
+      "ok": true,
+      "detail": "768/768"
+    },
+    {
+      "name": "responsive 768x1024: #technology no horizontal overflow",
+      "ok": true,
+      "detail": "768/768"
+    },
+    {
+      "name": "responsive 768x1024: #research no horizontal overflow",
+      "ok": true,
+      "detail": "768/768"
+    },
+    {
+      "name": "responsive 768x1024: #funding no horizontal overflow",
+      "ok": true,
+      "detail": "768/768"
+    },
+    {
+      "name": "responsive 768x1024: #history no horizontal overflow",
+      "ok": true,
+      "detail": "768/768"
+    },
+    {
+      "name": "responsive 768x1024: #catalog no horizontal overflow",
+      "ok": true,
+      "detail": "768/768"
+    },
+    {
+      "name": "responsive 768x1024: #docs no horizontal overflow",
+      "ok": true,
+      "detail": "768/768"
+    },
+    {
+      "name": "responsive 768x1024: zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "responsive 1024x768: homepage no horizontal overflow",
+      "ok": true,
+      "detail": "1024/1024"
+    },
+    {
+      "name": "responsive 1024x768: #about no horizontal overflow",
+      "ok": true,
+      "detail": "1024/1024"
+    },
+    {
+      "name": "responsive 1024x768: #technology no horizontal overflow",
+      "ok": true,
+      "detail": "1024/1024"
+    },
+    {
+      "name": "responsive 1024x768: #research no horizontal overflow",
+      "ok": true,
+      "detail": "1024/1024"
+    },
+    {
+      "name": "responsive 1024x768: #funding no horizontal overflow",
+      "ok": true,
+      "detail": "1024/1024"
+    },
+    {
+      "name": "responsive 1024x768: #history no horizontal overflow",
+      "ok": true,
+      "detail": "1024/1024"
+    },
+    {
+      "name": "responsive 1024x768: #catalog no horizontal overflow",
+      "ok": true,
+      "detail": "1024/1024"
+    },
+    {
+      "name": "responsive 1024x768: #docs no horizontal overflow",
+      "ok": true,
+      "detail": "1024/1024"
+    },
+    {
+      "name": "responsive 1024x768: zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "responsive 1440x900: homepage no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "name": "responsive 1440x900: #about no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "name": "responsive 1440x900: #technology no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "name": "responsive 1440x900: #research no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "name": "responsive 1440x900: #funding no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "name": "responsive 1440x900: #history no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "name": "responsive 1440x900: #catalog no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "name": "responsive 1440x900: #docs no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "name": "responsive 1440x900: zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "responsive 1920x1080: homepage no horizontal overflow",
+      "ok": true,
+      "detail": "1920/1920"
+    },
+    {
+      "name": "responsive 1920x1080: #about no horizontal overflow",
+      "ok": true,
+      "detail": "1920/1920"
+    },
+    {
+      "name": "responsive 1920x1080: #technology no horizontal overflow",
+      "ok": true,
+      "detail": "1920/1920"
+    },
+    {
+      "name": "responsive 1920x1080: #research no horizontal overflow",
+      "ok": true,
+      "detail": "1920/1920"
+    },
+    {
+      "name": "responsive 1920x1080: #funding no horizontal overflow",
+      "ok": true,
+      "detail": "1920/1920"
+    },
+    {
+      "name": "responsive 1920x1080: #history no horizontal overflow",
+      "ok": true,
+      "detail": "1920/1920"
+    },
+    {
+      "name": "responsive 1920x1080: #catalog no horizontal overflow",
+      "ok": true,
+      "detail": "1920/1920"
+    },
+    {
+      "name": "responsive 1920x1080: #docs no horizontal overflow",
+      "ok": true,
+      "detail": "1920/1920"
+    },
+    {
+      "name": "responsive 1920x1080: zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion: no decorative animations on homepage",
+      "ok": true,
+      "detail": "none|none"
+    },
+    {
+      "name": "reduced-motion: full submission still completes",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

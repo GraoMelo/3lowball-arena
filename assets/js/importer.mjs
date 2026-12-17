@@ -135,7 +135,14 @@ export function parseManifest(descriptor, text) {
         }
       }
     } else if (path.endsWith("poetry.lock") || path.endsWith("uv.lock")) {
-      for (const m of text.matchAll(/^\s*name\s*=\s*["']([^"']+)["']/gm)) out.dependencies.push({ name: m[1], spec: m[1], source: path.split("/").pop() });
+      // Capture resolved lockfile versions when the name/version pair appears in the same block.
+      const blocks = text.split(/\[\[package\]\]/).slice(1);
+      let found = 0;
+      for (const b of blocks) {
+        const nm = b.match(/^\s*name\s*=\s*["']([^"']+)["']/m); const vm = b.match(/^\s*version\s*=\s*["']([^"']+)["']/m);
+        if (nm && vm) { out.dependencies.push({ name: nm[1], spec: `${nm[1]}==${vm[1]}`, version: vm[1], source: path.split("/").pop() }); found++; }
+      }
+      if (!found) for (const m of text.matchAll(/^\s*name\s*=\s*["']([^"']+)["']/gm)) out.dependencies.push({ name: m[1], spec: m[1], source: path.split("/").pop() });
     } else if (path.endsWith("package.json")) {
       try { const j = JSON.parse(text); for (const sec of ["dependencies", "devDependencies"]) if (j[sec] && typeof j[sec] === "object") for (const k of Object.keys(j[sec])) out.dependencies.push({ name: k, spec: `${k}@${j[sec][k]}`, source: `package.json ${sec}` }); } catch { /* invalid JSON is reported as warning elsewhere */ }
     }

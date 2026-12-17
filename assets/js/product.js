@@ -11,6 +11,7 @@ import { buildFusePreview } from "./fuse-preview.mjs";
 import { VERSION_POLICY } from "./python-versions.mjs";
 import { RULES, REGISTRY_VERSION, FILTER_GROUPS } from "./rule-registry.mjs";
 import { METRICS, computeScenario, computeBounds, computeMeasured, fmtPct, lazyDeferredNote } from "./projection.mjs";
+import { lookupAdvisories, normalizeDependencies, buildBatchPayload, sanitizeAdvisoryData, ADVISORY_DISCLAIMER, ADVISORY_STATUS } from "./advisories.mjs";
 import { verifyPacketCrypto } from "./oep-verify.mjs";
 import { validatePacket, actionForPacket } from "./viewer-core.js";
 import { computeScore } from "./scoring.js";
@@ -776,6 +777,7 @@ function detailsSection(result) {
       <h4>Dependencies &amp; packaging</h4>
       ${reqPys.length ? `<p class="small"><strong>Declared Python requirement:</strong> ${esc(reqPys.join(" · "))}</p>` : ""}
       ${deps.length ? pagedListBlock("det-deps", deps, (d) => `<li><code>${esc(d.name)}</code>${d.spec && d.spec !== d.name ? ` · ${esc(d.spec)}` : ""} <span class="muted">— ${esc(d.source)}${d.path ? ` (${esc(d.path)})` : ""}</span></li>`, { pageSize: 25 }) : `<p class="muted small">No dependency declarations detected in imported manifests.</p>`}
+      ${advisoryBlockHtml(result)}
       <h4>Imports detected</h4><p class="small">${(result.importsSummary || []).length ? result.importsSummary.slice(0, 24).map((i) => `<code>${esc(i.module)}</code>${i.count > 1 ? ` ×${esc(i.count)}` : ""}`).join(", ") : "None detected."}</p>
       ${dsm ? `<h4>Sparse DSM</h4><p class="small muted">${esc(dsm.nodes.length)} modules · ${esc(dsm.edges.length)} observed import edge(s)${dsm.cyclicModules.length ? ` · cycles: <code>${esc(dsm.cyclicModules.join(", "))}</code>` : " · acyclic"}. Topological order: ${dsm.topologicalOrder ? `<code>${esc(dsm.topologicalOrder.join(" → "))}</code>` : "n/a (cycle)"}. <a class="text-link" href="#fuse">See Fuse Preview →</a></p>` : ""}
       <h4>Applicable modernization rules</h4>
@@ -785,6 +787,7 @@ function detailsSection(result) {
       <h4>Warnings</h4>
       ${warnings.length ? pagedListBlock("det-warn", warnings, (w) => `<li>${esc(w)}</li>`, { pageSize: 25 }) : `<p class="muted small">None.</p>`}`;
     for (const id of ["det-files", "det-tree", "det-deps", "det-blocked", "det-warn"]) renderPagerPage(id);
+    if (advisoryState.data) renderAdvisoryResults();
   });
   return section({ id: "details", eyebrow: "PROJECT DETAILS", title: "Detailed project, dependencies and rules", summaryHtml, lazy: true });
 }
@@ -797,6 +800,61 @@ function projectionSection(result) {
     : `<span class="chip chip-gray"><b>0</b> scenarios · conditional estimates require your assumptions</span>`;
   const body = projectionUI(result, selectedCount);
   return section({ id: "projection", eyebrow: "OPTIMIZATION PROJECTION", title: "Optimization projection <span class=\"muted small\">· conditional estimates only</span>", summaryHtml, bodyHtml: body, open: scenarios.length > 0 });
+}
+
+// ---------- H89 — optional OSV dependency advisory UI (consent-gated; never sends source/paths) ----------
+function advisoryBlockHtml(result) {
+  const deps = result.dependencies || [];
+  if (!deps.length) return `<div class="advisory-block" id="advisory-block"><h4>Dependency advisories (optional OSV lookup)</h4><p class="muted small">No dependency declarations detected — advisory lookup not possible. State: <b>NOT CHECKED</b>.</p></div>`;
+  const items = normalizeDependencies(deps);
+  if (!items.length) return `<div class="advisory-block" id="advisory-block"><h4>Dependency advisories (optional OSV lookup)</h4><p class="muted small">No eligible public PyPI dependency declarations with a recognizable package name were found — nothing to query. State: <b>NOT CHECKED</b>.</p></div>`;
+  const payload = buildBatchPayload(items);
+  return `<div class="advisory-block" id="advisory-block">
+    <h4>Optional dependency security intelligence (OSV)</h4>
+    <p class="muted small">${esc(ADVISORY_DISCLAIMER)} Local lookup timestamp and advisory metadata are stored with the report; no source code, local paths, credentials or unrelated project data are sent.</p>
+    <details class="disp-details"><summary>Preview exact payload that would be sent (${items.length} PyPI dependency item(s))</summary><pre class="code-block">${esc(JSON.stringify(payload, null, 2))}</pre></details>
+    <label class="small advisory-consent"><input type="checkbox" id="advisory-consent"> I authorize sending these dependency names${items.some((i) => !i.version) ? " (and declared ranges are resolved locally as package-only queries)" : " and resolved versions"} to api.osv.dev. This is an optional network request.</label>
+    <button type="button" class="btn ghost" id="advisory-run" disabled>Check advisories (OSV)</button>
+    <div id="advisory-status" class="small" role="status" aria-live="polite"></div>
+    <div id="advisory-results"></div>
+  </div>`;
+}
+function statusClassForAdvisory(status) {
+  if (status === ADVISORY_STATUS.KNOWN) return "adv-known";
+  if (status === ADVISORY_STATUS.POTENTIAL) return "adv-potential";
+  if (status === ADVISORY_STATUS.NO_MATCH) return "adv-none";
+  return "adv-neutral";
+}
+function renderAdvisoryResults() {
+  const statusEl = $("advisory-status"), resEl = $("advisory-results");
+  if (!statusEl || !resEl) return;
+  const data = advisoryState.data;
+  if (!data) { statusEl.textContent = advisoryState.error ? `Advisory lookup unavailable: ${advisoryState.error}. State: NOT CHECKED.` : ""; resEl.innerHTML = ""; return; }
+  const sum = data.summary || {};
+  statusEl.innerHTML = `<p class="small">Lookup timestamp: <code>${esc(data.lookedUpAt || advisoryState.lookedUpAt || "-")}</code> · queried ${esc(data.queryCount ?? 1)} batch(es) · states: <b class="v-red">${esc(sum.knownAffected ?? 0)} known affected</b>, <b class="v-orange">${esc(sum.potentiallyAffected ?? 0)} potentially affected</b>, <b class="v-gray">${esc(sum.unresolved ?? 0)} version unresolved</b>, <b class="v-gray">${esc(sum.noKnownMatch ?? 0)} no known match</b>, <b class="v-gray">${esc(sum.notChecked ?? 0)} not checked</b>. ${esc(data.note || "")}</p>`;
+  const rows = (data.results || []).map((r) => `<div class="adv-row ${statusClassForAdvisory(r.status)}">
+      <div class="adv-head"><b>${esc(r.name)}</b>${r.version ? ` <code>${esc(r.version)}</code>` : r.declared_range ? ` <span class="muted small">(declared: <code>${esc(r.declared_range)}</code>)</span>` : ""} <span class="badge adv-status">${esc(r.status)}</span></div>
+      <p class="muted tiny">${esc(r.note || "")}</p>
+      ${(r.advisories || []).length ? `<ul class="result-list small">${r.advisories.map((a) => `<li><b>${esc(a.cve || a.ghsa || a.id)}</b> <span class="muted">${esc((a.ids || []).join(", "))}</span> — ${esc(a.summary || "")}${a.severity ? ` · severity <b>${esc(a.severity)}</b>` : ""}${a.fixed && a.fixed.length ? ` · fixed in <code>${esc(a.fixed.join(", "))}</code> (remediation: upgrade to a fixed release when available)` : " · no fixed version documented"} · <a class="text-link" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">source advisory ↗</a></li>`).join("")}</ul>` : ""}
+    </div>`).join("");
+  resEl.innerHTML = `<div class="adv-list">${rows}</div><p class="muted tiny">${esc(ADVISORY_DISCLAIMER)} No exploit reproduction or offensive testing is performed.</p>`;
+}
+async function runAdvisoryLookup() {
+  const runBtn = $("advisory-run"); if (runBtn) runBtn.disabled = true;
+  const statusEl = $("advisory-status"); if (statusEl) statusEl.textContent = "Querying OSV (batched, names/versions only)…";
+  const deps = lastReport?.dependencies || [];
+  try {
+    const res = await lookupAdvisories({ deps });
+    advisoryState = { status: res.unavailable ? "UNAVAILABLE" : "DONE", data: res, lookedUpAt: res.lookedUpAt, consentedAt: nowIso(), error: res.unavailable ? "OSV unavailable" : null };
+    if (lastReport) lastReport.advisories = sanitizeAdvisoryData(res);
+    renderAdvisoryResults();
+    if (runBtn) runBtn.disabled = false;
+    renderFuse();
+  } catch (e) {
+    advisoryState = { ...advisoryState, status: "UNAVAILABLE", error: String(e.message || e) };
+    renderAdvisoryResults();
+    if (runBtn) runBtn.disabled = false;
+  }
 }
 
 function legacyReportHtml(record) {
@@ -996,6 +1054,7 @@ function wireReportEvents() {
     if (t.closest("#collapse-all")) { setAllSections(false); return; }
     const selCand = t.closest("[data-select-candidates]");
     if (selCand && !selCand.disabled) { const rule = selCand.dataset.selectCandidates; for (const f of (lastReport?.findings || [])) if (f.id === rule && Array.isArray(f.edits) && f.edits.length && f.transform_available !== false) selectedFindings.add(f.key); updateChecklistCount(); renderGroupRows("grp-" + rule); return; }
+    if (t.closest("#advisory-run") && !t.closest("#advisory-run").disabled) { runAdvisoryLookup(); return; }
     const del = t.closest("[data-scenario-del]");
     if (del) { projectionState.scenarios.splice(Number(del.dataset.scenarioDel), 1); renderProjectionList(); updateProjectionSummary(); return; }
     if (t.closest("#proj-add")) { addProjectionScenario(); return; }
@@ -1017,6 +1076,7 @@ function wireReportEvents() {
       const rule = t.dataset.groupView; const st = pagerState.get("grp-" + rule);
       if (st) { st.view = t.value; st.page = 0; renderGroupRows("grp-" + rule); } return;
     }
+    if (t.id === "advisory-consent") { const b = $("advisory-run"); if (b) b.disabled = !t.checked; return; }
     if (t.id === "proj-metric") { updateProjectionButtonState(); }
   });
   body.addEventListener("input", (e) => {
@@ -1051,7 +1111,9 @@ function renderResults(result, opts = {}) {
   currentHistoryId = opts.fromHistory ? result.id : null;
   if (!opts.fromHistory) { projectionState = { scenarios: [] }; }
   else { projectionState = { scenarios: Array.isArray(result.projectionScenarios) ? result.projectionScenarios : [] }; }
-  advisoryState = { status: "NOT_CHECKED", results: null, lookedUpAt: result.advisories?.lookedUpAt || null, consentedAt: null, error: null, data: result.advisories?.results || null };
+  advisoryState = result.advisories
+    ? { status: "DONE", data: result.advisories, lookedUpAt: result.advisories.lookedUpAt || null, consentedAt: null, error: null }
+    : { status: "NOT_CHECKED", data: null, lookedUpAt: null, consentedAt: null, error: null };
   section.hidden = false;
   $("results-body").innerHTML = buildReportHtml(result, !!opts.fromHistory);
   window.__lastRenderMs = Math.round(performance.now() - t0);
@@ -1207,7 +1269,8 @@ function renderSeatDetail(row) {
   const chk = row.checks || { performed: 0, passed: 0, failed: 0, untested: 0 };
   const coveragePct = row.scope && row.scope.filesDiscovered ? ((row.scope.filesAnalyzed / row.scope.filesDiscovered) * 100).toFixed(1) : "0.0";
   const oepTxt = row.oep ? `<p class="small"><strong>OEP evidence:</strong> action <b>${esc(row.oep.action.action)}</b> · ${esc(row.oep.action.note || "")} · Lowball Score ${row.oep.score && row.oep.score.score != null ? esc(row.oep.score.score) + "/100" : esc(row.oep.score ? row.oep.score.status : "UNSCORED")} · integrity ${esc(row.oep.crypto ? row.oep.crypto.computedClass : "-")} (integrity is not independent reproduction).</p>` : "";
-  const advisoryTxt = advisoryState.data ? `${esc(advisoryState.data.knownAffected ?? 0)} known affected · ${esc(advisoryState.data.potentiallyAffected ?? 0)} potentially affected · ${esc(advisoryState.data.unresolved ?? 0)} unresolved version(s) · lookup ${esc(advisoryState.lookedUpAt || "")}` : "Not checked (optional OSV lookup is available in the Drill Bit report; absence of matches is never proof of security).";
+  const sum = advisoryState.data?.summary || {};
+  const advisoryTxt = advisoryState.data ? `${esc(sum.knownAffected ?? 0)} known affected · ${esc(sum.potentiallyAffected ?? 0)} potentially affected · ${esc(sum.unresolved ?? 0)} version unresolved · ${esc(sum.noKnownMatch ?? 0)} no known match · lookup ${esc(advisoryState.data.lookedUpAt || advisoryState.lookedUpAt || "")}` : "Not checked (optional OSV lookup is available in the Drill Bit report; absence of matches is never proof of security).";
   const reviewList = row.reviewItems.slice(0, 6).map((x) => `<li><code>${esc(x.rule)}</code> — ${esc(x.title || x.rule)} <span class="muted">@ <code>${esc(x.path || "")}:${esc(x.line ?? "?")}</code></span></li>`).join("");
   const oppList = row.opportunities.slice(0, 6).map((x) => `<li><code>${esc(x.rule)}</code> — ${esc(x.title || x.rule)} <span class="muted">(${esc(x.impact_area || "")})</span></li>`).join("");
   const blockerList = row.blockers.slice(0, 12).map((b) => `<li><code>${esc(b.file || "")}:${esc(b.line ?? "?")}</code> · <b>${esc(b.rule)}</b> — ${esc(b.message)} <span class="muted">(${esc(b.method || "")})</span></li>`).join("");
@@ -1505,7 +1568,7 @@ function wireProduct() {
   $("save-history").addEventListener("click", async () => {
     if (!lastResultFull) return;
     try {
-      const toSave = { ...lastResultFull, selected: [...selectedFindings], uiPrefs: { foldedVersions: [...foldedVersions], checklistFilter } };
+      const toSave = { ...lastResultFull, selected: [...selectedFindings], uiPrefs: { foldedVersions: [...foldedVersions], checklistFilter }, projectionScenarios: projectionState.scenarios, advisories: advisoryState.data ? sanitizeAdvisoryData(advisoryState.data) : lastResultFull.advisories || null };
       await History.saveReport(toSave);
       $("save-history").disabled = true; $("save-history").textContent = "Saved in History";
       $("results-status").textContent = "Saved to local History (sanitized summary — no source code or candidate diff text stored).";

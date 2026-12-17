@@ -2,6 +2,7 @@
 // repository revision, analysis summaries, disposition statistics, sanitized modernization findings,
 // selected checklist items, compatibility results, rule registry version and generated reports.
 // Never persists raw source code, source excerpts, candidate diff text or lazy-import source lines.
+import { sanitizeAdvisoryData } from "./advisories.mjs";
 const DB_NAME = "3lowball-arena-history";
 const STORE = "reports";
 const MAX_ENTRIES = 100;
@@ -91,6 +92,8 @@ export function sanitizeForHistory(report) {
     blocked: (report.blocked || []).length, warnings: report.warnings || [], registry_version: report.provenance && report.provenance.registry_version || null,
     selected: Array.isArray(report.selected) ? report.selected : [],
     uiPrefs: { foldedVersions: Array.isArray(report.uiPrefs?.foldedVersions) ? report.uiPrefs.foldedVersions : [], checklistFilter: report.uiPrefs?.checklistFilter || "all" },
+    projectionScenarios: Array.isArray(report.projectionScenarios) ? report.projectionScenarios.map((s) => ({ id: s.id, metricId: s.metricId, metricLabel: s.metricLabel, tier: s.tier, share: s.share, reduction: s.reduction, display: s.display, formula: s.formula, ceilingDisplay: s.ceilingDisplay || null, rules: s.rules || [], lazyNote: s.lazyNote || null, createdAt: s.createdAt || null })) : [],
+    advisories: sanitizeAdvisoryData(report.advisories || null),
     evidence_class: report.evidence_class || "LOCAL_STATIC_PRE_SCREEN",
     sanitized: true,
     note: "Sanitized summary: source code, excerpts, candidate diff text and raw import statements are not stored in history.",

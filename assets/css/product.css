@@ -404,3 +404,20 @@ details.tech-details pre{max-height:260px;overflow:auto;font-size:.75rem;white-s
 .explain-block{background:#0d121b;border:1px solid var(--border2);border-radius:.55rem;padding:.45rem .6rem}
 .explain-block h4{margin:0 0 .25rem;font-size:.78rem;font-family:ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--v-gold)}
 .explain-block p{margin:0}
+
+
+/* ===== H89 — optional dependency advisory lookup ===== */
+.advisory-block{border:1px dashed var(--border2);border-radius:.6rem;padding:.5rem .65rem;margin:.6rem 0}
+.advisory-block h4{margin:.1rem 0 .3rem}
+.advisory-consent{display:flex;gap:.4rem;align-items:flex-start;margin:.4rem 0}
+.advisory-consent input{margin-top:.2rem}
+.adv-list{display:flex;flex-direction:column;gap:.35rem;margin:.4rem 0}
+.adv-row{border:1px solid var(--border2);border-radius:.5rem;padding:.35rem .55rem}
+.adv-row.adv-known{border-left:3px solid var(--v-red)}
+.adv-row.adv-potential{border-left:3px solid var(--v-orange)}
+.adv-row.adv-none,.adv-row.adv-neutral{border-left:3px solid var(--v-gray)}
+.adv-head{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.adv-status{font-family:ui-monospace,Consolas,monospace;font-size:.68rem}
+.adv-known .adv-status{color:var(--v-red);border-color:var(--v-red)}
+.adv-potential .adv-status{color:var(--v-orange);border-color:var(--v-orange)}
+.adv-none .adv-status,.adv-neutral .adv-status{color:var(--v-gray)}

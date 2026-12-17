@@ -23,8 +23,8 @@
       "status": "PASS"
     }
   ],
-  "evidence_files": 87,
-  "evidence_bytes": 631437,
+  "evidence_files": 113,
+  "evidence_bytes": 1678134,
   "releases": {
     "v0.5.0-rc.1": {
       "files": 38,
@@ -40,7 +40,7 @@
     }
   },
   "integrity": {
-    "checked_files": 158,
+    "checked_files": 184,
     "issues": 0
   },
   "restore_drill": {

@@ -1,0 +1,576 @@
+{
+  "format": "3lowball-arena-report/1",
+  "generator": "3lowball Arena (browser local pre-screen)",
+  "disclaimer": "Static pre-screen only. Not OEP evidence; no competitive Lowball Score. Nothing here is a confirmed performance improvement.",
+  "report": {
+    "format": "3lowball-arena-report/1",
+    "id": "380ef7c9-e39f-41de-8101-5b707a1c2190",
+    "timestamp": "2026-12-17T14:58:32.555Z",
+    "alias": "archive:project.tar.gz",
+    "source": "zip",
+    "state": "COMPLETE",
+    "summary": {
+      "discovered": 17,
+      "analyzed": 10,
+      "metadataOnly": 1,
+      "skipped": 1,
+      "excludedCount": 5,
+      "lines": 38,
+      "rulesTriggered": 4,
+      "candidates": 2,
+      "blocked": 3,
+      "errors": 0,
+      "limitsHit": false,
+      "elapsedMs": 114
+    },
+    "files": [
+      {
+        "path": "sampleproj-1.0/lib/ext.so",
+        "category": "compiled",
+        "ok": true,
+        "metadataOnly": true,
+        "status": "metadata",
+        "bytes": 9,
+        "lines": null,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": []
+      },
+      {
+        "path": "sampleproj-1.0/Dockerfile",
+        "category": "config",
+        "ok": true,
+        "bytes": 36,
+        "lines": 3,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [],
+        "requiresPython": null,
+        "extra": {},
+        "analyzeKind": "manifest"
+      },
+      {
+        "path": "sampleproj-1.0/notebook.ipynb",
+        "category": "notebook",
+        "ok": true,
+        "bytes": 366,
+        "lines": 5,
+        "findings": [
+          {
+            "rule": "BROWSER-PY2-PRINT",
+            "title": "Python 2 print statement (syntax error in Py3)",
+            "kind": "detection",
+            "risk": "HIGH",
+            "line": 2,
+            "column": 1,
+            "excerpt": "print hello"
+          },
+          {
+            "rule": "BROWSER-COMPAT-XRANGE",
+            "title": "Legacy name 'xrange' (browser candidate → 'range')",
+            "kind": "candidate",
+            "risk": "LOW",
+            "line": 3,
+            "column": 10,
+            "excerpt": "for i in xrange(2):",
+            "suggestion": "xrange is lazy range in Py3; range() is lazy too — verify any len()/index assumptions."
+          }
+        ],
+        "imports": [],
+        "candidateEdits": [
+          {
+            "line": 3,
+            "before": "for i in xrange(2):",
+            "after": "for i in range(2):",
+            "path": "sampleproj-1.0/notebook.ipynb",
+            "rule": "BROWSER-COMPAT-XRANGE"
+          }
+        ],
+        "dependencies": [],
+        "extra": {
+          "notebookCells": 2,
+          "codeCells": 1,
+          "kernel": "python3",
+          "language": "python"
+        },
+        "analyzeKind": "notebook"
+      },
+      {
+        "path": "sampleproj-1.0/pkg/__init__.py",
+        "category": "python",
+        "ok": true,
+        "bytes": 20,
+        "lines": 1,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [],
+        "extra": {},
+        "analyzeKind": "python"
+      },
+      {
+        "path": "sampleproj-1.0/pkg/helper.py",
+        "category": "python",
+        "ok": true,
+        "bytes": 30,
+        "lines": 2,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [],
+        "extra": {},
+        "analyzeKind": "python"
+      },
+      {
+        "path": "sampleproj-1.0/pkg/legacy.py",
+        "category": "python",
+        "ok": true,
+        "bytes": 48,
+        "lines": 3,
+        "findings": [
+          {
+            "rule": "BROWSER-PY2-PRINT",
+            "title": "Python 2 print statement (syntax error in Py3)",
+            "kind": "detection",
+            "risk": "HIGH",
+            "line": 1,
+            "column": 1,
+            "excerpt": "print old_style"
+          },
+          {
+            "rule": "BROWSER-COMPAT-XRANGE",
+            "title": "Legacy name 'xrange' (browser candidate → 'range')",
+            "kind": "candidate",
+            "risk": "LOW",
+            "line": 2,
+            "column": 10,
+            "excerpt": "for i in xrange(2):",
+            "suggestion": "xrange is lazy range in Py3; range() is lazy too — verify any len()/index assumptions."
+          }
+        ],
+        "imports": [],
+        "candidateEdits": [
+          {
+            "line": 2,
+            "before": "for i in xrange(2):\r",
+            "after": "for i in range(2):\r",
+            "path": "sampleproj-1.0/pkg/legacy.py",
+            "rule": "BROWSER-COMPAT-XRANGE"
+          }
+        ],
+        "dependencies": [],
+        "extra": {},
+        "analyzeKind": "python"
+      },
+      {
+        "path": "sampleproj-1.0/pkg/mod.py",
+        "category": "python",
+        "ok": true,
+        "bytes": 95,
+        "lines": 5,
+        "findings": [
+          {
+            "rule": "BROWSER-MUTABLE-DEFAULT",
+            "title": "Mutable default argument (shared across calls)",
+            "kind": "detection",
+            "risk": "MEDIUM",
+            "line": 4,
+            "column": 1,
+            "excerpt": "def build(items=[]):"
+          },
+          {
+            "rule": "UTF001",
+            "title": "open() without encoding (locale-dependent default; Core Drill Bit candidate)",
+            "kind": "candidate",
+            "risk": "LOW",
+            "line": 5,
+            "column": 12,
+            "excerpt": "return open('data.txt').read()",
+            "suggestion": "add encoding='utf-8' for text mode"
+          }
+        ],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [],
+        "extra": {},
+        "analyzeKind": "python"
+      },
+      {
+        "path": "sampleproj-1.0/pyproject.toml",
+        "category": "packaging",
+        "ok": true,
+        "bytes": 157,
+        "lines": 8,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [
+          {
+            "name": "attrs",
+            "spec": "attrs>=23",
+            "source": "pyproject.toml dependencies"
+          },
+          {
+            "name": "click",
+            "spec": "click",
+            "source": "pyproject.toml dependencies"
+          }
+        ],
+        "requiresPython": ">=3.13",
+        "extra": {
+          "project": "demo-project"
+        },
+        "analyzeKind": "manifest"
+      },
+      {
+        "path": "sampleproj-1.0/requirements.txt",
+        "category": "packaging",
+        "ok": true,
+        "bytes": 36,
+        "lines": 3,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [
+          {
+            "name": "requests",
+            "spec": "requests>=2.31",
+            "source": "requirements"
+          },
+          {
+            "name": "numpy",
+            "spec": "numpy==2.0",
+            "source": "requirements"
+          }
+        ],
+        "requiresPython": null,
+        "extra": {},
+        "analyzeKind": "manifest"
+      },
+      {
+        "path": "sampleproj-1.0/setup.cfg",
+        "category": "packaging",
+        "ok": true,
+        "bytes": 79,
+        "lines": 7,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [
+          {
+            "name": "tomli",
+            "spec": "tomli",
+            "source": "setup.cfg install_requires"
+          },
+          {
+            "name": "pyyaml",
+            "spec": "pyyaml",
+            "source": "setup.cfg install_requires"
+          }
+        ],
+        "requiresPython": null,
+        "extra": {
+          "project": "demo"
+        },
+        "analyzeKind": "manifest"
+      },
+      {
+        "path": "sampleproj-1.0/stub.pyi",
+        "category": "stub",
+        "ok": true,
+        "bytes": 37,
+        "lines": 1,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [],
+        "extra": {},
+        "analyzeKind": "python"
+      }
+    ],
+    "dsm": {
+      "nodes": [
+        "ext.so",
+        "notebook.ipynb",
+        "__init__",
+        "helper",
+        "legacy",
+        "mod",
+        "stub.pyi"
+      ],
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "edges": [],
+      "outDegree": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inDegree": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topologicalOrder": [
+        "__init__",
+        "ext.so",
+        "helper",
+        "legacy",
+        "mod",
+        "notebook.ipynb",
+        "stub.pyi"
+      ],
+      "cyclicModules": [],
+      "reachability": [
+        {
+          "module": "ext.so",
+          "reaches": 0
+        },
+        {
+          "module": "notebook.ipynb",
+          "reaches": 0
+        },
+        {
+          "module": "__init__",
+          "reaches": 0
+        },
+        {
+          "module": "helper",
+          "reaches": 0
+        },
+        {
+          "module": "legacy",
+          "reaches": 0
+        },
+        {
+          "module": "mod",
+          "reaches": 0
+        },
+        {
+          "module": "stub.pyi",
+          "reaches": 0
+        }
+      ]
+    },
+    "rules": [
+      {
+        "rule": "BROWSER-COMPAT-XRANGE",
+        "risk": "LOW",
+        "kind": "candidate",
+        "title": "Legacy name 'xrange' (browser candidate → 'range')",
+        "count": 2
+      },
+      {
+        "rule": "BROWSER-PY2-PRINT",
+        "risk": "HIGH",
+        "kind": "detection",
+        "title": "Python 2 print statement (syntax error in Py3)",
+        "count": 2
+      },
+      {
+        "rule": "BROWSER-MUTABLE-DEFAULT",
+        "risk": "MEDIUM",
+        "kind": "detection",
+        "title": "Mutable default argument (shared across calls)",
+        "count": 1
+      },
+      {
+        "rule": "UTF001",
+        "risk": "LOW",
+        "kind": "candidate",
+        "title": "open() without encoding (locale-dependent default; Core Drill Bit candidate)",
+        "count": 1
+      }
+    ],
+    "candidates": [
+      {
+        "path": "sampleproj-1.0/notebook.ipynb",
+        "line": 3,
+        "before": "for i in xrange(2):",
+        "after": "for i in range(2):",
+        "rule": "BROWSER-COMPAT-XRANGE"
+      },
+      {
+        "path": "sampleproj-1.0/pkg/legacy.py",
+        "line": 2,
+        "before": "for i in xrange(2):\r",
+        "after": "for i in range(2):\r",
+        "rule": "BROWSER-COMPAT-XRANGE"
+      }
+    ],
+    "blocked": [
+      {
+        "path": "sampleproj-1.0/notebook.ipynb",
+        "line": 2,
+        "rule": "BROWSER-PY2-PRINT",
+        "title": "Python 2 print statement (syntax error in Py3)",
+        "risk": "HIGH",
+        "excerpt": "print hello"
+      },
+      {
+        "path": "sampleproj-1.0/pkg/legacy.py",
+        "line": 1,
+        "rule": "BROWSER-PY2-PRINT",
+        "title": "Python 2 print statement (syntax error in Py3)",
+        "risk": "HIGH",
+        "excerpt": "print old_style"
+      },
+      {
+        "path": "sampleproj-1.0/pkg/mod.py",
+        "line": 4,
+        "rule": "BROWSER-MUTABLE-DEFAULT",
+        "title": "Mutable default argument (shared across calls)",
+        "risk": "MEDIUM",
+        "excerpt": "def build(items=[]):"
+      }
+    ],
+    "skipped": [
+      {
+        "path": "sampleproj-1.0/data.csv",
+        "reason": "unsupported file type"
+      }
+    ],
+    "excluded": [
+      {
+        "path": "sampleproj-1.0/.env",
+        "reason": "credential/private/generated artifact excluded by default"
+      },
+      {
+        "path": "sampleproj-1.0/.git/config",
+        "reason": "environment/build/cache directory excluded by default"
+      },
+      {
+        "path": "sampleproj-1.0/.venv/lib/python3.15/site-packages/dep.py",
+        "reason": "environment/build/cache directory excluded by default"
+      },
+      {
+        "path": "sampleproj-1.0/node_modules/x/index.py",
+        "reason": "environment/build/cache directory excluded by default"
+      },
+      {
+        "path": "sampleproj-1.0/__pycache__/junk.pyc",
+        "reason": "environment/build/cache directory excluded by default"
+      }
+    ],
+    "warnings": [],
+    "dependencies": [
+      {
+        "name": "attrs",
+        "spec": "attrs>=23",
+        "source": "pyproject.toml dependencies",
+        "path": "sampleproj-1.0/pyproject.toml"
+      },
+      {
+        "name": "click",
+        "spec": "click",
+        "source": "pyproject.toml dependencies",
+        "path": "sampleproj-1.0/pyproject.toml"
+      },
+      {
+        "name": "requests",
+        "spec": "requests>=2.31",
+        "source": "requirements",
+        "path": "sampleproj-1.0/requirements.txt"
+      },
+      {
+        "name": "numpy",
+        "spec": "numpy==2.0",
+        "source": "requirements",
+        "path": "sampleproj-1.0/requirements.txt"
+      },
+      {
+        "name": "tomli",
+        "spec": "tomli",
+        "source": "setup.cfg install_requires",
+        "path": "sampleproj-1.0/setup.cfg"
+      },
+      {
+        "name": "pyyaml",
+        "spec": "pyyaml",
+        "source": "setup.cfg install_requires",
+        "path": "sampleproj-1.0/setup.cfg"
+      }
+    ],
+    "importsSummary": [],
+    "forge": {
+      "tier": "industrial",
+      "effort": 11,
+      "finalState": "jammed"
+    },
+    "evidence_class": "LOCAL_STATIC_PRE_SCREEN",
+    "score": null
+  }
+}

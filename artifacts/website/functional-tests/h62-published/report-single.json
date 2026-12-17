@@ -1,0 +1,84 @@
+{
+  "format": "3lowball-arena-report/1",
+  "generator": "3lowball Arena (browser local pre-screen)",
+  "disclaimer": "Static pre-screen only. Not OEP evidence; no competitive Lowball Score. Nothing here is a confirmed performance improvement.",
+  "report": {
+    "format": "3lowball-arena-report/1",
+    "id": "1738eb64-00cf-46d5-aa8d-0ea5fe652149",
+    "timestamp": "2026-12-17T14:58:24.621Z",
+    "alias": "local files",
+    "source": "files",
+    "state": "COMPLETE",
+    "summary": {
+      "discovered": 1,
+      "analyzed": 1,
+      "metadataOnly": 0,
+      "skipped": 0,
+      "excludedCount": 0,
+      "lines": 5,
+      "rulesTriggered": 0,
+      "candidates": 0,
+      "blocked": 0,
+      "errors": 0,
+      "limitsHit": false,
+      "elapsedMs": 89
+    },
+    "files": [
+      {
+        "path": "single.py",
+        "category": "python",
+        "ok": true,
+        "bytes": 49,
+        "lines": 5,
+        "findings": [],
+        "imports": [],
+        "candidateEdits": [],
+        "dependencies": [],
+        "extra": {},
+        "analyzeKind": "python"
+      }
+    ],
+    "dsm": {
+      "nodes": [
+        "single"
+      ],
+      "matrix": [
+        [
+          0
+        ]
+      ],
+      "edges": [],
+      "outDegree": [
+        0
+      ],
+      "inDegree": [
+        0
+      ],
+      "topologicalOrder": [
+        "single"
+      ],
+      "cyclicModules": [],
+      "reachability": [
+        {
+          "module": "single",
+          "reaches": 0
+        }
+      ]
+    },
+    "rules": [],
+    "candidates": [],
+    "blocked": [],
+    "skipped": [],
+    "excluded": [],
+    "warnings": [],
+    "dependencies": [],
+    "importsSummary": [],
+    "forge": {
+      "tier": "manual",
+      "effort": 0,
+      "finalState": "precision-pass"
+    },
+    "evidence_class": "LOCAL_STATIC_PRE_SCREEN",
+    "score": null
+  }
+}

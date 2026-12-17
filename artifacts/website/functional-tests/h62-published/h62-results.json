@@ -1,0 +1,514 @@
+{
+  "base": "https://graomelo.github.io/3lowball-arena/",
+  "ranAt": "2026-12-17T14:58:52.973Z",
+  "total": 101,
+  "passed": 101,
+  "failed": 0,
+  "results": [
+    {
+      "name": "homepage is Arena submission experience at root",
+      "ok": true,
+      "detail": "(root)"
+    },
+    {
+      "name": "title reflects product",
+      "ok": true,
+      "detail": "3lowball Arena — Submit. Analyze. Visualize. Export."
+    },
+    {
+      "name": "primary nav simplified: Arena History Catalog About Documentation",
+      "ok": true,
+      "detail": "Arena,History,Catalog,About,Documentation"
+    },
+    {
+      "name": "first viewport (1440x900) shows wordmark, 4-color dropzone, Select files/folder/Import ZIP, GitHub URL, SUBMIT PROJECT, privacy",
+      "ok": true,
+      "detail": "privacy bottom 537 <= 900"
+    },
+    {
+      "name": "four-color identity in dropzone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "homepage has no horizontal overflow",
+      "ok": true,
+      "detail": "1440/1440"
+    },
+    {
+      "name": "no infrastructure controls/text in homepage UX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "institutional page #about renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "institutional page #technology renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "institutional page #research renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "institutional page #funding renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nav target #catalog opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nav target #docs opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy deep link #dashboard preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy deep link #cpu-league preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy deep link #gpu-league preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy deep link #compatibility-league preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy deep link #inspector preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy deep link #calculator preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy deep link #methodology preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy deep link #submission-guide preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy deep link #analysis preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "#diagnostic deep link preserved without infrastructure UI",
+      "ok": true,
+      "detail": "{\"analysisShown\":true,\"hasTrusted\":false,\"hasWorkerSection\":false}"
+    },
+    {
+      "name": "legacy Score Calculator still recomputes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "returning #arena shows product homepage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zero console errors on homepage & navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case1: SELECTED state with immediate visible feedback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case1: real single-file analysis completes",
+      "ok": true,
+      "detail": "COMPLETE"
+    },
+    {
+      "name": "case1: results visible in viewport after completion",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"top\":0,\"vh\":900}"
+    },
+    {
+      "name": "case1: report shows overview, files, capabilities, rules, evidence class",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case1: clean file → Forge Precision Pass, no patches enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case1: publish evidence is clearly disabled (not operational)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case1: downloaded report format/evidence_class/score null",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case1: local-only — no foreign requests, no POST",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "case1: zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case2: deterministic state transitions observed from engine events",
+      "ok": true,
+      "detail": "SELECTED→IMPORTING→PREPARING→ANALYZING→COMPARING→GENERATING_REPORT→COMPLETE"
+    },
+    {
+      "name": "case2: processed counter increments per file (actual events)",
+      "ok": true,
+      "detail": "0,1,2"
+    },
+    {
+      "name": "case2: detects Python 2 syntax + legacy names + candidates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case2: report lists both files and DSM/module info",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case2: Forge shows Industrial tier and Jammed (blocked transforms) with live findings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case2: Fuse static verdict is OUT for legacy blockers (no RAISE from static)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case2: OEP import evaluates action/score/integrity locally (E2 sample)",
+      "ok": true,
+      "detail": "OEP packet evaluated · action INCONCLUSIVE · Lowball Score INCONCLUSIVE · integrity E2 (Ed25519 valid). insufficient or noisy evidence."
+    },
+    {
+      "name": "case2: Fuse verdict reflects OEP INCONCLUSIVE (never fabricated RAISE)",
+      "ok": true,
+      "detail": "CPython 3.15 · spades       INCONCLUSIVE       CHECKOUTRAISEHEADS UPFOLDDROP ITALL IN       Classifi"
+    },
+    {
+      "name": "case2: report export includes state COMPLETE, rule counts and candidates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case2: patch candidate export (clearly labelled static suggestions)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case2: local-only (no foreign requests) and zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case2: Save to History works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case3: folder selection recognised (folder import)",
+      "ok": true,
+      "detail": "Ready: 17 file(s) selected."
+    },
+    {
+      "name": "case3: complete local project reaches COMPLETE",
+      "ok": true,
+      "detail": "COMPLETE | Analysis completed. Report, candidates and exports are ready below."
+    },
+    {
+      "name": "case3: import summary shown (supported/skipped/excluded counts)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case3: dependencies + requires-python + notebook + stub analyzed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case3: excluded/unsupported files are never analyzed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case3: .env/.git/.venv/node_modules listed as excluded (not silent)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case3: unsupported data.csv listed as skipped (not silent)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case3: compiled extension recognised as metadata-only artifact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case3: notebook analyzed (code cells) without execution",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case3: zero console errors and local-only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case4: ZIP archive ready state (SELECTED)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case4: ZIP analysis completes",
+      "ok": true,
+      "detail": "COMPLETE"
+    },
+    {
+      "name": "case4: deflated ZIP extracted (>=30 python files incl. generated modules)",
+      "ok": true,
+      "detail": "files=42"
+    },
+    {
+      "name": "case4: ZIP excluded/unsupported recognized",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case4: ZIP analysis zero console errors and local-only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case4b: source distribution tar.gz analyzed",
+      "ok": true,
+      "detail": "COMPLETE files=11"
+    },
+    {
+      "name": "case5: GitHub URL queues repository (SELECTED)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case5: public GitHub repository imported and analyzed over HTTPS",
+      "ok": true,
+      "detail": "state=COMPLETE files=10 alias=github:pypa/sampleproject@621e4974ca"
+    },
+    {
+      "name": "case5: only api.github.com / raw.githubusercontent.com contacted (no credentials)",
+      "ok": true,
+      "detail": "api.github.com,raw.githubusercontent.com"
+    },
+    {
+      "name": "case5: zero console errors during GitHub import",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case6: manifests produce dependency declarations (attrs, click, requests, numpy, tomli, pyyaml)",
+      "ok": true,
+      "detail": "attrs,click,requests,numpy,tomli,pyyaml"
+    },
+    {
+      "name": "case6: requires-python detected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case7: notebook code cells analyzed without execution",
+      "ok": true,
+      "detail": "state=COMPLETE"
+    },
+    {
+      "name": "case8: unsupported file never silently ignored (listed as skipped, PARTIAL)",
+      "ok": true,
+      "detail": "PARTIAL"
+    },
+    {
+      "name": "case9: empty submit gives clear guidance (no silent wait)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case9: empty ZIP rejected with clear message",
+      "ok": true,
+      "detail": "No project files were found. Choose Python files, a project folder, a ZIP archive or a public GitHub repository."
+    },
+    {
+      "name": "case10: malformed archive rejected",
+      "ok": true,
+      "detail": "The archive is malformed or corrupt and was rejected."
+    },
+    {
+      "name": "case10: unsafe archive path rejected",
+      "ok": true,
+      "detail": "The archive contains an unsafe path (e.g. ../ or absolute) and was rejected."
+    },
+    {
+      "name": "case11: oversized file exceeds per-file limit, flagged partial (not silent)",
+      "ok": true,
+      "detail": "PARTIAL"
+    },
+    {
+      "name": "case12: Worker failure handled with main-thread fallback + visible warning",
+      "ok": true,
+      "detail": "COMPLETE"
+    },
+    {
+      "name": "case12: no uncaught JS errors from Worker abort",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case13: GitHub rate limit → BLOCKED with concise message + ZIP alternative (no retry loop)",
+      "ok": true,
+      "detail": "Repository import temporarily unavailable (GitHub rate limit or access restriction). Try again later or import a ZIP archive instead."
+    },
+    {
+      "name": "case13: retry control available after block",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case14: full pipeline works with Cloudflare unavailable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case14: product makes zero requests to the Worker",
+      "ok": true,
+      "detail": "0 requests"
+    },
+    {
+      "name": "case14: zero console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case15: cancellation produces CANCELLED state, message, hides results, retry enabled",
+      "ok": true,
+      "detail": "CANCELLED | Cancelled. You can retry or choose another project."
+    },
+    {
+      "name": "case16: report export download JSON valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case16: candidate patches export download valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case17: History page lists saved analysis",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case17: history persists after refresh (IndexedDB)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case17: history export valid & sanitized (no source text/excerpts/candidates)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case18: saved report opens from history (sanitized view)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case17: zero console errors on history flows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case18: clear all local data works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case18: history restore from exported file works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case18: delete single report works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case19: mobile homepage no horizontal overflow",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "name": "case19: mobile nav toggle visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case19: mobile submission completes and results render without overflow",
+      "ok": true,
+      "detail": "{\"st\":\"COMPLETE\",\"sw\":390,\"cw\":390,\"resHidden\":false}"
+    },
+    {
+      "name": "case19: zero console errors mobile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case20: keyboard Enter on 'Select files' opens file chooser; file selected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case20: SUBMIT PROJECT reachable via Tab",
+      "ok": true,
+      "detail": "submit-project"
+    },
+    {
+      "name": "case20: keyboard-only submission completes",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

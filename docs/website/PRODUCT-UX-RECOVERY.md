@@ -145,6 +145,29 @@ style-src 'self' preserved); no external fonts/CDNs/tracking.
 - Screenshots: `artifacts/website/screenshots/h62/` (local-only, gitignored); evidence JSON:
   `artifacts/website/functional-tests/h62/`.
 
+## Production qualification (2026-12-17, published site)
+- Published URL: `https://graomelo.github.io/3lowball-arena/` (root = product homepage; title
+  "3lowball Arena — Submit. Analyze. Visualize. Export."; deployed from `main` commit `5f3939a`).
+- Playwright H62 against production: **101/101 checks PASS** (`artifacts/website/functional-tests/h62-published/h62-results.json`).
+  The very first production run scored 100/101 solely because a static asset returned a transient GitHub
+  Pages 503 (console error); a navigation probe re-run and the second full run were clean (101/101).
+- Responsive matrix against production: **56/56 PASS** (360/390/768/1024/1440/1920 across pages +
+  reduced-motion submission) — `artifacts/website/functional-tests/h62-published/responsive.json`.
+- Lighthouse mobile on production (2 runs, lab, 4× CPU throttle): Performance **67 / 77**, Accessibility
+  **100 / 100**, Best Practices **100 / 100**, SEO **100 / 100**, LCP **1.5 s / 1.2 s**, CLS **0 / 0**,
+  transferred **83 KiB**. Performance remains below the 90 target on this host lab (TBT dominated by
+  throttled JS parse/exec); reported as measured, not hidden.
+- Cloudflare Worker unchanged and re-verified: `scripts/verify-deployment.mjs` → **17/17 PASS**; from the
+  published origin `GET /health` 200 (`1.0.0`, production) and `GET /capabilities` 200 via CORS
+  (`python_execution:false`, `report_submission:false`, `budget_status:local_only`, `github_public_reads:false`).
+  The product makes **zero** requests to the Worker during submissions (test case 14).
+- Real public GitHub import verified from production: `pypa/sampleproject` imported via
+  `api.github.com` + `raw.githubusercontent.com` only (no credentials) and analyzed locally.
+- Screenshots (gitignored local evidence): `artifacts/website/screenshots/h62/` (local) and
+  `artifacts/website/screenshots/h62-published/` (production).
+- Secrets: 0 hits of the Cloudflare token value across 105 candidate files; no `.env`/bundle tracked.
+  Cloudflare deployment, D1/KV/R2/Queues, billing and other Workers were not touched.
+
 ## Remaining limitations (honest)
 - Static pre-screen only (string/comment-aware lexical rules) — not the Core Drill Bit AST engine;
   no Fuse runtime experiments or performance confirmation in browser; no competitive score from static

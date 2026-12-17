@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://graomelo.github.io/3lowball-arena/sitemap.xml

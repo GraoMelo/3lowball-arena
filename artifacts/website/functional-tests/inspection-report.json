@@ -1,0 +1,45 @@
+{
+  "format": "arena-lite-evidence-inspection/1",
+  "local_only": true,
+  "upload": false,
+  "validation_errors": [],
+  "score": {
+    "status": "INCONCLUSIVE",
+    "score": null,
+    "components": {},
+    "formula_version": "1.0",
+    "profile_id": "default-v1",
+    "reasons": [
+      "relative noise 10.02% exceeds threshold 3%"
+    ]
+  },
+  "action": {
+    "action": "INCONCLUSIVE",
+    "note": "insufficient or noisy evidence"
+  },
+  "crypto": {
+    "canonicalization": "jcs-rfc8785",
+    "digestClaimed": "0d22a13c98a9d3359daa42e530bc3ab9a028b71058a69cc43f6eaeacd6b0c745",
+    "digestComputed": "0d22a13c98a9d3359daa42e530bc3ab9a028b71058a69cc43f6eaeacd6b0c745",
+    "digestMatch": true,
+    "signaturePresent": true,
+    "signatureValid": true,
+    "signatureError": null,
+    "computedClass": "E2",
+    "note": "Signature valid over JCS canonical content (integrity-verified; not independent reproduction)."
+  },
+  "packet_summary": {
+    "submission_id": "6cbf3340fbd440ab94fd1520a1efbb40",
+    "oep_version": "0.1",
+    "packet_type": "public",
+    "evidence_class_claimed": "E2",
+    "evidence_class_computed": "E2",
+    "python_version": "3.15",
+    "workload": {
+      "id": "experiment_workload",
+      "revision": "experiment_workload-05e5615dd759"
+    },
+    "score_status": "INCONCLUSIVE",
+    "score_total": null
+  }
+}

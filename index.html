@@ -3,31 +3,317 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CMR6LfKo+1RT7FfI0+cHVjofAPdHN2f0yKRTOMFyXdg='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://3lowball-arena-api.everton-win32.workers.dev http://127.0.0.1:8787; worker-src 'self'; object-src 'none'; base-uri 'self'">
   <meta name="referrer" content="no-referrer">
-  <title>3lowball Arena Lite — Heterogeneous Computing League</title>
+  <meta name="description" content="3lowball is an independent open-source engineering framework to modernize Python software, measure performance and preserve reliability through reproducible experiments. The lowest valid state wins.">
+  <meta name="theme-color" content="#10151E">
+  <link rel="canonical" href="https://graomelo.github.io/3lowball-arena/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="3lowball">
+  <meta property="og:title" content="3lowball — Software evolves. Evidence matters.">
+  <meta property="og:description" content="Independent open-source DeepTech initiative: static modernization (Drill Bit), bounded runtime experiments (Fuse), sparse DSM attribution and privacy-preserving evidence.">
+  <meta property="og:url" content="https://graomelo.github.io/3lowball-arena/">
+  <meta property="og:image" content="https://graomelo.github.io/3lowball-arena/assets/brand/og.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>3lowball — Software evolves. Evidence matters.</title>
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"3lowball","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","license":"https://opensource.org/licenses/MIT","description":"Evidence-driven Python engineering framework: static modernization, runtime experiments and reproducible performance evidence.","url":"https://graomelo.github.io/3lowball-arena/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
   <script type="module" src="assets/js/main.js"></script>
   <script type="module" src="assets/js/viewer.js"></script>
+  <script type="module" src="assets/js/motion.js"></script>
+  <script type="module" src="assets/js/demo.js"></script>
+  <script type="module" src="assets/js/i18n.js"></script>
+  <script type="module" src="assets/js/diagnostic.js"></script>
+  <script type="module" src="assets/js/analysis.js"></script>
 </head>
 <body>
+  <div id="progress" aria-hidden="true"></div>
   <header class="site-header">
-    <div class="brand">3lowball <span class="tagline">Arena Lite · Python Differential State Mapping Framework</span></div>
-    <nav class="main-nav" aria-label="Arena Lite views">
-      <a data-nav href="#dashboard">Dashboard</a>
-      <a data-nav href="#cpu-league">CPU League</a>
-      <a data-nav href="#gpu-league">GPU League</a>
-      <a data-nav href="#compatibility-league">Compatibility</a>
-      <a data-nav href="#catalog">Optimization Catalog</a>
-      <a data-nav href="#inspector">Evidence Inspector</a>
-      <a data-nav href="#calculator">Score Calculator</a>
-      <a data-nav href="#methodology">Methodology</a>
-      <a data-nav href="#submission-guide">Submission Guide</a>
-      <a data-nav href="#docs">Documentation</a>
+    <div class="brand">
+      <a href="#home" aria-label="3lowball home">
+        <img src="assets/brand/wordmark.svg" alt="" width="150" height="28">
+      </a>
+    </div>
+    <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="main-nav" id="site-nav" aria-label="Institutional sections">
+      <a href="#technology" data-i18n="nav_technology">Technology</a>
+      <a href="#evidence" data-i18n="nav_evidence">Evidence</a>
+      <a href="#arena-demo" data-i18n="nav_demo">Arena Demo</a>
+      <a href="#funding" data-i18n="nav_funding">Research &amp; Funding</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <label class="visually-hidden" for="lang-select">Language</label>
+      <select id="lang-select" class="lang-select" aria-label="Language">
+        <option value="en">EN</option><option value="pt">PT</option><option value="es">ES</option>
+      </select>
+      <a class="cta" href="#dashboard" data-i18n="nav_arena">Explore the Arena</a>
     </nav>
   </header>
+  <a href="#dashboard" class="skip-arena visually-hidden">Skip to Arena app</a>
 
-  <main>
+  <main id="app"><div id="landing">
+  <div class="landing">
+    <!-- §01 HERO -->
+    <section class="block" id="home" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div class="reveal">
+          <p class="eyebrow" data-i18n="hero_eyebrow">Independent DeepTech initiative · Open source · Python</p>
+          <h1 class="hero-title" id="hero-heading"><span data-i18n="hero_title_a">Software evolves.</span><br><span class="accent" data-i18n="hero_title_b">Evidence matters.</span></h1>
+          <p class="lede" data-i18n="hero_lede">3lowball is an independent open-source engineering framework designed to modernize Python software, measure performance and preserve reliability through reproducible experiments.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="#dashboard" data-i18n="cta_arena">Explore the Arena</a>
+            <a class="btn ghost" href="#technology" data-i18n="cta_technology">Explore the Technology</a>
+          </div>
+          <p><a class="text-link" href="#funding" data-i18n="cta_funding">Research &amp; Funding</a></p>
+          <p class="scroll-cue" aria-hidden="true">Scroll to enter</p>
+        </div>
+        <figure class="reveal reveal-delay">
+          <img src="assets/illustrations/versions.svg" alt="Concept diagram: interpreter versions converging on a validated state" width="640" height="400">
+          <figcaption>CONCEPT — experimental transformations converge on valid optimized states. Not measured results.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <!-- §02 PROBLEM -->
+    <section class="block reveal" id="problem" aria-labelledby="problem-title">
+      <p class="eyebrow">02 — The Problem</p>
+      <h2 class="section-title" id="problem-title" data-i18n="problem_title">The hidden cost of software evolution</h2>
+      <p class="lede">Python codebases age in public: interpreters move, dependencies drift, and every upgrade reopens the same expensive questions. Without reproducible evidence, teams pay for uncertainty — in slowed modernization, repeated regression testing, and performance claims nobody can verify.</p>
+      <div class="problem-list">
+        <div class="card"><h3>Aging codebases</h3><p>Long-lived Python projects accumulate idioms from older interpreters that newer versions deprecate or reinterpret.</p></div>
+        <div class="card"><h3>Compatibility uncertainty</h3><p>"Probably compatible" is not a result. Untested interpreters must stay UNTESTED — never quietly assumed.</p></div>
+        <div class="card"><h3>Expensive manual modernization</h3><p>Hand-reviewing every candidate change across versions consumes the scarcest resource: maintainer time.</p></div>
+        <div class="card"><h3>Unverified performance claims</h3><p>A faster median on one laptop is marketing, not evidence. Noise, samples and hardware must travel with the number.</p></div>
+        <div class="card"><h3>Repeated regression testing</h3><p>Every optimization experiment that skips functional validation risks shipping a faster, broken program.</p></div>
+        <div class="card"><h3>Thin open-source resources</h3><p>Independent maintainers need tooling that produces auditable evidence cheaply — not another opaque dashboard.</p></div>
+      </div>
+    </section>
+    <!-- §03 EVIDENCE -->
+    <section class="block reveal" id="evidence" aria-labelledby="evidence-title">
+      <p class="eyebrow">03 — Current Technical Evidence</p>
+      <h2 class="section-title" id="evidence-title" data-i18n="evidence_title">Verified development metrics</h2>
+      <p class="lede">Development metrics from release <strong>v0.7.0-rc.1</strong> (experimental release candidate, PARTIAL). These measure the project's own test qualification — they are not adoption, revenue or performance-gain claims.</p>
+      <div class="stats">
+        <div class="stat-card"><div class="stat-num"><span data-count="450">450</span></div><p class="stat-label">passing tests at H25 capture (451 total, 1 host-skip)</p></div>
+        <div class="stat-card"><div class="stat-num"><span data-count="15">15</span></div><p class="stat-label">executable static Drill Bit rules (9 candidate-producing, 6 detection-only)</p></div>
+        <div class="stat-card"><div class="stat-num"><span data-count="11">11</span></div><p class="stat-label">consecutive local gates PASS (G15–G25); overall qualification remains PARTIAL</p></div>
+        <div class="stat-card"><div class="stat-num">MIT</div><p class="stat-label">Core license — free and open source, no runtime dependencies</p></div>
+      </div>
+      <p><span class="release-tag">v0.7.0-rc.1 · honest blockers: GPU BLOCKED on release host · CPython 3.13/3.14 UNTESTED there · no sandbox backend</span></p>
+      <p class="stat-label">Full receipts: <span class="code-block">artifacts/harness/H15…H25</span> and <span class="code-block">LIMITATIONS.md</span> in the core repository documentation set.</p>
+    </section>
+    <!-- §04 TECHNOLOGY -->
+    <section class="block" id="technology" aria-labelledby="technology-title">
+      <p class="eyebrow">04 — Technology</p>
+      <h2 class="section-title reveal" id="technology-title" data-i18n="technology_title">Two engines. One method.</h2>
+      <div class="feature">
+        <div class="feature-grid">
+          <div class="reveal">
+            <p class="num">01 / 03</p><h3>Drill Bit</h3>
+            <p class="strap">Precision before transformation.</p>
+            <p>Static modernization grounded in executable specifications: 15 versioned rules scan your codebase without importing target code, propose candidate patches with full traceability, and never modify your originals. The bundled Forge visualizes risk tiers from manual inspection tools to the infernal drill — simulation state, always labelled.</p>
+          </div>
+          <figure class="reveal"><img src="assets/illustrations/drill-industrial.svg" alt="Original illustration of the industrial Drill Bit" width="640" height="400" loading="lazy" decoding="async"><figcaption>DRILL BIT — INDUSTRIAL TIER · ORIGINAL ILLUSTRATION</figcaption></figure>
+        </div>
+        <figure class="reveal" aria-label="Drill Bit tool tiers"><img src="assets/illustrations/deck.svg" alt="Four-color deck: clubs, diamonds, hearts, spades stages" width="640" height="400" loading="lazy" decoding="async"><figcaption>FOUR-COLOR DECK — ♣ PRE-FLOP · ♦ FLOP · ♥ TURN · ♠ RIVER</figcaption></figure>
+      </div>
+      <div class="feature">
+        <div class="feature-grid">
+          <figure class="reveal"><img src="assets/illustrations/fuse.svg" alt="Fuse pipeline: compatibility, baseline, experiments to minimal valid patch" width="640" height="400" loading="lazy" decoding="async"><figcaption>FUSE PIPELINE — COMPATIBILITY → BASELINE → BOUNDED EXPERIMENTS</figcaption></figure>
+          <div class="reveal">
+            <p class="num">02 / 03</p><h3>Fuse</h3>
+            <p class="strap">Performance within constraints.</p>
+            <p>Differential testing and performance measurement across interpreter versions — inside explicit budgets and isolation gates. Fuse measures baselines with raw samples, guards against noise, and refuses to claim gains without functional validation. Interpreters appear as seats in the Arena: CHECK, OUT, RAISE, HEADS UP.</p>
+          </div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-grid">
+          <div class="reveal">
+            <p class="num">03 / 03</p><h3>DSM Performance</h3>
+            <p class="strap">Every transformation has a history.</p>
+            <p>Sparse dependency matrices (DSM) record which experimental variables actually interact. From that graph, 3lowball selects bounded experiments, attributes gains or regressions to specific transformations, and reduces successful runs to a minimal valid patch — the smallest change that still validates.</p>
+          </div>
+          <figure class="reveal"><img src="assets/illustrations/dsm.svg" alt="Sparse dependency matrix visualization" width="640" height="400" loading="lazy" decoding="async"><figcaption>SPARSE DSM — UNKNOWN IS NEVER TREATED AS INDEPENDENCE</figcaption></figure>
+        </div>
+        <figure class="reveal"><img src="assets/illustrations/state-graph.svg" alt="Experimental state graph from Pre-flop to River and minimal valid patch" width="640" height="400" loading="lazy" decoding="async"><figcaption>STATE GRAPH — FOUR STREETS TO A MINIMAL VALID PATCH</figcaption></figure>
+      </div>
+      <div class="feature"><div class="feature-grid">
+        <figure class="reveal"><img src="assets/illustrations/drill-manual.svg" alt="Manual drill" width="640" height="400" loading="lazy" decoding="async"><figcaption>MANUAL DRILL</figcaption></figure>
+        <figure class="reveal"><img src="assets/illustrations/drill-portable.svg" alt="Portable drill" width="640" height="400" loading="lazy" decoding="async"><figcaption>PORTABLE DRILL</figcaption></figure>
+        <figure class="reveal"><img src="assets/illustrations/drill-infernal.svg" alt="Infernal drill" width="640" height="400" loading="lazy" decoding="async"><figcaption>INFERNAL DRILL — DEEP EXPLORATION, SIMULATED STATE LABELLED</figcaption></figure>
+        <figure class="reveal"><img src="assets/illustrations/opponents.svg" alt="Pixel-art opponents representing interpreters" width="640" height="400" loading="lazy" decoding="async"><figcaption>PIXEL-ART OPPONENTS — SELECTIVE 8-BIT VOCABULARY</figcaption></figure>
+      </div></div>
+    </section>
+    <!-- §05 COMPUTE -->
+    <section class="block reveal" id="compute" aria-labelledby="compute-title">
+      <p class="eyebrow">05 — Heterogeneous Computing</p>
+      <h2 class="section-title" id="compute-title" data-i18n="compute_title">Compute beyond boundaries</h2>
+      <p class="lede">3lowball is CPU-first: the entire methodology runs on stock hardware with zero required dependencies. Optional accelerator backends accelerate 3lowball's own laboratory computations — they are never conflated with benchmarking GPU applications, and untested hardware is never advertised as support.</p>
+      <figure class="reveal"><img src="assets/illustrations/compute.svg" alt="CPU available, GPU blocked on the release host" width="640" height="400" loading="lazy" decoding="async"><figcaption>BACKEND STATUS ON THE v0.7.0-rc.1 RELEASE HOST</figcaption></figure>
+      <div class="table-scroll"><table class="status-table">
+        <thead><tr><th>Backend</th><th>Status</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>CPython (CPU)</td><td><span class="badge b-available">AVAILABLE</span></td><td>Default. Full Drill Bit + Fuse methodology.</td></tr>
+          <tr><td>NumPy (lazy)</td><td><span class="badge b-available">AVAILABLE</span></td><td>Optional; CPU↔NumPy crossover measured in the B01–B10 laboratory.</td></tr>
+          <tr><td>CUDA</td><td><span class="badge b-blocked">BLOCKED</span></td><td>No verified accelerator on the release host — never simulated as GPU.</td></tr>
+          <tr><td>ROCm / SYCL / Metal / TT-NN</td><td><span class="badge b-experimental">EXPERIMENTAL</span></td><td>Discovery probes exist (SPEC-002); execution unqualified.</td></tr>
+          <tr><td>Mock backend</td><td><span class="badge b-planned">EXPERIMENTAL</span></td><td>Tests only. Mock execution is never presented as GPU evidence.</td></tr>
+          <tr><td>Future accelerators</td><td><span class="badge b-planned">PLANNED</span></td><td>Qualification requires real hardware runs and published evidence.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="stat-label">UNTESTED interpreters/backends stay in denominators — they are never silently excluded to inflate scores.</p>
+    </section>
+    <!-- §06 OPEN EVIDENCE PROTOCOL -->
+    <section class="block reveal" id="protocol" aria-labelledby="protocol-title">
+      <p class="eyebrow">06 — Open Evidence Protocol</p>
+      <h2 class="section-title" id="protocol-title" data-i18n="protocol_title">Your code stays yours</h2>
+      <p class="lede">Experiments run locally, under an explicit <code>--execute</code> flag, on trusted fixtures. Only a minimized, allowlisted public packet may leave your machine — and only after you inspect the exact payload. In this website, the Evidence Inspector processes files <strong>locally in your browser</strong>: nothing is transmitted, ever.</p>
+      <figure class="reveal"><img src="assets/illustrations/evidence-flow.svg" alt="Private code to local execution to minimized public evidence flow" width="640" height="400" loading="lazy" decoding="async"><figcaption>PRIVATE CODE → LOCAL EXECUTION → ALLOWLIST EXPORT → PUBLIC VALIDATION</figcaption></figure>
+      <div class="problem-list">
+        <div class="card"><h3>Private source code</h3><p>Never leaves your machine. Originals are read-only and hash-verified unchanged.</p></div>
+        <div class="card"><h3>Local execution</h3><p>Child-process isolation, wall-clock timeouts, fail-closed without a sandbox backend.</p></div>
+        <div class="card"><h3>Evidence export</h3><p>Exact-payload disclosure preview; sensitive-content scans before anything is written.</p></div>
+        <div class="card"><h3>Public validation</h3><p>Schema, duplicates, signatures and score recomputation — participant scores are never trusted.</p></div>
+        <div class="card"><h3>Evidence classification</h3><p>E1 self-reported · E2 integrity-verified (digest + optional Ed25519). E3/E4 reserved and rejected when claimed without qualified attestation.</p></div>
+        <div class="card"><h3>Honest privacy boundary</h3><p>Integrity verification is <strong>not</strong> independently reproduced execution. Public packets are minimized/pseudonymous — never "anonymous by guarantee".</p></div>
+      </div>
+      <div class="demo-panel">
+        <h3>Try a minimized public packet <span class="tag-demo">DEMO</span></h3>
+        <p>Inspect the bundled sample packet in the real <a class="text-link" href="#inspector">Evidence Inspector</a> — parsed locally, rendered as text, zero upload. Or run the browser-first <a class="text-link" href="#diagnostic">Local Python Diagnostic</a> or the <a class="text-link" href="#analysis">static pre-screen + sparse DSM</a> on your own <code>.py</code> files (executes nothing, uploads nothing in local mode; pre-screen results need Core validation). The packet at <code>assets/data/sample-packet.json</code> is a genuine allowlisted export from a local fixture run.</p>
+      </div>
+    </section>
+    <!-- §07 ARENA EXPERIENCE / DEMO -->
+    <section class="block" id="arena-demo" aria-labelledby="demo-title">
+      <p class="eyebrow">07 — Arena Experience <span class="tag-demo">DEMO</span></p>
+      <h2 class="section-title reveal" id="demo-title" data-i18n="demo_title">The lowest valid state wins</h2>
+      <p class="lede reveal">Interpreters take seats. Each street — ♣ Pre-flop, ♦ Flop, ♥ Turn, ♠ River — either keeps a version in play or folds it out, with a reason traceable to evidence. Try the labeled demonstration below; the full application is one click away.</p>
+      <div class="demo-panel reveal">
+        <p><span class="tag-demo">DEMO</span> <strong>Simulated outcomes for illustration.</strong> Reasons mirror documented release-host facts; no measurement happens here.</p>
+        <label for="demo-version">Python opponent</label>
+        <select id="demo-version">
+          <option value="3.12">CPython 3.12</option><option value="3.13">CPython 3.13</option>
+          <option value="3.14">CPython 3.14</option><option value="3.15" selected>CPython 3.15</option><option value="3.16">CPython 3.16 (preview)</option>
+        </select>
+        <label for="demo-phase">Experimental street</label>
+        <select id="demo-phase">
+          <option value="clubs">♣ Clubs — Pre-flop</option><option value="diamonds">♦ Diamonds — Flop</option>
+          <option value="hearts">♥ Hearts — Turn</option><option value="spades">♠ Spades — River</option>
+        </select>
+        <p><button type="button" class="primary" id="demo-run">Play this street (DEMO)</button></p>
+        <div class="demo-result" aria-live="polite">
+          <div class="demo-action" id="demo-action">—</div>
+          <p id="demo-phase-label"></p>
+          <p id="demo-why">Choose an opponent and a street, then play. Actions: CHECK · OUT · RAISE · HEADS UP · FOLD · DROP IT · ALL IN.</p>
+          <div class="dsm-mini" id="demo-dsm" aria-hidden="true"></div>
+          <p class="stat-label">Mini DSM (DEMO): highlighted cells = dependencies considered this street; gold = selected experiment.</p>
+        </div>
+        <hr>
+        <h3>Drill Bit Forge <span class="tag-demo">DEMO</span></h3>
+        <p>Simulated tool-state cycle. The load index is a visualization state — <strong>not</strong> hardware temperature.</p>
+        <button type="button" id="forge-run">Run Forge cycle (DEMO)</button>
+        <p id="forge-state" aria-live="polite">Idle — simulated.</p>
+        <div class="forge-bar" aria-hidden="true"><div class="forge-fill" id="forge-fill"></div></div>
+        <p class="stat-label">States: Heating → Cooling → Precision pass → Jamming → Breaking → Recovered (precision pass).</p>
+      </div>
+      <p class="reveal"><a class="btn primary" href="#dashboard">Open the full Arena</a> <a class="btn ghost" href="#cpu-league">CPU League</a> <a class="btn ghost" href="#inspector">Evidence Inspector</a></p>
+    </section>
+    <!-- §08 APPLICATIONS -->
+    <section class="block reveal" id="applications" aria-labelledby="applications-title">
+      <p class="eyebrow">08 — Research &amp; Applications</p>
+      <h2 class="section-title" id="applications-title" data-i18n="applications_title">Potential applications — not deployments</h2>
+      <p class="lede">These are research directions the methodology is built for. Honesty rule: potential applications are labelled as such; nothing below claims an existing customer or deployment.</p>
+      <div class="app-grid">
+        <div class="card"><h3>Open-source maintenance</h3><p>Evidence-backed upgrades for volunteer-maintained Python projects.</p></div>
+        <div class="card"><h3>Enterprise modernization</h3><p>Compatibility matrices and minimal patches for long-lived internal codebases.</p></div>
+        <div class="card"><h3>Scientific computing</h3><p>Reproducible performance claims where hardware and versions vary per lab.</p></div>
+        <div class="card"><h3>Developer education</h3><p>Teaching measurement discipline: noise, samples, isolation, honest NO_GAIN.</p></div>
+        <div class="card"><h3>Performance engineering</h3><p>DSM-attributed experiments instead of folklore-driven tweaking.</p></div>
+        <div class="card"><h3>Compatibility assessment</h3><p>Declared vs static vs runtime vs tested — four different answers, kept distinct.</p></div>
+        <div class="card"><h3>Privacy-preserving evidence</h3><p>Publish minimized proof of experiments without publishing code (OEP).</p></div>
+      </div>
+      <p class="stat-label">Ecosystem references (CPython, optional accelerator stacks) describe potential relevance only — no partnership is implied or claimed.</p>
+    </section>
+    <!-- §09 SUSTAINABILITY -->
+    <section class="block reveal" id="sustainability" aria-labelledby="sustainability-title">
+      <p class="eyebrow">09 — Sustainability</p>
+      <h2 class="section-title" id="sustainability-title" data-i18n="sustainability_title">Free core. Sustainable around it.</h2>
+      <div class="table-scroll"><table class="status-table">
+        <thead><tr><th>Offering</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>MIT-licensed Core (CLI/TUI/engines)</td><td><span class="badge b-available">AVAILABLE</span></td><td>v0.7.0-rc.1 experimental release candidate.</td></tr>
+          <tr><td>3lowball Arena (this site)</td><td><span class="badge b-available">AVAILABLE</span></td><td>Public leagues, inspector, score calculator.</td></tr>
+          <tr><td>Professional modernization services</td><td><span class="badge b-experimental">EXPERIMENTAL</span></td><td>Proposed; demand not yet validated.</td></tr>
+          <tr><td>Contracted open-source development</td><td><span class="badge b-planned">PLANNED</span></td><td>To be scoped per engagement.</td></tr>
+          <tr><td>Research partnerships</td><td><span class="badge b-planned">PLANNED</span></td><td>None confirmed to date; none implied.</td></tr>
+          <tr><td>Technical training &amp; educational publications</td><td><span class="badge b-planned">PLANNED</span></td><td>Roadmap Q3 horizon.</td></tr>
+          <tr><td>Optional advanced Arena capabilities</td><td><span class="badge b-planned">PLANNED</span></td><td>Built on the free Core's evidence formats.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <!-- §10 ROADMAP -->
+    <section class="block reveal" id="roadmap" aria-labelledby="roadmap-title">
+      <p class="eyebrow">10 — Roadmap</p>
+      <h2 class="section-title" id="roadmap-title" data-i18n="roadmap_title">Four quarters, honestly labelled</h2>
+      <div class="roadmap">
+        <div class="q"><p class="eyebrow">Q1</p><h3>Core qualification &amp; reproducibility</h3><p><span class="badge b-experimental">IN PROGRESS</span></p><p>Multi-version qualification (3.13/3.14 provisioning pending), sandbox backend evaluation, reproducible releases.</p></div>
+        <div class="q"><p class="eyebrow">Q2</p><h3>Ecosystem integration &amp; case studies</h3><p><span class="badge b-planned">PLANNED</span></p><p>Published case studies from real runs; accelerator qualification only with physical hardware.</p></div>
+        <div class="q"><p class="eyebrow">Q3</p><h3>Education, Arena &amp; community</h3><p><span class="badge b-planned">PLANNED</span></p><p>Training material, public evidence submissions, league growth through the OEP pipeline.</p></div>
+        <div class="q"><p class="eyebrow">Q4</p><h3>Sustainable independent maintenance</h3><p><span class="badge b-planned">PLANNED</span></p><p>Service/partnership revenue models supporting the free MIT Core long-term.</p></div>
+      </div>
+    </section>
+    <!-- §11 FUNDING -->
+    <section class="block reveal" id="funding" aria-labelledby="funding-title">
+      <p class="eyebrow">11 — Research &amp; Funding Opportunities</p>
+      <h2 class="section-title" id="funding-title" data-i18n="funding_title">What funding would unlock</h2>
+      <p class="lede">3lowball is developed independently. Research funding would be directed, transparently, at qualification work the experimental release cannot yet claim:</p>
+      <div class="problem-list">
+        <div class="card"><h3>Interpreter qualification</h3><p>Provisioning and validating the full supported CPython matrix (3.13/3.14 today; future versions as they land).</p></div>
+        <div class="card"><h3>GPU validation</h3><p>Real accelerator runs (CUDA/ROCm/SYCL class hardware) with published OEP evidence — replacing BLOCKED with measured results.</p></div>
+        <div class="card"><h3>Expanded optimization rules</h3><p>More executable Drill Bit rules, each with specifications, spans and regression tests.</p></div>
+        <div class="card"><h3>Reproducible case studies</h3><p>End-to-end modernization studies on real codebases, with negative results published too.</p></div>
+        <div class="card"><h3>Open Evidence Protocol</h3><p>Hardening validation, integrity classes and independent reproduction pathways.</p></div>
+        <div class="card"><h3>Educational resources</h3><p>Open teaching material on evidence-driven performance engineering.</p></div>
+      </div>
+      <p>No institutional partnership is claimed or implied — ecosystems such as CPython or accelerator stacks are referenced only as potential research context. There is no checkout, payment or investment mechanism on this site.</p>
+      <p><strong>Discuss research support:</strong> via the public Arena repository's GitHub Discussions/issues channel — <a class="text-link" href="https://github.com/GraoMelo/3lowball-arena/issues">github.com/GraoMelo/3lowball-arena/issues</a> (the project's legitimate public contact channel; no other address is advertised).</p>
+    </section>
+    <!-- §12 FAQ -->
+    <section class="block reveal" id="faq" aria-labelledby="faq-title">
+      <p class="eyebrow">12 — FAQ</p>
+      <h2 class="section-title" id="faq-title" data-i18n="faq_title">Frequently asked questions</h2>
+      <details class="faq"><summary>What is 3lowball?</summary><p>An independent, MIT-licensed open-source framework (CLI + TUI + this Arena) that modernizes Python statically (Drill Bit), measures runtime behavior under constraints (Fuse), attributes results with sparse DSM, and publishes privacy-preserving evidence (Open Evidence Protocol).</p></details>
+      <details class="faq"><summary>Does 3lowball replace CPython?</summary><p>No. CPython remains the interpreter. 3lowball analyzes, compares and experiments across CPython versions; it never replaces or forks the interpreter.</p></details>
+      <details class="faq"><summary>Does it modify my original code?</summary><p>No. Originals are read-only and hash-verified. Candidate patches are produced in isolated workspaces for your review.</p></details>
+      <details class="faq"><summary>Does it upload source code?</summary><p>No. Execution is local and explicit; only minimized allowlist evidence packets may be published, after exact-payload inspection. This website never transmits files you open.</p></details>
+      <details class="faq"><summary>Can it optimize any Python program?</summary><p>No — and it won't pretend to. Some programs yield NO_GAIN or INCONCLUSIVE verdicts; those are valid, published outcomes, not failures to hide.</p></details>
+      <details class="faq"><summary>Does it support GPUs?</summary><p>CPU-first. CUDA is BLOCKED on the v0.7.0-rc.1 release host; other accelerators are EXPERIMENTAL discovery probes. Nothing untested is advertised as supported.</p></details>
+      <details class="faq"><summary>How are scores calculated?</summary><p>SPEC-004 Lowball Score (0–100): Performance 40 · Memory 20 · Compatibility 15 · Experimental efficiency 15 · Minimal patch 10. Conservative estimates subtract noise; scores are always recomputed — try the <a class="text-link" href="#calculator">Score Calculator</a>.</p></details>
+      <details class="faq"><summary>Can experimental evidence be fabricated?</summary><p>Packets are minimized and schema-validated; digests/signatures (E2) detect tampering, and scores are recomputed by validators. Integrity-verified is still not the same as independently reproduced — the classification says so explicitly.</p></details>
+      <details class="faq"><summary>Is the Core free?</summary><p>Yes. MIT license, standard-library-only runtime, no mandatory network or GPU.</p></details>
+      <details class="faq"><summary>How can researchers contribute?</summary><p>Run experiments locally, export a public packet, validate it, and submit through the pipeline described in the <a class="text-link" href="#submission-guide">Submission Guide</a>. Public PRs persist forever — submit only minimized evidence you approved.</p></details>
+      <details class="faq"><summary>How can institutions support development?</summary><p>See <a class="text-link" href="#funding">Research &amp; Funding Opportunities</a> (§11) for what support would enable, and reach out via the public repository channel linked there.</p></details>
+    </section>
+    <!-- §13 FINAL CTA -->
+    <section class="block reveal" id="final-cta" aria-labelledby="final-title">
+      <p class="eyebrow">13 — Begin</p>
+      <h2 class="section-title" id="final-title" data-i18n="final_title">Help shape the next generation of Python engineering.</h2>
+      <div class="cta-row">
+        <a class="btn primary" href="#dashboard">Explore the Arena</a>
+        <a class="btn ghost" href="#methodology">Read the methodology</a>
+        <a class="btn ghost" href="#roadmap">Inspect the roadmap</a>
+        <a class="btn ghost" href="#funding">Discuss research &amp; funding</a>
+      </div>
+      <p class="stat-label">♣ ♦ ♥ ♠ — The lowest valid state wins.</p>
+    </section>
+  </div>
+  </div>
+  <div id="arena" hidden>
+    <nav class="arena-nav" aria-label="Arena views">
+      <a data-nav href="#dashboard">Dashboard</a><a data-nav href="#cpu-league">CPU League</a><a data-nav href="#gpu-league">GPU League</a><a data-nav href="#compatibility-league">Compatibility</a><a data-nav href="#catalog">Optimization Catalog</a><a data-nav href="#inspector">Evidence Inspector</a><a data-nav href="#calculator">Score Calculator</a><a data-nav href="#methodology">Methodology</a><a data-nav href="#submission-guide">Submission Guide</a><a data-nav href="#docs">Documentation</a><a data-nav href="#diagnostic">Local Diagnostic</a><a data-nav href="#analysis">Static Analysis</a><a href="#home">← Back to site</a>
+    </nav>
     <section id="dashboard" class="view" aria-labelledby="dashboard-title">
       <h1 id="dashboard-title">Arena Lite</h1>
       <p class="suit-row" aria-hidden="true">
@@ -45,7 +331,7 @@
         </div>
       </div>
       <h2>Current release</h2>
-      <p>3lowball v0.5.0-rc.1 is an experimental release candidate (PARTIAL): real CPython 3.12/3.15 runs are recorded; 3.13/3.14 are untested on the release host. See the Documentation view for specs and limitations.</p>
+      <p>3lowball v0.7.0-rc.1 is an experimental release candidate (PARTIAL): real CPython 3.12/3.15 runs are recorded; 3.13/3.14 are untested on the release host; GPU is BLOCKED on the release host. See the Documentation view for specs and limitations.</p>
       <p class="muted">Keyboard: use Tab to move through links, keys 1–9/0 switch views, Enter activates. The page respects reduced-motion preferences and works on mobile layouts.</p>
     </section>
 
@@ -91,10 +377,11 @@
 
     <section id="inspector" class="view" hidden aria-labelledby="inspector-title">
       <h1 id="inspector-title">Evidence Inspector (local)</h1>
-      <p>Select an OEP public JSON packet. It is parsed and validated **locally in your browser** — nothing is transmitted, no submitted code is executed, and fields are rendered as text only.</p>
+      <p>Select an OEP public JSON packet. It is parsed and validated **locally in your browser** — nothing is transmitted, no submitted code is executed, and fields are rendered as text only. The inspector also recomputes the SHA-256 digest over RFC 8785 canonical content and verifies an Ed25519 signature when present (WebCrypto): integrity-verified (E2) is not the same as independently reproduced execution.</p>
       <label for="evidence-file">OEP public packet (.json)</label>
       <input type="file" id="evidence-file" accept="application/json,.json">
       <div id="viewer-result" aria-live="polite"><p class="muted">No packet loaded yet. Try the bundled sample packet (<span class="code-block">assets/data/sample-packet.json</span> in the repository).</p></div>
+      <p><button type="button" id="viewer-download" disabled>Download inspection report JSON (local, no upload)</button></p>
     </section>
 
     <section id="calculator" class="view" hidden aria-labelledby="calculator-title">
@@ -177,15 +464,76 @@
         <li>SPEC-002 — heterogeneous compute backends</li>
         <li>SPEC-003 — Open Evidence Protocol (OEP v0.1)</li>
         <li>SPEC-004 — Lowball Score Engine</li>
-        <li>Release v0.5.0-rc.1 — experimental release candidate (PARTIAL); see FINAL-RELEASE.md and LIMITATIONS.md in the main repository.</li>
+        <li>Release v0.7.0-rc.1 — experimental release candidate (PARTIAL); see FINAL-RELEASE.md and LIMITATIONS.md in the main repository.</li>
       </ul>
       <p>Main repository: <a href="https://github.com/GraoMelo/Triple-Lowball-3Lowball-CLI-TUI">GraoMelo/Triple-Lowball-3Lowball-CLI-TUI</a> (private by default at release time).</p>
       <p><img class="pixel-icon" src="assets/svg/chip.svg" alt="Pixel-art poker chip" width="64" height="64"></p>
     </section>
-  </main>
+
+    <section id="diagnostic" class="view" hidden aria-labelledby="diagnostic-title">
+      <h1 id="diagnostic-title">Local Python Diagnostic <span class="tag-demo">BROWSER-FIRST</span></h1>
+      <p>Lexical inventory of <strong>local</strong> <code>.py</code> files — lines, blanks, comment-like lines, leading tabs, longest line, UTF-8 bytes — computed in a Web Worker on your device. <strong>It does not execute Python, does not measure performance, and does not produce a 3lowball score.</strong> Nothing is uploaded in local mode.</p>
+      <fieldset>
+        <legend>Local mode · zero API calls</legend>
+        <label for="diag-files">Python files</label>
+        <input type="file" id="diag-files" accept=".py,text/x-python" multiple>
+        <p><button type="button" class="primary" id="diag-local">Analyze files locally</button></p>
+      </fieldset>
+      <fieldset>
+        <legend>Optional online mode · published Worker (budget policy: local_only)</legend>
+        <p class="muted">The companion Cloudflare Worker is published at the origin below (Workers Free). Its fail-closed budget policy is <code>local_only</code> — no policy snapshot is set — so remote reads and validation return 503 by design until an operator enables admission. The local mode above never needs this API. When remote reads are enabled, the browser feature-detects <code>/capabilities</code> (public reads on, <code>python_execution:false</code> required), sends only owner/repo/branch/path selectors, follows no redirects, carries no credentials, and never calls submission endpoints. Source returned by the API is analyzed locally — never executed.</p>
+        <label for="diag-base">Trusted Worker origin</label>
+        <input id="diag-base" type="url" value="https://3lowball-arena-api.everton-win32.workers.dev" placeholder="https://3lowball-arena-api.everton-win32.workers.dev" autocomplete="off">
+        <label for="diag-owner">Owner</label>
+        <input id="diag-owner" value="GraoMelo" autocomplete="off">
+        <label for="diag-repo">Repository</label>
+        <input id="diag-repo" value="3lowball-arena" autocomplete="off">
+        <label for="diag-branch">Branch (blank = default)</label>
+        <input id="diag-branch" autocomplete="off">
+        <p><button type="button" id="diag-check">Check API status (one request, no polling)</button> <button type="button" id="diag-online">Analyze repository via Worker</button></p>
+        <p class="muted" id="diag-api-status" role="status" aria-live="polite">API not checked yet.</p>
+      </fieldset>
+      <p>
+        <button type="button" id="diag-cancel" disabled>Cancel</button>
+        <button type="button" id="diag-download" disabled>Download metrics JSON (no code)</button>
+      </p>
+      <p id="diag-status" role="status" aria-live="polite">No run started.</p>
+      <pre id="diag-results" class="code-block" aria-label="Diagnostic results">No results yet.</pre>
+      <p class="muted">Bounds: ≤32 files · ≤64KiB/file · ≤512KiB total · 3-minute expiry · ≤18 requests/60s in online mode (rate cushion). Filenames appear in the export — don't share it if names reveal private material.</p>
+    </section>
+
+    <section id="analysis" class="view" hidden aria-labelledby="analysis-title">
+      <h1 id="analysis-title">Browser Static Analysis <span class="tag-demo">LOCAL ONLY</span></h1>
+      <p>Lexical pre-screen of <strong>local</strong> <code>.py</code> files, computed in a Web Worker on your device.
+      <strong>It does not execute Python, does not contact any server, and does not produce a 3lowball score.</strong> It is a
+      <strong>pre-screen only</strong>: findings are textual suggestions that the Core Drill Bit engine must validate
+      dynamically before any verdict.</p>
+      <p class="muted" data-i18n="analysis_taxonomy">Taxonomy: browser inventory &lt; Core Drill Bit static analysis &lt; Fuse experimental validation &lt; OEP evidence validation &lt; confirmed SPEC-004 performance score.</p>
+      <fieldset>
+        <legend data-i18n="analysis_legend">Local files</legend>
+        <label for="analysis-files" data-i18n="analysis_files_label">Python files</label>
+        <input type="file" id="analysis-files" accept=".py,text/x-python" multiple>
+        <p class="muted" data-i18n="analysis_bounds">Bounds: ≤32 files · ≤64KiB/file · ≤512KiB total · Web Worker on-device · nothing leaves your machine.</p>
+        <p><button type="button" class="primary" id="analysis-run" data-i18n="analysis_run">Analyze files locally</button> <button type="button" id="analysis-cancel" disabled data-i18n="analysis_cancel">Cancel</button></p>
+        <progress id="analysis-progress" max="100" value="0"></progress>
+      </fieldset>
+      <div id="analysis-results"></div>
+      <p>
+        <button type="button" id="analysis-download" disabled data-i18n="analysis_download">Download analysis JSON (no source code)</button>
+      </p>
+      <p id="analysis-status" role="status" aria-live="polite" data-i18n="analysis_status">No run started.</p>
+      <p class="muted" data-i18n="analysis_export">Filenames and findings appear in the export; source code never does.</p>
+    </section>
+  </div></main>
 
   <footer class="site-footer">
-    <p>3lowball Arena Lite · MIT License · No tracking, no backend, no transmitted evidence. Sample datasets are labelled SAMPLE/DEMO where applicable.</p>
+    <p><strong>3lowball</strong> — Software evolves. Evidence matters. · MIT License · No tracking, no backend, no transmitted evidence. Sample datasets are labelled SAMPLE/DEMO where applicable.</p>
+    <p>
+      <a href="#home">Home</a> · <a href="#technology">Technology</a> · <a href="#evidence">Evidence</a> ·
+      <a href="#dashboard">Arena</a> · <a href="#methodology">Methodology</a> · <a href="#funding">Research &amp; Funding</a> ·
+      <a href="https://github.com/GraoMelo/3lowball-arena/issues">Contact (GitHub issues)</a>
+    </p>
+    <p class="muted">♣ ♦ ♥ ♠ The lowest valid state wins. · Conceptual visuals are labelled CONCEPT; simulated interactions are labelled DEMO.</p>
   </footer>
 </body>
 </html>

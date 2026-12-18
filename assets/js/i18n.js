@@ -28,6 +28,8 @@ const DICT = {
     hero_submit_1: "Envie um projeto Python.", hero_submit_2: "Veja a evidência.",
     submit_sub: "Pré-triagem estática local de projetos Python, stubs de tipo, notebooks e arquivos de empacotamento. Nada é enviado. Nada é executado.",
     pick_files: "Selecionar arquivos", pick_folder: "Selecionar pasta", import_zip: "Importar ZIP", github_import: "Importar repositório", submit_project: "ENVIAR PROJETO",
+    starfall_title: "Explore o Starfall Observatory", starfall_lede: "Complemente a engenharia Python com sinais rastreáveis de governança e dependências do repositório. O Starfall recebe apenas identificadores públicos; o código-fonte não é encaminhado.",
+    starfall_explore: "Explorar Starfall Observatory", starfall_governance: "Análise rápida de governança", starfall_dependencies: "Visão geral de dependências", starfall_report: "Solicitar relatório (entrada indisponível)",
   },
   es: {
     nav_technology: "Tecnología", nav_evidence: "Evidencia", nav_demo: "Arena (Demo)", nav_funding: "Investigación & Financiación", nav_faq: "FAQ", nav_arena: "Explorar la Arena",
@@ -54,6 +56,8 @@ const DICT = {
     hero_submit_1: "Envía un proyecto Python.", hero_submit_2: "Mira la evidencia.",
     submit_sub: "Pre-triaje estático local de proyectos Python, stubs de tipo, notebooks y archivos de empaquetado. Nada se sube. Nada se ejecuta.",
     pick_files: "Seleccionar archivos", pick_folder: "Seleccionar carpeta", import_zip: "Importar ZIP", github_import: "Importar repositorio", submit_project: "ENVIAR PROYECTO",
+    starfall_title: "Explora Starfall Observatory", starfall_lede: "Complementa la ingeniería Python con señales trazables de gobernanza y dependencias del repositorio. Starfall recibe solo identificadores públicos; el código fuente no se reenvía.",
+    starfall_explore: "Explorar Starfall Observatory", starfall_governance: "Análisis rápido de gobernanza", starfall_dependencies: "Resumen de dependencias", starfall_report: "Solicitar informe (intake no disponible)",
   },
 };
 function apply(lang) {

@@ -1,0 +1,11 @@
+{
+  "schema": "3lowball.drill.share/v1",
+  "target": "3.15",
+  "origin": "OWNER/REPO",
+  "coverage": {"eligible": 42, "analyzed": 40, "skipped": 2},
+  "topics": [
+    {"id": "DB315-001", "slug": "lazy-imports", "files": 3, "occurrences": 5, "evidence": "static-review"},
+    {"id": "DB315-002", "slug": "utf8-default", "files": 2, "occurrences": 4, "evidence": "static-review"},
+    {"id": "DB315-003", "slug": "removed-apis", "files": 0, "occurrences": 0, "evidence": "static-review"}
+  ]
+}

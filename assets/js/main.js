@@ -1,7 +1,7 @@
 // Router + preserved Arena legacy views (leagues, catalog, inspector, calculator, docs).
 // Root URL = product homepage (#page-arena). Institutional pages: #about #technology #research #funding.
 // Legacy deep links (#dashboard, #cpu-league, #inspector, #calculator, #docs, #analysis, ...) preserved.
-const LEGACY_VIEWS = ["dashboard", "cpu-league", "gpu-league", "compatibility-league", "catalog", "inspector", "calculator", "methodology", "submission-guide", "docs", "analysis"];
+const LEGACY_VIEWS = ["dashboard", "cpu-league", "gpu-league", "compatibility-league", "catalog", "inspector", "calculator", "methodology", "submission-guide", "docs", "analysis", "issue-exporter"];
 const PAGE_ANCHOR_TO_PAGE = {
   about: "about", home: "about", problem: "about", evidence: "about", faq: "about", "final-cta": "about",
   technology: "technology", compute: "technology", protocol: "technology", "arena-demo": "technology",

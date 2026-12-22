@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/landing.css">
   <link rel="stylesheet" href="assets/css/product.css">
+  <link rel="stylesheet" href="assets/css/glass.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"3lowball","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","license":"https://opensource.org/licenses/MIT","description":"Evidence-driven Python engineering framework: static modernization, runtime experiments and reproducible performance evidence.","url":"https://graomelo.github.io/3lowball-arena/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
   </script>
@@ -30,6 +31,9 @@
   <script type="module" src="assets/js/i18n.js"></script>
   <script type="module" src="assets/js/analysis.js"></script>
   <script type="module" src="assets/js/product.js"></script>
+  <script type="module" src="assets/js/issue-validator.mjs"></script>
+  <script type="module" src="assets/js/issue-graphics.mjs"></script>
+  <script type="module" src="assets/js/issue-exporter.mjs"></script>
 </head>
 <body>
   <a href="#submit-form" class="skip-link visually-hidden">Skip to submission</a>
@@ -44,6 +48,7 @@
     <nav class="main-nav" id="site-nav" aria-label="Primary navigation">
       <a href="#arena" data-nav="arena" data-i18n="nav_arena">Arena</a>
       <a href="#history" data-nav="history" data-i18n="nav_history">History</a>
+      <a href="#issue-exporter" data-nav="arena">Export findings</a>
       <a href="#catalog" data-nav="catalog" data-i18n="nav_catalog">Catalog</a>
       <a href="#about" data-nav="about" data-i18n="nav_about">About</a>
       <a href="#docs" data-nav="docs" data-i18n="nav_docs">Documentation</a>
@@ -509,7 +514,7 @@
     <div id="arena" hidden>
       <div class="arena-wrap">
         <nav class="arena-nav" aria-label="Arena tools">
-          <a data-nav href="#dashboard">Dashboard</a><a data-nav href="#cpu-league">CPU League</a><a data-nav href="#gpu-league">GPU League</a><a data-nav href="#compatibility-league">Compatibility</a><a data-nav href="#catalog">Optimization Catalog</a><a data-nav href="#inspector">Evidence Inspector</a><a data-nav href="#calculator">Score Calculator</a><a data-nav href="#methodology">Methodology</a><a data-nav href="#submission-guide">Submission Guide</a><a data-nav href="#docs">Documentation</a><a data-nav href="#analysis">Static Analysis (legacy)</a><a href="#arena">&larr; Arena</a>
+          <a data-nav href="#dashboard">Dashboard</a><a data-nav href="#cpu-league">CPU League</a><a data-nav href="#gpu-league">GPU League</a><a data-nav href="#compatibility-league">Compatibility</a><a data-nav href="#catalog">Optimization Catalog</a><a data-nav href="#inspector">Evidence Inspector</a><a data-nav href="#calculator">Score Calculator</a><a data-nav href="#methodology">Methodology</a><a data-nav href="#submission-guide">Submission Guide</a><a data-nav href="#docs">Documentation</a><a data-nav href="#analysis">Static Analysis (legacy)</a><a data-nav href="#issue-exporter">Issue Exporter</a><a href="#arena">&larr; Arena</a>
         </nav>
 <section id="dashboard" class="view" aria-labelledby="dashboard-title">
       <h1 id="dashboard-title">Arena Lite</h1>
@@ -688,6 +693,104 @@
       </p>
       <p id="analysis-status" role="status" aria-live="polite" data-i18n="analysis_status">No run started.</p>
       <p class="muted" data-i18n="analysis_export">Filenames and findings appear in the export; source code never does.</p>
+    </section>
+
+    <section id="issue-exporter" class="view" hidden aria-labelledby="issue-exporter-title">
+      <h1 id="issue-exporter-title">Issue Exporter <span class="badge b-planned">LOCAL ONLY</span></h1>
+      <p>Turn a Drill Bit static review into a GitHub issue draft. Open the sanitized JSON exported by the
+      <strong>standalone 3lowball Drill Bit plugin</strong>, select one category, preview the issue body, then copy,
+      download or open a blank GitHub form. Nothing is uploaded, nothing is executed, and no issue is created unless
+      you submit it on GitHub. Opening a form does not create an issue.</p>
+      <div class="issue-steps">
+        <div class="issue-step">
+          <h3>1 · Import review JSON</h3>
+          <div id="issue-dropzone" class="dropzone" aria-label="Drop or select sanitized review JSON">
+            <p class="drop-title">Drop or select a sanitized share JSON</p>
+            <p class="drop-hint">Exported by the 3lowball Drill Bit plugin (<code>share.json</code>)</p>
+            <div class="drop-actions">
+              <button type="button" class="btn primary" id="issue-import">Select file</button>
+            </div>
+            <input type="file" id="issue-file-input" hidden accept=".json,application/json">
+          </div>
+          <div id="issue-reject-panel" class="panel reject-panel" hidden>
+            <h4>Rejected — fix the source file</h4>
+            <ul id="issue-reject-list"></ul>
+          </div>
+        </div>
+        <div class="issue-step">
+          <h3>2 · Coverage &amp; topics</h3>
+          <div id="issue-summary" class="panel summary-panel" hidden>
+            <div class="coverage-grid">
+              <div class="cov-card"><span id="issue-eligible">-</span><span class="cov-label">eligible</span></div>
+              <div class="cov-card"><span id="issue-analyzed">-</span><span class="cov-label">analyzed</span></div>
+              <div class="cov-card"><span id="issue-skipped">-</span><span class="cov-label">skipped</span></div>
+            </div>
+            <p><b>Coverage:</b> <span id="issue-coverage-label">—</span></p>
+            <p><b>Origin:</b> <span id="issue-origin">—</span> <span class="small muted" id="issue-origin-confirmed"></span></p>
+            <label><input type="checkbox" id="issue-include-origin"> Include confirmed origin in JSON download (off by default)</label>
+            <div id="issue-topics-list"></div>
+          </div>
+          <div id="issue-destination-panel" class="panel dest-panel" hidden>
+            <h3>2b · GitHub destination</h3>
+            <label for="issue-dest-input">owner/repository (or github.com URL)</label>
+            <input type="text" id="issue-dest-input" placeholder="owner/repository" autocomplete="off" spellcheck="false">
+            <div class="dest-actions">
+              <button type="button" class="btn primary" id="issue-dest-apply" disabled>Confirm destination</button>
+            </div>
+            <p class="muted small"><b>Confirmed:</b> <span id="issue-dest-confirm">—</span></p>
+            <p id="issue-dest-required" class="muted small">Destination required before preview or handoff.</p>
+          </div>
+        </div>
+        <div class="issue-step">
+          <h3>3 · Preview &amp; edit</h3>
+          <div id="issue-preview-panel" class="panel preview-panel" hidden>
+            <div class="preview-head">
+              <h4 id="issue-title-out"></h4>
+              <div class="preview-toggles">
+                <label><input type="checkbox" id="issue-branded-toggle" checked> Branded</label>
+                <label><input type="checkbox" id="issue-attribution-toggle"> Add Arena link</label>
+              </div>
+            </div>
+            <pre id="issue-body-out" class="code-block issue-body"></pre>
+            <div id="issue-edit-ui" class="edit-ui" hidden>
+              <label for="issue-body-edit">Issue Markdown (edits may reveal sensitive information)</label>
+              <textarea id="issue-body-edit" rows="8"></textarea>
+              <div class="edit-actions">
+                <button type="button" class="btn primary" id="issue-save-edit">Save edits</button>
+                <button type="button" class="btn ghost" id="issue-cancel-edit">Cancel</button>
+              </div>
+            </div>
+            <p class="muted small" id="issue-warning"></p>
+            <button type="button" class="btn ghost" id="issue-edit-toggle">Edit text</button>
+          </div>
+        </div>
+        <div class="issue-step">
+          <h3>4 · Export or open GitHub</h3>
+          <div id="issue-actions" class="issue-actions" hidden>
+            <button type="button" class="btn primary" id="issue-copy-md">Copy Markdown</button>
+            <button type="button" class="btn ghost" id="issue-download-md">Download Markdown</button>
+            <button type="button" class="btn ghost" id="issue-download-json">Download share JSON</button>
+            <button type="button" class="btn ghost" id="issue-download-svg">Download coverage SVG</button>
+            <button type="button" class="btn ghost" id="issue-check-existing">Check existing issues</button>
+            <p id="issue-disclosure">Unknown/private visibility: prefer copying privately and opening a blank form. Only the edited title and body leave this browser during a URL handoff. Query strings can persist in history, logs and sync. GitHub controls login, required forms, permissions and final submission. Duplicate prevention is not verified here.</p>
+            <label><input type="checkbox" id="issue-handoff-consent"> I reviewed the exact destination and text and accept sending them in a GitHub URL.</label>
+            <button type="button" class="btn ghost" id="issue-review-github" disabled>Review on GitHub (send URL)</button>
+            <div class="issue-fallback">
+              <p class="muted small">Recommended for unknown/private repositories; also use if popups or templates block handoff:</p>
+              <button type="button" class="btn primary" id="issue-copy-private">Copy privately (no URL)</button>
+              <button type="button" class="btn ghost" id="issue-blank-form">Open blank GitHub form</button>
+            </div>
+            <p id="issue-url-long" hidden>URL exceeds the 1,800-character application cutoff. Copy or download instead; nothing is truncated.</p>
+            <p id="issue-url-length" class="muted small"></p>
+          </div>
+          <div id="issue-svg-panel" class="panel svg-panel">
+            <h4>Coverage chart (static SVG)</h4>
+            <div id="issue-svg-preview"></div>
+            <p id="issue-svg-text" class="muted small"></p>
+          </div>
+        </div>
+      </div>
+      <p id="issue-status" role="status" aria-live="polite" class="muted small"></p>
     </section>
       </div>
     </div>

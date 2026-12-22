@@ -1,0 +1,41 @@
+/* Native glass enhancement; not the React Liqui library. Scoped to exporter.
+   Self-hosted, no external resources. Solid fallback preserves legibility. */
+#issue-exporter {
+  --glass-surface: rgba(25, 33, 45, .92);
+  --glass-rim: rgba(243, 246, 252, .22);
+  --glass-blur: 14px;
+}
+#issue-exporter .panel,
+#issue-exporter .topic-card,
+#issue-exporter #issue-dropzone {
+  background: #19212d;
+  border-color: var(--glass-rim);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .24), inset 0 1px 0 var(--glass-rim);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #issue-exporter .panel,
+  #issue-exporter .topic-card {
+    background: var(--glass-surface);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+  }
+}
+#issue-exporter [hidden] { display: none !important; }
+#issue-exporter .issue-steps { grid-template-columns: 1fr; }
+#issue-exporter .issue-step { min-width: 0; }
+#issue-exporter .topic-header,
+#issue-exporter .topic-meta { flex-wrap: wrap; gap: .5rem; }
+#issue-exporter input[type="text"],
+#issue-exporter textarea { max-width: 100%; width: 100%; }
+#issue-exporter .issue-actions { display: block; }
+#issue-exporter .issue-actions button { margin: .3rem; }
+#issue-exporter .issue-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+#issue-exporter :focus-visible { outline: 3px solid #ffd343; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  #issue-exporter * { transition: none !important; animation: none !important; }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  #issue-exporter .panel, #issue-exporter .topic-card {
+    background: #19212d; backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+}

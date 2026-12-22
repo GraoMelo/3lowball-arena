@@ -81,3 +81,38 @@ footer.site-footer {
   dl { grid-template-columns: 1fr; }
   dt { margin-top: .5rem; }
 }
+
+/* Issue Exporter */
+.issue-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.issue-step { background: var(--panel); border: 1px solid var(--border); border-radius: .5rem; padding: 1rem; }
+.issue-step h3 { font-size: 1rem; margin-top: 0; margin-bottom: .75rem; color: var(--spades); }
+.dropzone { border: 2px dashed var(--border); border-radius: .5rem; padding: 1rem; text-align: center; margin-bottom: .75rem; }
+.dropzone.drag-over { border-color: var(--diamonds); background: #1b2a36; }
+.drop-actions { display: flex; gap: .5rem; justify-content: center; margin-top: .5rem; }
+.reject-panel { border: 1px solid var(--hearts); background: #2a1a1c; border-radius: .5rem; padding: .75rem; margin-top: .5rem; }
+.reject-panel h4 { margin-top: 0; color: var(--hearts); font-size: .95rem; }
+.summary-panel, .dest-panel, .preview-panel, .svg-panel { background: var(--panel); border: 1px solid var(--border); border-radius: .5rem; padding: 1rem; margin-top: .5rem; }
+.coverage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .5rem; margin-bottom: .75rem; }
+.cov-card { background: #0b0e11; border: 1px solid var(--border); border-radius: .35rem; padding: .75rem; text-align: center; }
+.cov-card span { display: block; font-size: 1.5rem; font-weight: 700; }
+.cov-label { font-size: .8rem; color: var(--muted); margin-top: .25rem; }
+.topic-card { border: 1px solid var(--border); border-radius: .35rem; padding: .75rem; margin-bottom: .5rem; background: #0b0e11; }
+.topic-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .4rem; }
+.topic-slug { color: var(--muted); font-size: .85rem; }
+.topic-pill { font-size: .8rem; padding: .1rem .4rem; border-radius: .25rem; background: var(--border); }
+.topic-pill.has { color: var(--clubs); }
+.topic-pill.empty { color: var(--muted); }
+.topic-meta { display: flex; gap: .75rem; font-size: .85rem; color: var(--muted); margin-bottom: .4rem; }
+.topic-advice { font-size: .85rem; margin-bottom: .4rem; }
+.topic-ref { color: var(--diamonds); text-decoration: none; }
+.topic-ref:hover { text-decoration: underline; }
+.edit-ui { margin-top: .75rem; border-top: 1px solid var(--border); padding-top: .75rem; }
+.edit-ui textarea { width: 100%; font-family: ui-monospace, monospace; font-size: .85rem; background: #0b0e11; color: var(--fg); border: 1px solid var(--border); border-radius: .35rem; padding: .5rem; }
+.edit-actions { display: flex; gap: .5rem; margin-top: .5rem; }
+.issue-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.issue-fallback { margin-top: .75rem; padding: .5rem; background: #1b2a36; border-radius: .35rem; }
+.svg-panel { margin-top: .75rem; }
+#issue-svg-preview svg { max-width: 100%; height: auto; display: block; margin: .5rem 0; }
+.issue-body { max-height: 240px; overflow-y: auto; }
+.btn { cursor: pointer; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }

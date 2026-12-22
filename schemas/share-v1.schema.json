@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "3lowball Drill share v1 (semantic validation also required)",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema", "target", "origin", "coverage", "topics"],
+  "properties": {
+    "schema": {"const": "3lowball.drill.share/v1"},
+    "target": {"const": "3.15"},
+    "origin": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}$"}]},
+    "coverage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["eligible", "analyzed", "skipped"],
+      "properties": {"eligible": {"$ref": "#/$defs/count"}, "analyzed": {"$ref": "#/$defs/count"}, "skipped": {"$ref": "#/$defs/count"}}
+    },
+    "topics": {"type": "array", "maxItems": 3, "items": {"$ref": "#/$defs/topic"}}
+  },
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+    "topic": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "slug", "files", "occurrences", "evidence"],
+      "properties": {"id": {"enum": ["DB315-001", "DB315-002", "DB315-003"]}, "slug": {"type": "string"}, "files": {"$ref": "#/$defs/count"}, "occurrences": {"$ref": "#/$defs/count"}, "evidence": {"const": "static-review"}},
+      "oneOf": [
+        {"properties": {"id": {"const": "DB315-001"}, "slug": {"const": "lazy-imports"}}},
+        {"properties": {"id": {"const": "DB315-002"}, "slug": {"const": "utf8-default"}}},
+        {"properties": {"id": {"const": "DB315-003"}, "slug": {"const": "removed-apis"}}}
+      ]
+    }
+  }
+}

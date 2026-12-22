@@ -22,9 +22,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Test local browser modules (offline)
+        run: |
+          for test in tests/*.test.mjs; do node "$test" || exit 1; done
+      - name: Stage public files only
+        run: python scripts/stage_pages.py "${{ runner.temp }}/arena-pages"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: ${{ runner.temp }}/arena-pages
       - id: deployment
         uses: actions/deploy-pages@v4

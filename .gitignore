@@ -1,4 +1,5 @@
 node_modules/
+ui/liquid-glass/build-meta.json
 .DS_Store
 Thumbs.db
 *.log

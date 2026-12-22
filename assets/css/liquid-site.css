@@ -1,0 +1,155 @@
+/* Site-wide design layer using the actual self-hosted Liqui React kernel.
+   Controls retain semantic HTML; React owns only decorative surface layers. */
+:root {
+  color-scheme: dark;
+  --bg: #0b1422;
+  --surface: #17263a;
+  --text: #f3f6fc;
+  --fg: #f3f6fc;
+  --muted: #bdcadd;
+  --border2: #3c506d;
+  --lq-text: #f3f6fc;
+  --lq-tint: rgba(42, 66, 99, .88);
+  --lq-tint-deep: rgba(13, 25, 44, .92);
+  --lq-rim-hi: rgba(225, 239, 255, .6);
+  --lq-rim-lo: rgba(159, 190, 228, .16);
+  --lq-shadow: 0 18px 48px rgba(0, 5, 16, .3);
+  --arena-glass-border: rgba(180, 208, 246, .28);
+  --arena-glass-solid: #17263a;
+}
+body {
+  background: var(--bg) url("../svg/liquid-field.svg") center top / 1600px auto fixed;
+}
+/* A visible new shell, not just an exporter-only change. */
+header.site-header {
+  width: calc(100% - 2rem);
+  max-width: 1440px;
+  margin: 1rem auto 1.5rem;
+  top: .65rem;
+  padding: .7rem 1.2rem;
+  height: auto;
+  min-height: 66px;
+  border: 1px solid var(--arena-glass-border);
+  border-radius: 26px;
+  background: var(--arena-glass-solid);
+  backdrop-filter: none;
+  box-shadow: var(--lq-shadow), inset 0 1px 0 rgba(233, 245, 255, .25);
+}
+nav.main-nav a { border-radius: 12px; }
+nav.main-nav a:hover { background: rgba(183, 211, 248, .1); }
+nav.main-nav a[aria-current="page"] {
+  background: rgba(255, 211, 67, .1);
+  box-shadow: inset 0 -2px 0 var(--py-gold), inset 0 1px 0 rgba(255, 240, 178, .15);
+}
+.product-wrap { padding-top: .6rem; }
+.module-switch {
+  padding: .45rem;
+  border: 1px solid var(--arena-glass-border);
+  border-radius: 24px;
+  margin-bottom: 1.7rem;
+}
+.module-tab { border-radius: 18px; }
+.submit-title { font-size: clamp(2.3rem, 4.7vw, 3.7rem); letter-spacing: -.045em; }
+.submit-sub { line-height: 1.7; }
+.material-signature {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  border: 1px solid var(--arena-glass-border);
+  border-radius: 999px;
+  padding: .4rem .75rem;
+  margin: 1.1rem 0 0;
+  font: 600 .72rem ui-monospace, Consolas, monospace;
+  letter-spacing: .08em;
+  color: #d0def0;
+  background: rgba(30, 49, 76, .65);
+}
+.material-signature span { color: var(--py-gold); }
+:is(.submit-card, .panel, .card, .stat-card, .forge-stage, .forge-findings,
+    .poker-table, .verdict-panel, .result-card, .isum-card, .history-card,
+    .note-box, details.faq, details.tech-details, .demo-panel, .roadmap .q,
+    .topic-card, .issue-step, .cov-card, .publish-panel, .precision-card) {
+  position: relative;
+  isolation: isolate;
+  border-color: var(--arena-glass-border);
+  background: var(--arena-glass-solid);
+  border-radius: 22px;
+  box-shadow: 0 12px 36px rgba(0, 5, 16, .22), inset 0 1px 0 rgba(223, 239, 255, .19);
+}
+.submit-card { padding: 1.35rem; border-radius: 28px; }
+.dropzone { border-color: rgba(169, 202, 248, .4); border-radius: 18px; background: rgba(8, 18, 33, .25); }
+.dropzone.dragover { border-color: var(--py-gold); }
+.btn, .submit-big, .street-btn, .seat {
+  border-radius: 14px;
+  border-width: 1px;
+  box-shadow: inset 0 1px 0 rgba(243, 249, 255, .18), 0 4px 10px rgba(0, 5, 16, .14);
+}
+.btn.ghost, .street-btn, .seat {
+  background: rgba(37, 58, 87, .75);
+  border-color: rgba(175, 204, 246, .3);
+}
+.btn.ghost:hover:not(:disabled), .street-btn:hover:not(:disabled), .seat:hover {
+  background: #304b70;
+  border-color: rgba(208, 229, 255, .6);
+}
+/* Preserve the gold identity and non-color status labels on primary actions. */
+#submit-project.submit-big, .btn.primary {
+  background: #ffd343;
+  color: #10151e;
+  border-color: #ffe89b;
+  box-shadow: inset 0 1px 0 #fff3bd, 0 6px 22px rgba(242, 193, 78, .15);
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea {
+  border-radius: 12px;
+  border-color: #50698e;
+}
+.site-footer {
+  margin-top: 3rem;
+  background: rgba(11, 20, 34, .82);
+  border-top: 1px solid var(--arena-glass-border);
+}
+.glass-settings { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .65rem; margin: 0 auto 1.2rem; max-width: 65rem; }
+.glass-settings label { font-weight: 700; color: var(--text); }
+.glass-settings select { padding: .45rem .65rem; font: inherit; color: var(--text); background: #1b2c44; }
+#glass-runtime-status { flex-basis: 100%; font-size: .8rem; color: var(--muted); }
+
+/* Decorative layers never intercept pointers, focus or accessibility. */
+.lq-mount { position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; user-select: none; }
+.lq-mount .arena-liqui-skin { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; pointer-events: none; }
+.lq-mount .liqui-glass__content { display: none; }
+.lq-mounted { isolation: isolate; background: transparent !important; }
+header.lq-mounted { position: sticky; }
+.module-switch.lq-mounted { position: relative; }
+
+/* A solid preference, forced colors or reduced transparency wins over effects. */
+html[data-glass-mode="solid"] .lq-mount { display: none; }
+html[data-glass-mode="solid"] .lq-mounted,
+html[data-liquid-glass="fallback"] .lq-mounted { background: var(--arena-glass-solid) !important; }
+html[data-liquid-glass="fallback"] .lq-mount { display: none; }
+html[data-glass-mode="frost"] .liqui-glass__refract { display: none; }
+:focus-visible { outline: 3px solid #ffd343; outline-offset: 4px; }
+@media (max-width: 860px) {
+  header.site-header { width: calc(100% - 1rem); margin: .5rem auto 1rem; border-radius: 20px; padding: .65rem .85rem; top: .4rem; }
+  .product-wrap { padding-inline: 1rem; }
+  .module-switch { border-radius: 20px; gap: .35rem; }
+  .module-tab { min-width: 0; }
+  .module-sub { font-size: .63rem; overflow-wrap: anywhere; }
+  .submit-card { padding: 1rem; }
+  .material-signature { font-size: .65rem; letter-spacing: .04em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .liqui-glass__refract--fade, .liqui-glass__specular--fade { animation: none !important; }
+  .btn, .submit-big, .street-btn, .seat { transition: none !important; transform: none !important; }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  body { background-image: none; }
+  .lq-mount { display: none !important; }
+  .lq-mounted { background: var(--arena-glass-solid) !important; }
+  .site-footer { background: var(--arena-glass-solid); }
+}
+@media print {
+  body { background: white; color: black; }
+  .lq-mount, .glass-settings { display: none !important; }
+  .lq-mounted { background: white !important; box-shadow: none; }
+}

@@ -21,6 +21,8 @@
   <link rel="stylesheet" href="assets/css/landing.css">
   <link rel="stylesheet" href="assets/css/product.css">
   <link rel="stylesheet" href="assets/css/glass.css">
+  <link rel="stylesheet" href="assets/vendor/liqui/site.css">
+  <link rel="stylesheet" href="assets/css/liquid-site.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"3lowball","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","license":"https://opensource.org/licenses/MIT","description":"Evidence-driven Python engineering framework: static modernization, runtime experiments and reproducible performance evidence.","url":"https://graomelo.github.io/3lowball-arena/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
   </script>
@@ -34,6 +36,7 @@
   <script type="module" src="assets/js/issue-validator.mjs"></script>
   <script type="module" src="assets/js/issue-graphics.mjs"></script>
   <script type="module" src="assets/js/issue-exporter.mjs"></script>
+  <script type="module" src="assets/vendor/liqui/site.js"></script>
 </head>
 <body>
   <a href="#submit-form" class="skip-link visually-hidden">Skip to submission</a>
@@ -72,6 +75,7 @@
           <p class="eyebrow">&#9827; &#9830; &#9829; &#9824; &middot; DRILL BIT &middot; STATIC ENGINEERING &middot; FREE</p>
           <h1 id="arena-hero-title" class="submit-title"><span data-i18n="hero_submit_1">Submit a Python project.</span><br><span class="accent" data-i18n="hero_submit_2">See the evidence.</span></h1>
           <p class="submit-sub" data-i18n="submit_sub">Drill Bit is the free browser module for Python modernization: static compatibility, explainable findings and an actionable checklist. Nothing is uploaded. Nothing is executed. No install required.</p>
+          <p class="material-signature"><span aria-hidden="true">♣ ♦ ♥ ♠</span> LIQUID GLASS · LOCAL-FIRST ENGINEERING</p>
         </div>
         <form id="submit-form" class="submit-card" novalidate>
           <div id="dropzone" class="dropzone" aria-label="Project drop area">
@@ -797,6 +801,15 @@
   </main>
 
   <footer class="site-footer">
+    <div class="glass-settings">
+      <label for="glass-quality">Site material</label>
+      <select id="glass-quality">
+        <option value="auto">Liquid Glass</option>
+        <option value="frost">Frost · lighter effects</option>
+        <option value="solid">Solid · reduced effects</option>
+      </select>
+      <span id="glass-runtime-status" role="status">Loading local glass renderer; solid surfaces remain available.</span>
+    </div>
     <p><strong>3lowball</strong> &mdash; Software evolves. Evidence matters. &middot; MIT License &middot; No tracking, no backend, no transmitted evidence. Sample datasets are labelled SAMPLE/DEMO where applicable.</p>
     <p>
       <a href="#arena">Arena</a> &middot; <a href="#history">History</a> &middot; <a href="#catalog">Catalog</a> &middot; <a href="#about">About</a> &middot;

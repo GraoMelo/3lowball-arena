@@ -1,0 +1,40 @@
+{
+  "schema": "3lowball.liqui-build/v1",
+  "packages": [
+    {
+      "name": "@liqui-design/glass",
+      "version": "0.8.0",
+      "license": "MIT"
+    },
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "license": "MIT"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "license": "MIT"
+    },
+    {
+      "name": "scheduler",
+      "version": "0.28.0",
+      "license": "MIT"
+    }
+  ],
+  "lockfile_sha256": "c92ee4dbabf1183ed69196ed1ef7b2dcb5249860dd4a3138cfcb53908998777c",
+  "artifacts": {
+    "site.js": {
+      "bytes": 242082,
+      "sha256": "f235ac91adc21765eda0740050198047632059c0888c3f2f943129c78ca12dc9"
+    },
+    "site.css": {
+      "bytes": 3721,
+      "sha256": "3afc5db095cdfce8a21c915ad77ea376dce8a66c46146aacb4d135495fb32cae"
+    },
+    "THIRD-PARTY-NOTICES.txt": {
+      "bytes": 4492,
+      "sha256": "973247d2c7e4d5dd6bc737c2e7937acd5ab0bf235e4f41e7ed51838464f79b63"
+    }
+  }
+}

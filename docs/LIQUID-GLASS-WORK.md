@@ -23,3 +23,53 @@ Backup: four file snapshots and three complete verified Git bundles with SHA-256
 manifests were retained locally before editing. Source dependencies/caches excluded.
 Rollback: a revert of this isolated release or prior Pages artifact, no force-push,
 no destructive reset or cleanup of user work. Publication waits at the review gate.
+
+## Follow-up: runtime and reproducible release
+
+State: TODO → PLANNED → IMPLEMENTING.
+Owner authorized corrective commit and Pages deployment in this follow-up.
+Inspect the live runtime before attributing the pending state to a failure.
+Scope/files: `ui/liquid-glass/`, its generated `assets/vendor/liqui/`, scoped
+presentation CSS if needed, release tests, workflow and this ledger. Track the
+previously omitted source and lockfile; keep dependencies at installed versions.
+Budget: one corrective release, local Chrome desktop/mobile smoke, eight existing
+Node suites plus a build-integrity gate, two builds compared byte-for-byte.
+Acceptance: visible mounted library surfaces, working local analysis/export,
+keyboard and preference fallbacks, zero outbound requests during local smoke,
+public-only staging, GraoMelo commit/push, successful Pages run and live hashes.
+Rollback: revert only this corrective commit. Protected engine files must retain
+their baseline hashes. Evidence logs/screenshots stay outside the Pages tree.
+No RUN.md or additional repository harness/task ledger was found in Arena.
+
+Scope adjustment from browser evidence: `assets/js/motion.js` needs an observer
+capability guard so the existing scroll animation cannot abort mobile navigation
+initialization when IntersectionObserver is absent. Engine files stay unchanged.
+
+### Local gate — 2026-12-22
+
+State: LOCALLY_VALIDATED; authorized commit/deployment pending.
+
+- Live baseline in Chrome: four mounted surfaces, no console/runtime errors.
+  The earlier pending desktop-tab snapshot did not demonstrate a broken bundle.
+- Initial discovery now runs immediately; later frame callbacks enter the solid
+  fallback on errors. Missing observers also produce an explicit fallback state.
+- Nine Node scripts passed, including the new lockfile/artifact integrity gate.
+- Two builds produced identical output hashes. Bundle JS SHA-256:
+  `bbad1819e4797e3e5b0094a910578d86e9bbc918149674b01d4e8779add86e32`.
+- Chrome 159.0.8154.113 smoke: 35 checks passed at 1440×1000 and 390×844;
+  local analysis/download, share import/preview/download, mobile navigation,
+  keyboard skip link, three material modes and fallbacks. Zero outbound requests,
+  page errors or console/CSP errors. Screenshots inspected locally.
+- Public staging: 75 files. Source, dependencies and evidence excluded.
+- Fuse preview, product logic and Drill Bit/diagnostic engines match `c3e1301`.
+- Failures retained: inline PowerShell/Node quoting; initial keyboard test started
+  at a fragment rather than document start; exporter test omitted category
+  selection; the missing-observer scenario exposed the motion-script error above.
+  The final smoke fixes the test workflow and verifies the capability correction.
+
+Reproduction commands are in `ui/liquid-glass/README.md`. Exact commands, separate
+stdout/stderr, exit codes, screenshots and negative runs are retained in the local
+evidence directory `liqui-correction-20261222` under the harness temporary root.
+Local environment: Windows, Node v26.11.0; CI uses Node 22 and Python 3.13.
+Limitations: no Safari/Firefox or physical-phone certification; reduced-transparency
+uses a simulated media signal. No external issue was created.

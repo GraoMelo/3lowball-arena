@@ -25,8 +25,8 @@
   "lockfile_sha256": "c92ee4dbabf1183ed69196ed1ef7b2dcb5249860dd4a3138cfcb53908998777c",
   "artifacts": {
     "site.js": {
-      "bytes": 242082,
-      "sha256": "f235ac91adc21765eda0740050198047632059c0888c3f2f943129c78ca12dc9"
+      "bytes": 241911,
+      "sha256": "bbad1819e4797e3e5b0094a910578d86e9bbc918149674b01d4e8779add86e32"
     },
     "site.css": {
       "bytes": 3721,

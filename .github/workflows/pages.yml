@@ -28,6 +28,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Reproduce pinned Liquid Glass bundle
+        working-directory: ui/liquid-glass
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          git diff --exit-code -- ../../assets/vendor/liqui
       - name: Test local browser modules (offline)
         run: |
           for test in tests/*.test.mjs; do node "$test" || exit 1; done

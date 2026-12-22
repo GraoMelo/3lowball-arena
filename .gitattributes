@@ -1,0 +1,3 @@
+# Production hashes and the pinned input lockfile must survive Windows checkouts.
+assets/vendor/liqui/* text eol=lf
+ui/liquid-glass/* text eol=lf

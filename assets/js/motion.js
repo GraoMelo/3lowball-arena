@@ -15,16 +15,21 @@ function animateCount(node) {
   })(t0);
 }
 
-const revealIO = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    if (!e.isIntersecting) continue;
-    e.target.classList.add("in");
-    e.target.querySelectorAll("[data-count]").forEach(animateCount);
-    if (e.target.dataset.count) animateCount(e.target);
-    revealIO.unobserve(e.target);
-  }
-}, { threshold: 0.08, rootMargin: "0px 0px 12% 0px" });
-document.querySelectorAll(".reveal, [data-count]").forEach((n) => revealIO.observe(n));
+if (typeof window.IntersectionObserver === "function") {
+  const revealIO = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("in");
+      e.target.querySelectorAll("[data-count]").forEach(animateCount);
+      if (e.target.dataset.count) animateCount(e.target);
+      revealIO.unobserve(e.target);
+    }
+  }, { threshold: 0.08, rootMargin: "0px 0px 12% 0px" });
+  document.querySelectorAll(".reveal, [data-count]").forEach((n) => revealIO.observe(n));
+} else {
+  document.querySelectorAll(".reveal").forEach((n) => n.classList.add("in"));
+  document.querySelectorAll("[data-count]").forEach((n) => { n.textContent = n.dataset.count; });
+}
 if (reduced) document.querySelectorAll("[data-count]").forEach((n) => { n.textContent = n.dataset.count; });
 
 const bar = document.getElementById("progress");

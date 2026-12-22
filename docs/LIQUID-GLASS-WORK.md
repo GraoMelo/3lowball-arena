@@ -47,7 +47,7 @@ initialization when IntersectionObserver is absent. Engine files stay unchanged.
 
 ### Local gate — 2026-12-22
 
-State: LOCALLY_VALIDATED; authorized commit/deployment pending.
+State at corrective code commit: LOCALLY_VALIDATED; deployment receipt below.
 
 - Live baseline in Chrome: four mounted surfaces, no console/runtime errors.
   The earlier pending desktop-tab snapshot did not demonstrate a broken bundle.
@@ -73,3 +73,23 @@ evidence directory `liqui-correction-20261222` under the harness temporary root.
 Local environment: Windows, Node v26.11.0; CI uses Node 22 and Python 3.13.
 Limitations: no Safari/Firefox or physical-phone certification; reduced-transparency
 uses a simulated media signal. No external issue was created.
+
+### Release receipt — DONE
+
+Transition: TODO → PLANNED → IMPLEMENTING → LOCALLY_VALIDATED → DONE.
+
+- Corrective commit: `e94e66f661c92a4a8292af76510e4066fdddecb5`, authored and
+  pushed as GraoMelo to `GraoMelo/3lowball-arena` main, without force-push.
+- Pages run [51079084863](https://github.com/GraoMelo/3lowball-arena/actions/runs/51079084863)
+  completed successfully, including the clean Linux rebuild comparison and tests.
+- Live checks: `index.html`, `assets/css/liquid-site.css`, Liqui `site.js`,
+  `site.css`, `provenance.json` and `assets/js/motion.js` each returned HTTP 200
+  and SHA-256 identical to the corresponding committed Git object.
+- Live Chrome: mode `auto`, four mounted surfaces, library version 0.8.0,
+  no console/runtime errors. This is separate from the offline smoke evidence.
+- Site: https://graomelo.github.io/3lowball-arena/#arena
+- Exact release commands/results: `commit`, `push`, `deploy-watch`,
+  `live-hashes`, `live-runtime` logs in the same local evidence directory.
+- The credential-bearing remote URL was removed. Git now uses the active gh
+  account through a repository-local helper, without tokens in URLs/arguments.
+  The owner was informed that the token exposed in prior history must be revoked.

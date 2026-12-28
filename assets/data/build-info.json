@@ -1,0 +1,19 @@
+{
+  "schema": "3lowball-build-info/1",
+  "arena_version": "1.0.0",
+  "commit_sha": "10d8a66",
+  "build_date": "2026-12-28T20:30:51Z",
+  "oep_contract_version": "0.1",
+  "features": {
+    "preflight": true,
+    "drillbit": true,
+    "fuse_preview": true,
+    "oep_inspector": true,
+    "reports_4profiles": true,
+    "issue_draft": true,
+    "cases_summaries": true,
+    "history": true,
+    "checkout": false,
+    "stripe": false
+  }
+}

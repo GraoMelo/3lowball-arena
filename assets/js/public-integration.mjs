@@ -3,6 +3,12 @@
 // Arena router (LEGACY_VIEWS inside #arena). Loads only public assets under
 // assets/data/; never touches commercial/ or management/.
 import { runPreflight, exportPreflightMarkdown } from "./preflight-adapter.mjs";
+import {
+  REPORT_PROFILES,
+  renderReportMarkdown,
+  renderReportHtml,
+  exportMarkdown,
+} from "./report-renderer.mjs";
 
 export const PUBLIC_VIEWS = ["preflight", "reports", "cases", "evidence-center"];
 
@@ -72,12 +78,42 @@ export function renderReportsView() {
   const container = document.getElementById("reports-body");
   if (!container) return;
   const files = getImportedFiles();
-  if (!files.length) {
+  const report = getLastReport();
+  if (!files.length && !report) {
     container.textContent =
-      "Import a project first (Arena) to populate reports. Evidence packets from OEP-SAMPLES are also available under Evidence.";
+      "Import a project first (Arena) to populate reports, or import an OEP packet in the Evidence Inspector.";
     return;
   }
-  container.textContent = "Report profiles render from the current project's findings.";
+  const profiles = REPORT_PROFILES;
+  container.innerHTML = "";
+  const hint = document.createElement("p");
+  hint.className = "muted";
+  hint.textContent =
+    "Four report profiles render locally from the current project and imported evidence. Export Markdown/HTML; PDF via browser print dialog.";
+  container.appendChild(hint);
+  for (const profile of profiles) {
+    const md = renderReportMarkdown(profile, { result: report });
+    const html = renderReportHtml(profile, { result: report });
+    const card = document.createElement("div");
+    card.className = "panel report-card";
+    const h = document.createElement("h2");
+    h.textContent = profile;
+    const pre = document.createElement("pre");
+    pre.className = "report-preview";
+    pre.textContent = md.slice(0, 600) + (md.length > 600 ? "\n…" : "");
+    const btnMd = document.createElement("button");
+    btnMd.type = "button";
+    btnMd.className = "btn ghost";
+    btnMd.textContent = "Export Markdown";
+    btnMd.onclick = () => exportMarkdown(`3lowball-${profile}.md`, md);
+    const btnHtml = document.createElement("button");
+    btnHtml.type = "button";
+    btnHtml.className = "btn ghost";
+    btnHtml.textContent = "Export HTML";
+    btnHtml.onclick = () => exportMarkdown(`3lowball-${profile}.html`, html);
+    card.append(h, pre, btnMd, btnHtml);
+    container.appendChild(card);
+  }
 }
 
 export function renderCasesView() {

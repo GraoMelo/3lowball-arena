@@ -1,10 +1,30 @@
 """Build a public-only Pages tree; never upload repository root or local evidence."""
 from pathlib import Path
+import json
 import re
 import shutil
+import subprocess
 import sys
+from datetime import UTC, datetime
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _git_head_sha() -> str:
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10,
+        )
+        if proc.returncode == 0:
+            return proc.stdout.strip()
+    except Exception:  # noqa: BLE001
+        pass
+    return "unknown"
+
+
+def _utc_now() -> str:
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def main():
@@ -18,6 +38,19 @@ def main():
         shutil.copy2(ROOT / name, output / name)
     shutil.copytree(ROOT / "assets", output / "assets")
     (output / ".nojekyll").write_text("", encoding="utf-8")
+    # Write real commit SHA into the public build-info manifest (P11/P14).
+    build_info = output / "assets" / "data" / "build-info.json"
+    if build_info.is_file():
+        try:
+            data = json.loads(build_info.read_text(encoding="utf-8"))
+            data["commit_sha"] = _git_head_sha()
+            data["build_date"] = _utc_now()
+            build_info.write_text(
+                json.dumps(data, indent=2, sort_keys=True, ensure_ascii=True) + "\n",
+                encoding="utf-8",
+            )
+        except (OSError, ValueError):
+            pass
     for path in output.rglob("*"):
         if path.is_file():
             if path.suffix.lower() in {".pem", ".key", ".env", ".zip", ".bundle"}:

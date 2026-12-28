@@ -1,0 +1,26 @@
+{
+  "schema": "3lowball-public-cases/1",
+  "cases": [
+    {
+      "id": "case-001",
+      "title": "Python Modernization",
+      "summary": "Modernize a controlled Python project incrementally: Drill Bit detects modernization opportunities, candidate changes are proposals, and compatibility is validated per target version. No performance gain is claimed by static analysis alone.",
+      "status": "public",
+      "langs": ["en", "pt"]
+    },
+    {
+      "id": "case-002",
+      "title": "AI-generated Changes",
+      "summary": "How to evaluate changes suggested by an AI assistant before incorporating them: syntax, functional regression, property checks, and performance measurement decide accept, reject, or inconclusive.",
+      "status": "public",
+      "langs": ["en", "pt"]
+    },
+    {
+      "id": "case-003",
+      "title": "Performance or Noise?",
+      "summary": "Distinguishing a real performance gain from experimental variability. Uses the public historical 3lowball OEP sample (≈0.84% apparent improvement vs ≈10% relative noise → INCONCLUSIVE) as a concrete demonstration.",
+      "status": "public",
+      "langs": ["en", "pt"]
+    }
+  ]
+}

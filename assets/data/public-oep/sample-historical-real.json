@@ -1,0 +1,82 @@
+{
+  "budget": {
+    "attempts": 2,
+    "benchmarks": 2,
+    "timeout_seconds": 300.0
+  },
+  "compatibility": {
+    "interpreter": "3.15",
+    "required_interpreters": [
+      "3.12",
+      "3.13",
+      "3.14",
+      "3.15"
+    ],
+    "technical_status": "TEST_VALIDATED",
+    "validated_interpreters": [
+      "3.15"
+    ]
+  },
+  "compute_backend": {
+    "kind": "cpu",
+    "name": "cpu"
+  },
+  "evidence_class": "E2",
+  "framework_version": "0.7.0a1",
+  "functional_validation": {
+    "status": "passed",
+    "tests_run": true
+  },
+  "hardware_class": "cpu-x86_64",
+  "integrity": {
+    "canonicalization": "jcs-rfc8785",
+    "commitments": {
+      "candidate_state": "39e76233a023dc308f6f97d78d128f98372ae6f6a2030983496334495d0f6ce8",
+      "source_state": "c722fbae36250ff63660f1a7513217b433de71694e67d40f913f472b867d9a6e"
+    },
+    "digest_sha256": "0d22a13c98a9d3359daa42e530bc3ab9a028b71058a69cc43f6eaeacd6b0c745",
+    "signature": {
+      "algorithm": "Ed25519",
+      "public_key_der_b64": "MCowBQYDK2VwAyEAAqdPdwk46wUlLIhbDTuQsR6OBRO5Zf5d8RoALD7B004=",
+      "public_key_fingerprint": "3921f265480fdd5eea7485d9f252ffd9808b174cd095cdb905b6deb53bcb7d1d",
+      "value_b64url": "1-WwPMWZBtcD_-b3S3bQ6Mz6MWFUl7uNjKHgFcrd_7dOUbQ5eWj1ZuWcG6nQBCFW0sdFgLI6mZVEr_xvOfLOCA"
+    }
+  },
+  "metrics": {
+    "baseline_median_ms": 8.366299996851012,
+    "candidate_median_ms": 8.295900013763458,
+    "improvement_percent": 0.8415,
+    "memory_baseline_bytes": null,
+    "memory_candidate_bytes": null,
+    "samples": 5
+  },
+  "oep_version": "0.1",
+  "packet_type": "public",
+  "participant_alias": null,
+  "patch_reduction": {
+    "original_changed_lines": 4,
+    "reduced_changed_lines": null,
+    "rules": []
+  },
+  "python_version": "3.15",
+  "rule_category": "mixed",
+  "score": {
+    "components": {},
+    "formula_version": "1.0",
+    "profile_id": "default-v1",
+    "reasons": [
+      "relative noise 10.02% exceeds threshold 3.0%"
+    ],
+    "score": null,
+    "status": "INCONCLUSIVE"
+  },
+  "submission_id": "6cbf3340fbd440ab94fd1520a1efbb40",
+  "uncertainty": {
+    "relative_noise_percent": 10.0156,
+    "samples": 5
+  },
+  "workload": {
+    "id": "experiment_workload",
+    "revision": "experiment_workload-05e5615dd759"
+  }
+}

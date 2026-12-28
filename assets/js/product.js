@@ -1478,6 +1478,17 @@ async function runPipeline() {
     run.busy = false; stopTimer(); run.abort = null;
     allInVersion = null;
     renderResults(result, { fromHistory: false, scroll: true });
+    // Public integration hook: expose analyzed files to Pre-Flight/reports views.
+    window.dispatchEvent(new CustomEvent("3lowball:analysis-complete", {
+      detail: {
+        files: fileResults.map((f) => ({
+          name: f.path,
+          ok: f.ok !== false,
+          parseable: !!(f.parse && f.parse.ok),
+        })),
+        report: result,
+      },
+    }));
     precisionSet(result.state === "PARTIAL" ? "partial" : "complete", false); precisionUpdate();
     setState(result.state, result.state === "PARTIAL" ? "Analysis completed with warnings (partial)." : "Analysis completed.",
       result.state === "PARTIAL" ? "Analysis completed with warnings. Review ignored reasons, failed files and warnings in the report." : "Analysis completed. Inventory, checklist, differential and exports are ready below.");

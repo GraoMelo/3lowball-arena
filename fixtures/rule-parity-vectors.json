@@ -1,0 +1,100 @@
+{
+  "schema": "3lowball-rule-parity-vectors/1",
+  "description": "Shared Core Drill Bit <-> Arena browser pre-screen parity vectors. The browser analyzer is a lexical pre-screen, not the Core AST engine; vectors cover only the documented overlapping subset.",
+  "rules": [
+    {
+      "browser": "UTF001",
+      "core": "UTF001"
+    },
+    {
+      "browser": "BROWSER-STAR-IMPORT",
+      "core": "IMP002"
+    },
+    {
+      "browser": "BROWSER-MUTABLE-DEFAULT",
+      "core": "ALLOC001"
+    }
+  ],
+  "vectors": [
+    {
+      "id": "utf001-open-without-encoding",
+      "source": "text = open(\"data.txt\").read()\n",
+      "expect": [
+        {
+          "core": "UTF001",
+          "browser": "UTF001",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "utf001-open-with-encoding-negative",
+      "source": "text = open(\"data.txt\", encoding=\"utf-8\").read()\n",
+      "expect": []
+    },
+    {
+      "id": "imp002-star-import",
+      "source": "from os.path import *\n",
+      "expect": [
+        {
+          "core": "IMP002",
+          "browser": "BROWSER-STAR-IMPORT",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "alloc001-mutable-default-list",
+      "source": "def f(items=[]):\n    return items\n",
+      "expect": [
+        {
+          "core": "ALLOC001",
+          "browser": "BROWSER-MUTABLE-DEFAULT",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "alloc001-mutable-default-dict",
+      "source": "def g(opts={}):\n    return opts\n",
+      "expect": [
+        {
+          "core": "ALLOC001",
+          "browser": "BROWSER-MUTABLE-DEFAULT",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "combined-overlap",
+      "source": "from os.path import *\n\ndef f(items=[]):\n    return open(\"data.txt\").read(), items\n",
+      "expect": [
+        {
+          "core": "IMP002",
+          "browser": "BROWSER-STAR-IMPORT",
+          "line": 1
+        },
+        {
+          "core": "ALLOC001",
+          "browser": "BROWSER-MUTABLE-DEFAULT",
+          "line": 3
+        },
+        {
+          "core": "UTF001",
+          "browser": "UTF001",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "clean-negative",
+      "source": "def f(items=None):\n    return dict(items or {})\n",
+      "expect": []
+    },
+    {
+      "id": "strings-comments-ignored-negative",
+      "source": "note = \"open('x.txt')\"\n# from os import *\n",
+      "expect": []
+    }
+  ]
+}

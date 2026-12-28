@@ -3,11 +3,12 @@
 // ≠ OEP validation ≠ confirmed SPEC-004 performance score.
 import { LIMITS } from "./diagnostic-engine.mjs";
 import { buildDSM } from "./dsm.mjs";
+import { WorkerPool } from "./worker-pool.mjs";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-let worker = null;
+let active = false;
 let abortCtrl = null;
 let currentResult = null;
 
@@ -62,7 +63,7 @@ function renderFileResult(name, res) {
 }
 
 async function run() {
-  if (worker) return;
+  if (active) return;
   const inputFiles = [...$("analysis-files").files];
   if (!inputFiles.length) { status("Select at least one Python file."); return; }
   if (inputFiles.length > LIMITS.files) { status(`Too many files (max ${LIMITS.files}).`); return; }
@@ -70,31 +71,54 @@ async function run() {
   for (const f of inputFiles) total += f.size;
   if (total > LIMITS.totalBytes) { status(`Total exceeds ${LIMITS.totalBytes} bytes.`); return; }
 
-  abortCtrl = new AbortController();
+  active = true;
+  const controller = new AbortController();
+  abortCtrl = controller;
+  const signal = controller.signal;
   const container = $("analysis-results");
   container.replaceChildren();
   const bar = $("analysis-progress");
   bar.value = 0; bar.max = inputFiles.length;
   $("analysis-download").disabled = true;
   for (const id of ["analysis-run", "analysis-cancel", "analysis-files"]) $(id).disabled = true;
+  const pool = new WorkerPool(
+    () => new Worker(new URL("./analysis-worker.mjs", import.meta.url), { type: "module" }),
+  );
   try {
-    const results = [];
-    for (let i = 0; i < inputFiles.length; i++) {
-      if (abortCtrl.signal.aborted) throw Error("Cancelled.");
-      const f = inputFiles[i];
-      const text = await f.text();
-      if (abortCtrl.signal.aborted) throw Error("Cancelled.");
-      const res = await new Promise((rs) => {
-        worker = new Worker(new URL("./analysis-worker.mjs", import.meta.url), { type: "module" });
-        worker.onmessage = ({ data }) => { worker.terminate(); worker = null; rs(data); };
-        worker.onerror = () => { worker.terminate(); worker = null; rs({ name: f.name, ok: false, error: "Worker error" }); };
-        worker.postMessage({ name: f.name, text });
-      });
-      results.push(res);
-      status(`${i + 1} / ${inputFiles.length} file(s) analyzed.`);
-      bar.value = i + 1;
-      container.appendChild(renderFileResult(f.name, res));
-    }
+    const slots = inputFiles.map(() => {
+      const slot = document.createElement("div");
+      container.appendChild(slot);
+      return slot;
+    });
+    const results = new Array(inputFiles.length);
+    let completed = 0;
+    const record = (index, res) => {
+      results[index] = res;
+      completed++;
+      slots[index].replaceChildren(renderFileResult(inputFiles[index].name, res));
+      status(`${completed} / ${inputFiles.length} file(s) analyzed.`);
+      bar.value = completed;
+    };
+    await Promise.all(inputFiles.map(async (f, index) => {
+      if (signal.aborted) throw new Error("Cancelled.");
+      let message, transfer = [];
+      if (typeof f.arrayBuffer === "function") {
+        const buffer = await f.arrayBuffer();
+        if (signal.aborted) throw new Error("Cancelled.");
+        message = { name: f.name, buffer };
+        transfer = [buffer];
+      } else {
+        message = { name: f.name, text: await f.text() };
+      }
+      let res;
+      try {
+        res = await pool.run(message, { transfer, signal });
+      } catch {
+        if (signal.aborted) throw new Error("Cancelled.");
+        res = { name: f.name, ok: false, error: "Worker error" };
+      }
+      record(index, res);
+    }));
     const dsm = buildDSM(results.filter((r) => r.ok).map((r) => ({ name: r.name, imports: r.analysis ? r.analysis.imports : [] })));
     currentResult = {
       format: "arena-lite-static-analysis/1",
@@ -105,9 +129,11 @@ async function run() {
     status(`${inputFiles.length} / ${inputFiles.length} file(s) analyzed. Lexical inventory only — not a score.`);
     $("analysis-download").disabled = false;
   } catch (e) {
-    status(abortCtrl.signal.aborted ? "Cancelled." : `Run stopped: ${e.message}`);
+    status(signal.aborted ? "Cancelled." : `Run stopped: ${e.message}`);
   } finally {
-    worker?.terminate(); worker = null; abortCtrl = null;
+    pool.close();
+    active = false;
+    abortCtrl = null;
     $("analysis-cancel").disabled = true; $("analysis-run").disabled = false; $("analysis-files").disabled = false;
   }
 }

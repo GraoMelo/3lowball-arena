@@ -64,11 +64,16 @@ unavailable / Your files remain on your device / Analysis completed. Backend con
 `https://github.com/owner/repo` or `/tree/<branch>` (or `owner/repo`) → `GET api.github.com/repos/...`
 → default/explicit branch → commit SHA → recursive tree → classify/filter → file text via
 `raw.githubusercontent.com/<owner>/<repo>/<commit>/<path>` (fallback: GitHub contents API raw) with
-`credentials:"omit"`, `redirect:"error"`, bounded counts/sizes. 403/429 are handled fail-closed as
-rate-limit/access restriction with a concise BLOCKED message and the ZIP alternative; no retry loop.
+`credentials:"omit"`, `redirect:"error"`, bounded counts/sizes. Retries are limited to 429 or
+403 responses carrying explicit rate-limit headers (`Retry-After`, exhausted `x-ratelimit-remaining`,
+or `x-ratelimit-reset` when the remaining header is absent), at most 2 retries with a 60 s wait
+cap; other 403s still fail closed with the ZIP alternative. Fetches use bounded concurrency
+(`IMPORT_LIMITS.githubConcurrency = 4`) and deterministic selection/byte accounting.
 CSP `connect-src` allows only the Worker origin + `api.github.com` + `raw.githubusercontent.com`.
 Verified in a real browser against `pypa/sampleproject` (see test results). Private repos unsupported.
-Cloudflare Worker repository endpoints are not used at all.
+The direct GitHub import path does not use the Cloudflare Worker; `diagnostic-engine.mjs` may opt
+into `POST /github/batch` only when the Worker URL is configured and `/capabilities` advertises
+`github_batch`, with explicit consent and per-item fallback to the legacy route on failure.
 
 ## H55 — Submission lifecycle (implemented)
 States: IDLE, SELECTED, IMPORTING, PREPARING, ANALYZING, COMPARING, GENERATING_REPORT, COMPLETE,

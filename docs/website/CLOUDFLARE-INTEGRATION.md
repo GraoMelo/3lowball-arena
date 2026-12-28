@@ -47,6 +47,10 @@ Following the bundle's own `docs/OPENCODE.md` ("First frontend change" + browser
 3. **Online mode stays inert until an operator deploys the Worker:** base URL empty by default;
    flow = `/capabilities` feature-detect (`github_public_reads===true && python_execution===false`
    required) → commit-pinned `collectRepo`. Browser never calls `/reports/submit`.
+   `collectRepo(..., {batch:true})` is opt-in only: it requires `github_batch` in `/capabilities`,
+   sends at most 15 validated `.py` paths per batch (2 MB browser ceiling, 512 KiB Worker
+   aggregate), and falls back to legacy `/github/file` on unsupported/invalid/partial-error
+   responses. The default import path remains direct GitHub API with zero Worker calls.
 4. **CSP delta (exact, no wildcards):** `connect-src` += the planned Worker origin +
    `http://127.0.0.1:8787` (local Wrangler dev); `worker-src 'self'`. Site remains functional
    with the API absent (kill-switch property required by the handoff).

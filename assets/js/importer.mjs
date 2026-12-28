@@ -5,6 +5,7 @@ export const IMPORT_LIMITS = Object.freeze({
   files: 240, fileBytes: 262_144, totalBytes: 6 * 1024 * 1024,
   archiveBytes: 24 * 1024 * 1024, decompressedBytes: 32 * 1024 * 1024,
   archiveEntries: 1500, githubFiles: 240, githubFileBytes: 262_144, githubTotalBytes: 6 * 1024 * 1024,
+  githubConcurrency: 4,
 });
 
 // H66 — explicit ignore reasons (every ignored file belongs to exactly one reason).
@@ -283,25 +284,118 @@ export function parseGithubUrl(input) {
   return { owner, repo, ref: m[3] || null };
 }
 
-export async function importGithub(input, { signal, onEvent = () => {}, fetchImpl = fetch, limits = IMPORT_LIMITS } = {}) {
+const GITHUB_RATE_LIMIT_RETRIES = 2;
+const MAX_RATE_LIMIT_WAIT_MS = 60_000;
+
+function defaultSleep(ms, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) { reject(new ImportError("CANCELLED", "Cancelled.")); return; }
+    const onAbort = () => { clearTimeout(timer); reject(new ImportError("CANCELLED", "Cancelled.")); };
+    const timer = setTimeout(() => { signal?.removeEventListener("abort", onAbort); resolve(); }, ms);
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+export function rateLimitDelayMs(res, now = Date.now()) {
+  const retryAfter = res.headers.get("Retry-After");
+  if (retryAfter != null) {
+    const trimmed = retryAfter.trim();
+    if (/^\d+$/.test(trimmed)) return Math.max(1000, Number(trimmed) * 1000);
+    const when = Date.parse(trimmed);
+    if (Number.isFinite(when)) return Math.max(1000, when - now);
+  }
+  const reset = Number(res.headers.get("x-ratelimit-reset"));
+  if (Number.isFinite(reset) && reset > 0) return Math.max(1000, reset * 1000 - now);
+  return 60_000;
+}
+
+/** Retry only on 429 or on 403 carrying rate-limit headers; other 403 responses fail closed. */
+export function isRetryableRateLimit(res) {
+  if (res.status === 429) return true;
+  if (res.status !== 403) return false;
+  const remaining = res.headers.get("x-ratelimit-remaining");
+  const retryAfter = res.headers.get("Retry-After");
+  const reset = res.headers.get("x-ratelimit-reset");
+  if (remaining === "0" || retryAfter != null) return true;
+  // GitHub normally sends x-ratelimit-reset on every response; trust it only when remaining is absent.
+  return reset != null && remaining == null;
+}
+
+function rateLimitMessage(res, now = Date.now()) {
+  const remaining = res.headers.get("x-ratelimit-remaining");
+  const waitMs = rateLimitDelayMs(res, now);
+  const waitMin = waitMs > 0 ? Math.max(1, Math.ceil(waitMs / 60000)) : null;
+  const why = (res.status === 429 || remaining === "0") ? "rate limit reached" : "rate limit or access restriction";
+  return `GitHub ${why}${waitMin ? ` (try again in ~${waitMin} min)` : ""}. Use ZIP import instead.`;
+}
+
+async function runPool(items, limit, task) {
+  const results = new Array(items.length);
+  let next = 0;
+  let failure = null;
+  const workers = Array.from({ length: Math.min(Math.max(1, limit), items.length) }, async () => {
+    for (;;) {
+      if (failure) return;
+      const index = next++;
+      if (index >= items.length) return;
+      try { results[index] = await task(items[index], index); }
+      catch (error) { if (!failure) failure = error; return; }
+    }
+  });
+  await Promise.all(workers);
+  if (failure) throw failure;
+  return results;
+}
+
+export async function importGithub(input, {
+  signal, onEvent = () => {}, fetchImpl = fetch, limits = IMPORT_LIMITS,
+  sleep = defaultSleep, now = Date.now,
+} = {}) {
   const { owner, repo, ref } = parseGithubUrl(input);
   const api = `https://api.github.com/repos/${owner}/${repo}`;
   const headers = { Accept: "application/vnd.github+json" };
+  const fetchWithRateLimit = async (url, init = {}, localSignal = signal) => {
+    for (let attempt = 0; ; attempt++) {
+      if (localSignal?.aborted || signal?.aborted) throw new ImportError("CANCELLED", "Cancelled.");
+      let res;
+      try { res = await fetchImpl(url, { ...init, credentials: "omit", redirect: "error", cache: "no-store", signal: localSignal ?? signal }); }
+      catch (e) {
+        if (localSignal?.aborted || signal?.aborted) throw new ImportError("CANCELLED", "Cancelled.");
+        throw e;
+      }
+      if (!isRetryableRateLimit(res)) return res;
+      if (attempt >= GITHUB_RATE_LIMIT_RETRIES) {
+        void res.body?.cancel().catch(() => {});
+        throw new ImportError("RATE_LIMIT", rateLimitMessage(res, now()));
+      }
+      const wait = rateLimitDelayMs(res, now());
+      void res.body?.cancel().catch(() => {});
+      if (wait > MAX_RATE_LIMIT_WAIT_MS) throw new ImportError("RATE_LIMIT", rateLimitMessage(res, now()));
+      await sleep(wait, localSignal);
+    }
+  };
   const get = async (url, type = "json") => {
     if (signal?.aborted) throw new ImportError("CANCELLED", "Cancelled.");
     let res;
-    try { res = await fetchImpl(url, { headers, credentials: "omit", redirect: "error", cache: "no-store", signal }); }
-    catch (e) { if (signal?.aborted) throw new ImportError("CANCELLED", "Cancelled."); throw new ImportError("NETWORK", "GitHub could not be reached from this browser."); }
-    if (res.status === 404) throw new ImportError("NOT_FOUND", "Repository not found or not public. Private repositories are not supported.");
-    if (res.status === 403 || res.status === 429) {
-      const remaining = res.headers.get("x-ratelimit-remaining");
-      const reset = Number(res.headers.get("x-ratelimit-reset") || 0);
-      const waitMin = reset ? Math.max(1, Math.ceil((reset * 1000 - Date.now()) / 60000)) : null;
-      // Public unauthenticated GitHub 403/429 means rate limit or access restriction — fail closed, no retry loop.
-      const why = (res.status === 429 || remaining === "0") ? "rate limit reached" : "rate limit or access restriction";
-      throw new ImportError("RATE_LIMIT", `GitHub ${why}${waitMin ? ` (try again in ~${waitMin} min)` : ""}. Use ZIP import instead.`);
+    try { res = await fetchWithRateLimit(url, { headers }); }
+    catch (e) {
+      if (e instanceof ImportError) throw e;
+      if (signal?.aborted) throw new ImportError("CANCELLED", "Cancelled.");
+      throw new ImportError("NETWORK", "GitHub could not be reached from this browser.");
     }
-    if (!res.ok) throw new ImportError("NETWORK", `GitHub request failed (HTTP ${res.status}).`);
+    if (res.status === 404) {
+      void res.body?.cancel().catch(() => {});
+      throw new ImportError("NOT_FOUND", "Repository not found or not public. Private repositories are not supported.");
+    }
+    if (res.status === 403 || res.status === 429) {
+      void res.body?.cancel().catch(() => {});
+      // 403/429 without retryable rate-limit headers fail closed; no retry loop.
+      throw new ImportError("RATE_LIMIT", rateLimitMessage(res, now()));
+    }
+    if (!res.ok) {
+      void res.body?.cancel().catch(() => {});
+      throw new ImportError("NETWORK", `GitHub request failed (HTTP ${res.status}).`);
+    }
     return type === "text" ? res.text() : res.json();
   };
   onEvent({ type: "github", phase: "repo" });
@@ -327,29 +421,83 @@ export async function importGithub(input, { signal, onEvent = () => {}, fetchImp
     supported.push({ ...b, ...c });
   }
   supported.sort((a, b) => a.path.localeCompare(b.path));
-  let total = 0;
-  const files = [];
+  const selected = [];
+  let plannedBytes = 0;
   for (const entry of supported) {
     if (signal?.aborted) throw new ImportError("CANCELLED", "Cancelled.");
-    if (files.length >= limits.githubFiles) { truncated = true; skipped++; skippedList.push({ path: entry.path, size: entry.size, reason: `exceeds GitHub file count limit (${limits.githubFiles})`, reasonCode: "size_limit" }); continue; }
-    if (total + entry.size > limits.githubTotalBytes) { truncated = true; skipped++; skippedList.push({ path: entry.path, size: entry.size, reason: `exceeds GitHub total size limit (${limits.githubTotalBytes} B)`, reasonCode: "size_limit" }); continue; }
-    onEvent({ type: "github", phase: "file", path: entry.path });
+    if (selected.length >= limits.githubFiles) {
+      truncated = true; skipped++;
+      skippedList.push({ path: entry.path, size: entry.size, reason: `exceeds GitHub file count limit (${limits.githubFiles})`, reasonCode: "size_limit" });
+      continue;
+    }
+    if (plannedBytes + entry.size > limits.githubTotalBytes) {
+      truncated = true; skipped++;
+      skippedList.push({ path: entry.path, size: entry.size, reason: `exceeds GitHub total size limit (${limits.githubTotalBytes} B)`, reasonCode: "size_limit" });
+      continue;
+    }
+    selected.push(entry);
+    plannedBytes += entry.size;
+  }
+  const concurrency = Math.max(1, Math.min(4, Number.isInteger(limits.githubConcurrency) ? limits.githubConcurrency : 4));
+  const localController = new AbortController();
+  const onOuterAbort = () => localController.abort(signal?.reason);
+  if (signal) {
+    if (signal.aborted) throw new ImportError("CANCELLED", "Cancelled.");
+    signal.addEventListener("abort", onOuterAbort, { once: true });
+  }
+  const fetchFileText = async (entry, localSignal) => {
     const rawUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${entry.path.split("/").map(encodeURIComponent).join("/")}`;
-    let text;
     try {
-      const r = await fetchImpl(rawUrl, { credentials: "omit", redirect: "error", cache: "no-store", signal });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      text = await r.text();
+      const r = await fetchWithRateLimit(rawUrl, {}, localSignal);
+      if (!r.ok) { void r.body?.cancel().catch(() => {}); throw new Error(`HTTP ${r.status}`); }
+      return await r.text();
     } catch (e) {
-      if (signal?.aborted) throw new ImportError("CANCELLED", "Cancelled.");
+      if (e instanceof ImportError) throw e;
+      if (localSignal?.aborted || signal?.aborted) throw new ImportError("CANCELLED", "Cancelled.");
       // Fallback: GitHub contents API raw (still public, no credentials)
       const apiUrl = `${api}/contents/${entry.path.split("/").map(encodeURIComponent).join("/")}?ref=${sha}`;
-      const r2 = await fetchImpl(apiUrl, { headers: { Accept: "application/vnd.github.raw" }, credentials: "omit", redirect: "error", cache: "no-store", signal });
-      if (!r2.ok) throw new ImportError("NETWORK", "GitHub file download failed.");
-      text = await r2.text();
+      let r2;
+      try { r2 = await fetchWithRateLimit(apiUrl, { headers: { Accept: "application/vnd.github.raw" } }, localSignal); }
+      catch (err) {
+        if (err instanceof ImportError) throw err;
+        if (localSignal?.aborted || signal?.aborted) throw new ImportError("CANCELLED", "Cancelled.");
+        throw new ImportError("NETWORK", "GitHub file download failed.");
+      }
+      if (r2.status === 403 || r2.status === 429) {
+        void r2.body?.cancel().catch(() => {});
+        throw new ImportError("RATE_LIMIT", rateLimitMessage(r2, now()));
+      }
+      if (!r2.ok) { void r2.body?.cancel().catch(() => {}); throw new ImportError("NETWORK", "GitHub file download failed."); }
+      return await r2.text();
     }
-    if (new TextEncoder().encode(text).byteLength > limits.githubFileBytes) { truncated = true; skipped++; skippedList.push({ path: entry.path, size: entry.size, reason: `exceeds per-file limit (${limits.githubFileBytes} B)`, reasonCode: "size_limit" }); continue; }
-    total += new TextEncoder().encode(text).byteLength;
+  };
+  let texts;
+  try {
+    texts = await runPool(selected, concurrency, async (entry) => {
+      if (localController.signal.aborted || signal?.aborted) throw new ImportError("CANCELLED", "Cancelled.");
+      onEvent({ type: "github", phase: "file", path: entry.path });
+      try { return await fetchFileText(entry, localController.signal); }
+      catch (e) {
+        localController.abort();
+        throw e;
+      }
+    });
+  } finally {
+    signal?.removeEventListener("abort", onOuterAbort);
+  }
+  const encoder = new TextEncoder();
+  const files = [];
+  let total = 0;
+  for (let i = 0; i < selected.length; i++) {
+    const entry = selected[i];
+    const text = texts[i];
+    const byteLength = encoder.encode(text).byteLength;
+    if (byteLength > limits.githubFileBytes) {
+      truncated = true; skipped++;
+      skippedList.push({ path: entry.path, size: entry.size, reason: `exceeds per-file limit (${limits.githubFileBytes} B)`, reasonCode: "size_limit" });
+      continue;
+    }
+    total += byteLength;
     files.push({ path: entry.path, text, descriptor: entry });
   }
   return { meta: { owner, repo, ref: branch, commit: sha, url: `https://github.com/${owner}/${repo}`, defaultBranch: info.default_branch, treeTruncated: !!tree.truncated }, files, metadata, skipped, excluded, skippedList, excludedList, truncated };

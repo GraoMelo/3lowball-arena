@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { gzipSync } from "node:zlib";
 import { test } from "node:test";
-import { classifyPath, isSafeArchivePath, openZip, parseTarGz, parseManifest, parseGithubUrl } from "../assets/js/importer.mjs";
+import { classifyPath, isSafeArchivePath, openZip, parseTarGz, parseManifest, parseGithubUrl, importGithub, ImportError, isRetryableRateLimit, rateLimitDelayMs } from "../assets/js/importer.mjs";
 
 test("classifies supported formats, metadata-only and exclusions", () => {
   assert.equal(classifyPath("pkg/mod.py").category, "python");
@@ -110,4 +110,178 @@ test("GitHub URL parsing", () => {
   assert.deepEqual(parseGithubUrl("pypa/sampleproject"), { owner: "pypa", repo: "sampleproject", ref: null });
   assert.throws(() => parseGithubUrl("https://gitlab.com/a/b"), /GitHub/i);
   assert.throws(() => parseGithubUrl("not a url"), /GitHub/i);
+});
+
+const SHA = "a".repeat(40);
+const API = "https://api.github.com/repos/pypa/sampleproject";
+
+function githubFixture(blobs, { rawHandler, apiHandler, delay = 0 } = {}) {
+  const calls = [];
+  let activeRaw = 0, maxActiveRaw = 0;
+  const fetchImpl = async (url, init) => {
+    calls.push({ url: String(url), init });
+    assert.equal(init.credentials, "omit");
+    assert.equal(init.redirect, "error");
+    assert.equal(init.cache, "no-store");
+    if (String(url) === API) return apiHandler ? apiHandler(url, init) : Response.json({ default_branch: "main" });
+    if (String(url) === `${API}/commits/main`) return Response.json({ sha: SHA, commit: { tree: { sha: "t".repeat(40) } } });
+    if (String(url) === `${API}/git/trees/${"t".repeat(40)}?recursive=1`) {
+      return Response.json({ tree: blobs, truncated: false });
+    }
+    if (String(url).startsWith("https://raw.githubusercontent.com/")) {
+      activeRaw++;
+      maxActiveRaw = Math.max(maxActiveRaw, activeRaw);
+      try {
+        if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
+        if (rawHandler) return await rawHandler(String(url), init);
+        const path = decodeURIComponent(String(url).split(`/${SHA}/`)[1]);
+        return new Response(`# ${path}\n`, { status: 200 });
+      } finally { activeRaw--; }
+    }
+    throw new Error("Unexpected URL " + url);
+  };
+  return { fetchImpl, calls, maxActiveRaw: () => maxActiveRaw };
+}
+
+test("GitHub import fetches supported files with bounded concurrency and deterministic order", async () => {
+  const blobs = [
+    ...Array.from({ length: 7 }, (_, i) => ({ path: `pkg/mod_${i}.py`, type: "blob", size: 20 })),
+    { path: "README.md", type: "blob", size: 5 },
+    { path: ".env", type: "blob", size: 5 },
+    { path: "huge.py", type: "blob", size: 300_000 },
+  ];
+  const fixture = githubFixture(blobs, { delay: 10 });
+  const events = [];
+  const result = await importGithub("https://github.com/pypa/sampleproject", {
+    fetchImpl: fixture.fetchImpl,
+    onEvent: (event) => events.push(event),
+  });
+  assert.equal(result.meta.commit, SHA);
+  assert.deepEqual(result.files.map((f) => f.path), Array.from({ length: 7 }, (_, i) => `pkg/mod_${i}.py`));
+  assert.ok(result.files.every((f) => f.text === `# ${f.path}\n`));
+  assert.ok(fixture.maxActiveRaw() >= 2 && fixture.maxActiveRaw() <= 4, `max active raw fetches ${fixture.maxActiveRaw()}`);
+  assert.equal(result.excluded, 2);
+  assert.equal(result.skipped, 1);
+  assert.equal(result.truncated, true);
+  assert.deepEqual(events.map((e) => e.phase), ["repo", "tree", ...Array(7).fill("file")]);
+  assert.ok(fixture.calls.every((c) => !String(c.url).includes("/contents/")), "raw URL must remain the default path");
+});
+
+test("GitHub import retries 429 and 403 with rate-limit headers, respecting Retry-After/reset", async () => {
+  const blobs = [{ path: "a.py", type: "blob", size: 5 }];
+  const rawUrl = `https://raw.githubusercontent.com/pypa/sampleproject/${SHA}/a.py`;
+  let attempts = 0;
+  const sleeps = [];
+  const fixture = githubFixture(blobs, {
+    rawHandler: async (url) => {
+      assert.equal(url, rawUrl);
+      attempts++;
+      if (attempts === 1) return new Response("wait", { status: 429, headers: { "Retry-After": "2" } });
+      if (attempts === 2) return new Response("wait", { status: 403, headers: { "x-ratelimit-remaining": "0", "x-ratelimit-reset": String(Math.floor(Date.now() / 1000) + 30) } });
+      return new Response("print(1)\n", { status: 200 });
+    },
+  });
+  const result = await importGithub("https://github.com/pypa/sampleproject", {
+    fetchImpl: fixture.fetchImpl,
+    sleep: async (ms) => { sleeps.push(ms); },
+  });
+  assert.equal(result.files[0].text, "print(1)\n");
+  assert.equal(attempts, 3);
+  assert.equal(sleeps.length, 2);
+  assert.equal(sleeps[0], 2000);
+  assert.ok(sleeps[1] <= 30_000 && sleeps[1] >= 1000, `reset wait ${sleeps[1]}`);
+});
+
+test("GitHub import fails closed on non-rate-limit 403 and on exhausted retries", async () => {
+  for (const [label, status, headers] of [
+    ["plain 403", 403, {}],
+    ["403 with remaining > 0 and reset", 403, { "x-ratelimit-remaining": "10", "x-ratelimit-reset": "9999999999" }],
+  ]) {
+    let apiCalls = 0, sleeps = 0;
+    const fixture = githubFixture([], {
+      apiHandler: () => {
+        apiCalls++;
+        return new Response("denied", { status, headers });
+      },
+    });
+    await assert.rejects(
+      importGithub("https://github.com/pypa/sampleproject", { fetchImpl: fixture.fetchImpl, sleep: async () => { sleeps++; } }),
+      (error) => error instanceof ImportError && error.code === "RATE_LIMIT" && /rate limit/i.test(error.message),
+      label,
+    );
+    assert.equal(apiCalls, 1, label);
+    assert.equal(sleeps, 0, label);
+  }
+
+  const blobs = [{ path: "a.py", type: "blob", size: 5 }];
+  let rawAttempts = 0;
+  const sleeps = [];
+  const fixture = githubFixture(blobs, {
+    rawHandler: async () => {
+      rawAttempts++;
+      return new Response("wait", { status: 429, headers: { "Retry-After": "1" } });
+    },
+  });
+  await assert.rejects(
+    importGithub("https://github.com/pypa/sampleproject", {
+      fetchImpl: fixture.fetchImpl,
+      sleep: async (ms) => { sleeps.push(ms); },
+    }),
+    (error) => error instanceof ImportError && error.code === "RATE_LIMIT" && /rate limit reached/i.test(error.message),
+  );
+  assert.equal(rawAttempts, 3);
+  assert.deepEqual(sleeps, [1000, 1000]);
+  assert.ok(fixture.calls.every((c) => !String(c.url).includes("/contents/")));
+
+  let longAttempts = 0, longSleeps = 0;
+  const longFixture = githubFixture(blobs, {
+    rawHandler: async () => {
+      longAttempts++;
+      return new Response("wait", { status: 429, headers: { "Retry-After": "3600" } });
+    },
+  });
+  await assert.rejects(
+    importGithub("https://github.com/pypa/sampleproject", {
+      fetchImpl: longFixture.fetchImpl,
+      sleep: async () => { longSleeps++; },
+    }),
+    (error) => error instanceof ImportError && error.code === "RATE_LIMIT",
+  );
+  assert.equal(longAttempts, 1);
+  assert.equal(longSleeps, 0);
+});
+
+test("rate-limit response classification and wait parsing", () => {
+  assert.equal(isRetryableRateLimit(new Response(null, { status: 429 })), true);
+  assert.equal(isRetryableRateLimit(new Response(null, { status: 403, headers: { "x-ratelimit-remaining": "0" } })), true);
+  assert.equal(isRetryableRateLimit(new Response(null, { status: 403, headers: { "Retry-After": "5" } })), true);
+  assert.equal(isRetryableRateLimit(new Response(null, { status: 403, headers: { "x-ratelimit-reset": "9999999999" } })), true);
+  assert.equal(isRetryableRateLimit(new Response(null, { status: 403, headers: { "x-ratelimit-remaining": "1", "x-ratelimit-reset": "9999999999" } })), false);
+  assert.equal(isRetryableRateLimit(new Response(null, { status: 403 })), false);
+  assert.equal(isRetryableRateLimit(new Response(null, { status: 404 })), false);
+  assert.equal(rateLimitDelayMs(new Response(null, { status: 429, headers: { "Retry-After": "3" } }), 0), 3000);
+  assert.equal(rateLimitDelayMs(new Response(null, { status: 429, headers: { "Retry-After": "Thu, 01 Jan 1970 00:00:10 GMT" } }), 0), 10000);
+  assert.equal(rateLimitDelayMs(new Response(null, { status: 429, headers: { "x-ratelimit-reset": "5" } }), 0), 5000);
+  assert.equal(rateLimitDelayMs(new Response(null, { status: 429 }), 0), 60_000);
+});
+
+test("GitHub import aborts during rate-limit wait", async () => {
+  const blobs = [{ path: "a.py", type: "blob", size: 5 }];
+  const fixture = githubFixture(blobs, {
+    rawHandler: async () => new Response("wait", { status: 429, headers: { "Retry-After": "1" } }),
+  });
+  const controller = new AbortController();
+  let releaseSleep;
+  const sleeping = new Promise((resolve) => { releaseSleep = resolve; });
+  const run = importGithub("https://github.com/pypa/sampleproject", {
+    fetchImpl: fixture.fetchImpl,
+    signal: controller.signal,
+    sleep: (ms, signal) => new Promise((resolve, reject) => {
+      releaseSleep();
+      signal?.addEventListener("abort", () => reject(new ImportError("CANCELLED", "Cancelled.")), { once: true });
+    }),
+  });
+  await sleeping;
+  controller.abort();
+  await assert.rejects(run, (error) => error instanceof ImportError && error.code === "CANCELLED");
 });

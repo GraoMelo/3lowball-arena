@@ -33,6 +33,25 @@ test("open without encoding mirrors UTF001; mutable default detected", () => {
   assert.ok(rules.includes("BROWSER-MUTABLE-DEFAULT"));
 });
 
+test("shared Core<->browser rule parity vectors", () => {
+  const data = JSON.parse(readFileSync(new URL("../fixtures/rule-parity-vectors.json", import.meta.url), "utf8"));
+  assert.equal(data.schema, "3lowball-rule-parity-vectors/1");
+  assert.ok(data.rules.length >= 3);
+  const mappedBrowser = new Set(data.rules.map((r) => r.browser));
+  const ids = new Set();
+  for (const vector of data.vectors) {
+    assert.ok(!ids.has(vector.id), `duplicate vector ${vector.id}`);
+    ids.add(vector.id);
+    const { findings } = analyzeSource(vector.source);
+    const actual = findings
+      .filter((f) => mappedBrowser.has(f.rule))
+      .map((f) => `${f.rule}@${f.line}`)
+      .sort();
+    const expected = vector.expect.map((e) => `${e.browser}@${e.line}`).sort();
+    assert.deepEqual(actual, expected, `${vector.id}: ${JSON.stringify(findings)}`);
+  }
+});
+
 test("DSM: acyclic topo order, reachability, and cycle residue", () => {
   const acyclic = buildDSM([
     { name: "a.py", imports: [{ module: "b" }, { module: "os" }] },

@@ -59,6 +59,7 @@ function route() {
   if (raw === "fuse") { showPage("fuse"); setModuleSwitch("fuse"); return; }
   if (raw === "history") { showPage("history"); return; }
   if (raw === "diagnostic" || raw === "analysis") { showLegacyView("analysis"); return; } // legacy deep link: no infrastructure UI
+  if (raw.startsWith("cases/")) { showLegacyView("cases"); return; } // per-case deep links: #cases/<slug> (scroll handled after render)
   if (LEGACY_VIEWS.includes(raw)) { showLegacyView(raw); return; }
   if (PAGE_IDS.includes(raw)) { showPage(raw); return; }
   if (PAGE_ANCHOR_TO_PAGE[raw]) { showPage(PAGE_ANCHOR_TO_PAGE[raw], raw); return; }

@@ -10,6 +10,66 @@
 export const PREFLIGHT_SCHEMA = "3lowball-preflight/1";
 export const SUPPORTED_TARGETS = ["3.13", "3.14", "3.15"];
 
+export const SUPPORT_ALLOWED = "ALLOWED_BY_METADATA";
+export const SUPPORT_EXCLUDED = "EXCLUDED_BY_METADATA";
+export const SUPPORT_UNKNOWN = "UNKNOWN";
+
+function parseVersion(v) {
+  const m = String(v).trim().match(/^(\d+)\.(\d+)(?:\.(\d+))?$/);
+  if (!m) return null;
+  return [Number(m[1]), Number(m[2]), Number(m[3] || 0)];
+}
+
+function cmpVersion(a, b) {
+  for (let i = 0; i < 3; i += 1) {
+    if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1;
+  }
+  return 0;
+}
+
+// Interpret one declared range against one target version. Pure metadata
+// logic: it never claims runtime support. Unparseable clauses -> UNKNOWN.
+export function classifyDeclaredSupport(range, target) {
+  const t = parseVersion(target);
+  if (!t || typeof range !== "string" || !range.trim()) return SUPPORT_UNKNOWN;
+  const clauses = range.split(",").map((c) => c.trim()).filter(Boolean);
+  if (!clauses.length) return SUPPORT_UNKNOWN;
+  for (const clause of clauses) {
+    const m = clause.match(/^(>=|<=|==|!=|~=|>|<)\s*(\d+\.\d+(?:\.\d+)?)$/);
+    if (!m) return SUPPORT_UNKNOWN;
+    const base = parseVersion(m[2]);
+    const cmp = cmpVersion(t, base);
+    let ok;
+    switch (m[1]) {
+      case ">=": ok = cmp >= 0; break;
+      case ">": ok = cmp > 0; break;
+      case "<=": ok = cmp <= 0; break;
+      case "<": ok = cmp < 0; break;
+      case "==": ok = cmp === 0; break;
+      case "!=": ok = cmp !== 0; break;
+      case "~=": {
+        // ~=X.Y  ==  >=X.Y, <(X+1).0 ; ~=X.Y.Z == >=X.Y.Z, <X.(Y+1).0
+        const upper = m[2].split(".").length >= 3 ? [base[0], base[1] + 1, 0] : [base[0] + 1, 0, 0];
+        ok = cmp >= 0 && cmpVersion(t, upper) < 0;
+        break;
+      }
+      default: return SUPPORT_UNKNOWN;
+    }
+    if (!ok) return SUPPORT_EXCLUDED;
+  }
+  return SUPPORT_ALLOWED;
+}
+
+// Declared support for every range found in the manifest, kept strictly
+// separate from the eligibility verdict and from any runtime claim.
+export function evaluateDeclaredSupport(files = [], target = "3.15") {
+  return declaredPython(files).map((range) => ({
+    range,
+    target,
+    status: classifyDeclaredSupport(range, target),
+  }));
+}
+
 export const VERDICT_READY = "READY_FOR_DRILL_BIT";
 export const VERDICT_FUSE = "FUSE_CANDIDATE";
 export const VERDICT_PREP = "PREPARATION_REQUIRED";
@@ -112,6 +172,11 @@ export function runPreflight({ files = [], target = "3.15" } = {}) {
     verdict,
     reasons,
     missing,
+    // Eligibility (verdict) is NOT declared support and NOT runtime proof:
+    // READY_FOR_DRILL_BIT means "static analysis may proceed", never
+    // "the target interpreter is supported".
+    declared_support: evaluateDeclaredSupport(files, target),
+    runtime: "not-tested (browser static demo; no Python is executed)",
   };
 }
 

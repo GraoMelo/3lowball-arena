@@ -3,24 +3,64 @@
   "cases": [
     {
       "id": "case-001",
-      "title": "Python Modernization",
-      "summary": "Modernize a controlled Python project incrementally: Drill Bit detects modernization opportunities, candidate changes are proposals, and compatibility is validated per target version. No performance gain is claimed by static analysis alone.",
+      "service_code": "D03",
+      "slug": "preflight-python-support",
+      "title": "Can I claim Python 3.15 support?",
+      "summary": "Synthetic demo: two fixtures differing only in the declared requires-python range. Both pass the same browser eligibility check; only the metadata interpretation for 3.15 differs.",
       "status": "public",
-      "langs": ["en", "pt"]
+      "langs": ["en", "pt"],
+      "entry": "Two synthetic fixtures (fixtures/public-cases/d03-a and d03-b): one .py file, one pyproject.toml and one demo lockfile each. Fixture A declares >=3.11,<3.15; fixture B declares >=3.11. Neither is executed; the browser adapter only reads the declared range.",
+      "decision": "Hold the 3.15 support claim for fixture A (3.15 is excluded by its own metadata). For fixture B, 3.15 is allowed by metadata only; runtime support still needs an isolated install and representative tests on 3.15.",
+      "rationale": "Eligibility for static analysis (READY_FOR_DRILL_BIT) is not declared support, and declared support is not runtime proof. The adapter reports all three separately; an uninterpretable declaration is UNKNOWN. Upper bounds are never removed automatically.",
+      "limits": "Browser static demo over synthetic fixtures. No Python is executed and nothing is uploaded. Real support requires installing and testing on the target interpreter.",
+      "next_test": "Find why the upper bound exists (changelog, dependency constraints), then run isolated installation plus representative tests on both versions before changing the claim.",
+      "demo": {
+        "kind": "synthetic",
+        "fixtures": ["d03-a", "d03-b"],
+        "target": "3.15"
+      }
     },
     {
       "id": "case-002",
-      "title": "AI-generated Changes",
-      "summary": "How to evaluate changes suggested by an AI assistant before incorporating them: syntax, functional regression, property checks, and performance measurement decide accept, reject, or inconclusive.",
+      "service_code": "D04",
+      "slug": "list-to-generator",
+      "title": "Can I replace a list with a generator?",
+      "summary": "Synthetic static review: a function returning [x.id for x in rows] is proposed as a generator, but a caller indexes the result. The public return-type contract must be preserved.",
       "status": "public",
-      "langs": ["en", "pt"]
+      "langs": ["en", "pt"],
+      "entry": "Synthetic diff over the fictional module rows.py: def ids(rows): return [x.id for x in rows] proposed as yield-based generator. A caller uses result[0] and iterates twice.",
+      "decision": "Reject the bare generator change. Keep the public return type (list) or version the API explicitly; accept a generator only for new callers that never index or re-iterate.",
+      "rationale": "Indexing and repeated iteration are part of the observable contract. A generator is single-pass and not subscriptable, so the change is a breaking API change regardless of any memory argument; no RAM saving is promised.",
+      "limits": "Static review of a fictional diff only. No code is executed in this demo and no implementation is included.",
+      "next_test": "Regression tests for indexing, empty input and multiple iterations must pass unchanged before any return-type change is reconsidered.",
+      "demo": {
+        "kind": "synthetic",
+        "module": "rows.py",
+        "original": "def ids(rows):\n    return [x.id for x in rows]",
+        "proposed": "def ids(rows):\n    yield from (x.id for x in rows)  # proposed: breaks indexing callers",
+        "caller": "ids(rows)[0]        # TypeError with a generator\nlist(ids(rows))      # second iteration yields nothing"
+      }
     },
     {
       "id": "case-003",
-      "title": "Performance or Noise?",
-      "summary": "Distinguishing a real performance gain from experimental variability. Uses the public historical 3lowball OEP sample (≈0.84% apparent improvement vs ≈10% relative noise → INCONCLUSIVE) as a concrete demonstration.",
+      "service_code": "D20",
+      "slug": "performance-or-noise",
+      "title": "Is a 0.84% gain worth shipping?",
+      "summary": "Historical 3lowball OEP sample: ≈0.84% apparent improvement against ≈10% relative noise → INCONCLUSIVE. Shown with a paired-measurement plan instead of a ship decision.",
       "status": "public",
-      "langs": ["en", "pt"]
+      "langs": ["en", "pt"],
+      "entry": "Public OEP packet assets/data/public-oep/sample-inconclusive.json (labeled demo packet, same metrics as the historical sample): baseline median 8.3663 ms, candidate 8.2959 ms, improvement 0.8415%, relative noise 10.0158%, 5 samples.",
+      "decision": "INCONCLUSIVE — do not attribute the 0.84% difference to the change and do not ship on this evidence.",
+      "rationale": "The apparent improvement is an order of magnitude smaller than the relative noise (10.02% > 3.0% threshold recorded in the packet). With this dispersion the sign of the true effect is not established.",
+      "limits": "Single historical packet under its recorded workload and environment. It says nothing about other workloads, machines or versions, and no new measurement is taken in this demo.",
+      "next_test": "Paired A/B plan: same workload, same environment, interleaved baseline/candidate runs, pre-registered decision rule (effect must exceed measured noise) before attributing any improvement.",
+      "demo": {
+        "kind": "historical-oep-packet",
+        "source": "assets/data/public-oep/sample-inconclusive.json",
+        "improvement_percent": 0.8415,
+        "relative_noise_percent": 10.0158,
+        "status": "INCONCLUSIVE"
+      }
     }
   ]
 }

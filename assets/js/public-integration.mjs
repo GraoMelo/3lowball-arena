@@ -2,7 +2,12 @@
 // Wires the #preflight, #reports, #cases and #evidence views into the existing
 // Arena router (LEGACY_VIEWS inside #arena). Loads only public assets under
 // assets/data/; never touches commercial/ or management/.
-import { runPreflight, exportPreflightMarkdown } from "./preflight-adapter.mjs";
+import {
+  runPreflight,
+  exportPreflightMarkdown,
+  classifyDeclaredSupport,
+  SUPPORT_ALLOWED,
+} from "./preflight-adapter.mjs";
 import {
   REPORT_PROFILES,
   renderReportMarkdown,
@@ -116,27 +121,116 @@ export function renderReportsView() {
   }
 }
 
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = String(text);
+  if (className) node.className = className;
+  return node;
+}
+
+function renderDemo(c) {
+  // Static, synthetic-only demos: nothing is uploaded and no visitor code runs.
+  const wrap = el("div", null, "case-demo");
+  const demo = c.demo || {};
+  if (c.service_code === "D03") {
+    wrap.appendChild(el("p", "Synthetic demo — declared range vs target 3.15 (metadata only; runtime not tested):", "muted"));
+    for (const range of [">=3.11,<3.15", ">=3.11"]) {
+      const status = classifyDeclaredSupport(range, "3.15");
+      const note =
+        status === SUPPORT_ALLOWED
+          ? "3.15 allowed by metadata. Installation and runtime remain untested."
+          : "3.15 excluded by the declared upper bound. Find why it exists before changing it.";
+      wrap.appendChild(el("p", `${range} → ${status}. ${note}`));
+    }
+    wrap.appendChild(
+      el("p", "Both fixtures reach the same eligibility verdict in the adapter (READY_FOR_DRILL_BIT): eligibility for static analysis is not declared support, and declared support is not runtime proof.", "muted small")
+    );
+  } else if (c.service_code === "D04") {
+    wrap.appendChild(el("p", "Synthetic review — fictional diff (not executed):", "muted"));
+    for (const [label, code] of [
+      ["Original", demo.original],
+      ["Proposed", demo.proposed],
+      ["Caller contract", demo.caller],
+    ]) {
+      if (!code) continue;
+      wrap.appendChild(el("h4", label));
+      wrap.appendChild(el("pre", code, "code-block"));
+    }
+    wrap.appendChild(el("p", "Proposed regressions: indexing returns the first id; empty input returns an empty result; repeated iteration yields the same ids twice.", "muted small"));
+    const btn = el("button", "Download annotated sample (Markdown)", "btn ghost");
+    btn.type = "button";
+    btn.onclick = () =>
+      downloadText(
+        "d04-annotated-sample.md",
+        [
+          "# D04 synthetic sample — annotated review (fictional)",
+          "",
+          `Decision: ${c.decision}`,
+          "",
+          `Rationale: ${c.rationale}`,
+          "",
+          "```python",
+          demo.original || "",
+          "```",
+          "",
+          "Proposed (rejected):",
+          "",
+          "```python",
+          demo.proposed || "",
+          "```",
+          "",
+          `Next test: ${c.next_test}`,
+          "",
+          "_Synthetic demo. No code was executed and no memory saving is claimed._",
+          "",
+        ].join("\n")
+      );
+    wrap.appendChild(btn);
+  } else if (c.service_code === "D20") {
+    wrap.appendChild(el("p", `Status: ${demo.status || "INCONCLUSIVE"} — apparent improvement ${demo.improvement_percent}% vs relative noise ${demo.relative_noise_percent}%.`, "muted"));
+    wrap.appendChild(el("p", "Paired plan: same workload and environment, interleaved baseline/candidate runs, and a pre-registered rule that the effect must exceed the measured noise before any improvement is attributed.", "muted small"));
+    if (demo.source) wrap.appendChild(el("p", `Source packet: ${demo.source}`, "muted small"));
+  }
+  return wrap;
+}
+
 export function renderCasesView() {
   // Public case pages are static content under assets/data/public-cases.
+  // Each case links to its own navigable section (#cases/<slug>); the router
+  // in main.js opens this view for those deep links, including on refresh.
   const container = document.getElementById("cases-body");
   if (!container) return;
   container.textContent = "Loading public case studies…";
   void fetchCases().then((cases) => {
     container.innerHTML = "";
     for (const c of cases) {
-      const article = document.createElement("article");
-      article.className = "case-card";
-      const h = document.createElement("h3");
-      h.textContent = c.title;
-      const p = document.createElement("p");
-      p.textContent = c.summary;
-      const a = document.createElement("a");
-      a.className = "text-link";
-      a.textContent = "Read case →";
-      a.href = "#evidence"; // placeholder link (full case pages in later phase)
-      article.append(h, p, a);
+      const article = el("article", null, "case-card");
+      article.id = `case-${c.slug}`;
+      const heading = c.service_code ? `${c.service_code} · ${c.title}` : c.title;
+      article.append(el("h3", heading), el("p", c.summary));
+      const a = el("a", "Read case →", "text-link");
+      a.href = `#cases/${c.slug}`;
+      article.appendChild(a);
+      const detail = el("section", null, "case-detail");
+      detail.setAttribute("aria-label", heading);
+      for (const [label, value] of [
+        ["Entry", c.entry],
+        ["Decision", c.decision],
+        ["Rationale", c.rationale],
+        ["Limits", c.limits],
+        ["Next test", c.next_test],
+      ]) {
+        if (!value) continue;
+        const div = el("div");
+        div.append(el("h4", label), el("p", value));
+        detail.appendChild(div);
+      }
+      if (c.demo) detail.appendChild(renderDemo(c));
+      article.appendChild(detail);
       container.appendChild(article);
     }
+    const m = String(location.hash || "").match(/^#cases\/(.+)$/);
+    if (m) document.getElementById(`case-${m[1]}`)?.scrollIntoView({ block: "start" });
   });
 }
 
@@ -145,7 +239,7 @@ export function wirePublicViews() {
   if (preflightBtn) preflightBtn.onclick = () => renderPreflightView();
   if (location.hash === "#preflight") renderPreflightView();
   if (location.hash === "#reports") renderReportsView();
-  if (location.hash === "#cases") renderCasesView();
+  if (location.hash === "#cases" || String(location.hash).startsWith("#cases/")) renderCasesView();
   if (location.hash === "#inspector") renderInspectorHint();
 }
 

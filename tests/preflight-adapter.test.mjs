@@ -67,6 +67,32 @@ test("preflight: shared vectors file present and parseable", () => {
   assert.ok(data.vectors.length >= 3);
 });
 
+test("preflight D03 fixtures: same eligibility, different declared 3.15 support", () => {
+  const load = (dir) =>
+    ["app.py", "pyproject.toml", "uv.lock"].map((name) => ({
+      name,
+      text: readFileSync(new URL(`../fixtures/public-cases/${dir}/${name}`, import.meta.url), "utf8"),
+    }));
+  const a = runPreflight({ files: load("d03-a"), target: "3.15" });
+  const b = runPreflight({ files: load("d03-b"), target: "3.15" });
+  // Eligibility is identical: READY_FOR_DRILL_BIT never means "3.15 supported".
+  assert.equal(a.verdict, VERDICT_READY);
+  assert.equal(b.verdict, VERDICT_READY);
+  assert.deepEqual(a.declared_support, [{ range: ">=3.11,<3.15", target: "3.15", status: "EXCLUDED_BY_METADATA" }]);
+  assert.deepEqual(b.declared_support, [{ range: ">=3.11", target: "3.15", status: "ALLOWED_BY_METADATA" }]);
+  assert.ok(a.runtime.includes("not-tested"));
+  assert.ok(b.runtime.includes("not-tested"));
+});
+
+test("preflight: declared support interpretation edge cases", async () => {
+  const { classifyDeclaredSupport, SUPPORT_UNKNOWN } = await import("../assets/js/preflight-adapter.mjs");
+  assert.equal(classifyDeclaredSupport(">=3.11,<3.15", "3.14"), "ALLOWED_BY_METADATA");
+  assert.equal(classifyDeclaredSupport("~=3.11", "3.15"), "ALLOWED_BY_METADATA");
+  assert.equal(classifyDeclaredSupport("not-a-range", "3.15"), SUPPORT_UNKNOWN);
+  assert.equal(classifyDeclaredSupport("", "3.15"), SUPPORT_UNKNOWN);
+  assert.equal(classifyDeclaredSupport(">=3.11", "bogus"), SUPPORT_UNKNOWN);
+});
+
 test("preflight: export markdown includes verdict and free-assessment disclaimer", async () => {
   const files = [{ name: "a.py", text: "x = 1\n" }];
   const r = runPreflight({ files, target: "3.15" });

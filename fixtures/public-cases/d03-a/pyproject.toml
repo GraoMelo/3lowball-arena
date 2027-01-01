@@ -1,0 +1,6 @@
+# Synthetic fixture A — upper-bounded declared range.
+[project]
+name = "d03-demo-a"
+version = "0.0.0"
+requires-python = ">=3.11,<3.15"
+dependencies = []

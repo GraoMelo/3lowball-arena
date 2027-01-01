@@ -1,5 +1,9 @@
 # Arena maintenance mode (Coming soon)
 
+> Current production state (2027-01-01): the deploy workflow does **not**
+> pass `--maintenance`; the complete Arena is published. This document
+> describes the reversible pause mode, available on demand.
+
 While the Arena is paused, the GitHub Pages workflow stages **only** the
 Coming soon page:
 

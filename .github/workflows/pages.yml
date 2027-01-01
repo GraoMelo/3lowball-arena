@@ -37,8 +37,8 @@ jobs:
       - name: Test local browser modules (offline)
         run: |
           for test in tests/*.test.mjs; do node "$test" || exit 1; done
-      - name: Stage public files only (maintenance: Coming soon page; see docs/MAINTENANCE.md)
-        run: python scripts/stage_pages.py "${{ runner.temp }}/arena-pages" --maintenance
+      - name: Stage public files only
+        run: python scripts/stage_pages.py "${{ runner.temp }}/arena-pages"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
